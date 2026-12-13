@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 4.0.0 (2026-12-13)
+
+- New 3D map: the 12 areas sit on the points of an icosahedron around SAP S/4HANA. Drag to turn, pinch or scroll to zoom, tap a topic to fly to it and open it. Shapes show the topic type (sphere module, diamond platform or technology, cube concept) and line styles show the connection type.
+- New modes: Explore (the map) and Process (pick one of 16 journeys; the camera travels step by step along a highlighted path, with Play, Pause and speed).
+- New Settings: map view (3D or flat), 3D quality (auto lowers detail when slow), motion, and topic names. The flat map stays available and is used automatically when 3D can't run.
+- Links to a topic or journey now look like #topic-gl or #journey-o2c (old #gl links still work). Screen readers hear topic and journey step changes.
+- Content is unchanged (content version 3.7.1).
+
 ## 3.7.1 (2026-12-13)
 
 - Data schema for the coming 3D version: every connection now has a type (process flow, configuration dependency, structure, platform), each source has a 'last checked' date, topics have a status, and a staging list holds unverified items.

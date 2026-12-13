@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "3.7.1",
+  "guideVersion": "4.0.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "4.0.0",
+    "date": "2026-12-13",
+    "changes": [
+     "New 3D map: the 12 areas sit on the points of an icosahedron around SAP S/4HANA. Drag to turn, pinch or scroll to zoom, tap a topic to fly to it and open it. Shapes show the topic type (sphere module, diamond platform or technology, cube concept) and line styles show the connection type.",
+     "New modes: Explore (the map) and Process (pick one of 16 journeys; the camera travels step by step along a highlighted path, with Play, Pause and speed).",
+     "New Settings: map view (3D or flat), 3D quality (auto lowers detail when slow), motion, and topic names. The flat map stays available and is used automatically when 3D can't run.",
+     "Links to a topic or journey now look like #topic-gl or #journey-o2c (old #gl links still work). Screen readers hear topic and journey step changes.",
+     "Content is unchanged (content version 3.7.1)."
+    ]
+   },
    {
     "version": "3.7.1",
     "date": "2026-12-13",
@@ -280,7 +291,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "3.7.1",
-  "appVersion": "3.7.1",
+  "appVersion": "4.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
