@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "3.3.7",
+  "guideVersion": "3.3.8",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "3.3.8",
+    "date": "2026-12-13",
+    "changes": [
+     "5 SAP GUI Run rows confirmed from training-system screenshots: cash journal (FBCJ, also an SAP Knowledge Base Article), electronic bank statement import (FF.5), clearing customers and vendors (F-32, F-44), scheduling the payment program (F110S).",
+     "ABAP platform: new block on ABAP Dictionary tables (data element vs domain, keys, client field, data class and size category, table vs structure), checked against SAP Learning, plus a quiz question.",
+     "System landscape: new block on workbench vs customizing transport requests.",
+     "Not used: an ECC 6.0 training manual from 2009 (VAT/CST/CIN and classic G/L are out of date for S/4HANA; it mostly repeats notes already used), a course mind map (nothing new, and its client numbers are one training system's setup), and two files that weren't about SAP."
+    ]
+   },
    {
     "version": "3.3.7",
     "date": "2026-12-12",
@@ -1725,6 +1735,21 @@
    "label": "Contributor's note: revised GST slab table, pasted 2026-12-12 (only rows confirmed by GST Council or PIB were used)",
    "url": "",
    "tier": "user"
+  },
+  "U_CLS": {
+   "label": "Course study notes: SAP class screenshots (SAP GUI user menu and ABAP Dictionary screens from a training system), 2026",
+   "url": "",
+   "tier": "user"
+  },
+  "K_FBCJ": {
+   "label": "SAP Knowledge Base Article 3555267: Cash Journal, transaction FBCJ overview",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3555267",
+   "tier": 1
+  },
+  "L_DDICT": {
+   "label": "SAP Learning: Creating database tables (ABAP Dictionary and CDS)",
+   "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/creating-database-tables_ebc1477d-96ed-414b-82d4-4171da43f4a6",
+   "tier": 2
   }
  },
  "nodes": [
@@ -2074,12 +2099,31 @@
       [
        "L3T"
       ]
+     ],
+     [
+      "ABAP Dictionary tables",
+      "A database table is defined in the ABAP Dictionary, classically in SE11 or today in ABAP Development Tools. A field's type comes from a data element, which carries the business meaning and labels. The data element usually points to a domain, which holds the technical type and length. A table needs at least one key field, up to 16, all at the start, and a client field as the first key keeps the table client-dependent. Technical settings include the data class (APPL0 master data, APPL1 transaction data, APPL2 organisation and customizing data) and a size category from 0 to 9. A structure has the same field list idea, but it stores no data and has no key or technical settings.",
+      [
+       "L_DDICT",
+       "U_CLS"
+      ]
      ]
     ],
     "where": [],
     "work": [],
     "think": "Stateless app servers between browser and database.",
-    "apps": []
+    "apps": [],
+    "arch": [],
+    "quiz": [
+     [
+      "What is the difference between a data element and a domain?",
+      "The domain holds the technical side (data type, length, value range). The data element holds the meaning (field labels, documentation) and refers to a domain or a built-in type.",
+      [
+       "L_DDICT",
+       "U_CLS"
+      ]
+     ]
+    ]
    },
    "facts": [
     {
@@ -5785,6 +5829,28 @@
       [
        "BBP"
       ]
+     ],
+     [
+      "Clear vendor open items",
+      "F-44",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "U_CLS"
+      ]
+     ],
+     [
+      "Schedule the automatic payment program",
+      "F110S",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "U_CLS"
+      ]
      ]
     ],
     "work": [
@@ -6601,6 +6667,17 @@
       ],
       [
        "BBP"
+      ]
+     ],
+     [
+      "Clear customer open items",
+      "F-32",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "U_CLS"
       ]
      ]
     ],
@@ -8606,6 +8683,29 @@
       ],
       [
        "H_TRMIN"
+      ]
+     ],
+     [
+      "Cash journal (petty cash receipts and payments)",
+      "FBCJ",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "U_CLS",
+       "K_FBCJ"
+      ]
+     ],
+     [
+      "Import an electronic bank statement",
+      "FF.5",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "U_CLS"
       ]
      ]
     ],
@@ -21241,6 +21341,13 @@
       "Made up of the Change and Transport Organizer, the Transport Management System and the transport tools.",
       [
        "LLAND"
+      ]
+     ],
+     [
+      "Two kinds of transport request",
+      "A workbench request carries development objects (programs, tables, other repository objects), which are cross-client. A customizing request carries client-specific configuration. To use a customizing request in another client of the same system, it is copied between clients rather than imported.",
+      [
+       "U_CLS"
       ]
      ]
     ],

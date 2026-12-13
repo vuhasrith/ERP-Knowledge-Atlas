@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.3.8 (2026-12-13)
+
+- 5 SAP GUI Run rows confirmed from training-system screenshots: cash journal (FBCJ, also an SAP Knowledge Base Article), electronic bank statement import (FF.5), clearing customers and vendors (F-32, F-44), scheduling the payment program (F110S).
+- ABAP platform: new block on ABAP Dictionary tables (data element vs domain, keys, client field, data class and size category, table vs structure), checked against SAP Learning, plus a quiz question.
+- System landscape: new block on workbench vs customizing transport requests.
+- Not used: an ECC 6.0 training manual from 2009 (VAT/CST/CIN and classic G/L are out of date for S/4HANA; it mostly repeats notes already used), a course mind map (nothing new, and its client numbers are one training system's setup), and two files that weren't about SAP.
+
 ## 3.3.7 (2026-12-12)
 
 - New 'About' panel (button next to the change log): what the guide is, that it isn't official SAP, how sources and confidence work, and why to check SAP Help for your release.
