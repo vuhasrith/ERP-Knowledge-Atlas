@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.3.9 (2026-12-13)
+
+- New 'Key tables' blocks on Universal Journal, Payables, Receivables, General Ledger, Asset Accounting, Purchasing, Cost centers and Profit centers, each saying what changed in S/4HANA (BSIK/BSAK/BSID/BSAD are now views; material documents are in MATDOC).
+- Corrections to the contributed revision notes: ANLZ holds time-dependent asset assignments, not depreciation data, and MKPF/MSEG no longer store material documents in S/4HANA. Their CO totals table descriptions and speed claims weren't used.
+- 1 quiz question.
+
 ## 3.3.8 (2026-12-13)
 
 - 5 SAP GUI Run rows confirmed from training-system screenshots: cash journal (FBCJ, also an SAP Knowledge Base Article), electronic bank statement import (FF.5), clearing customers and vendors (F-32, F-44), scheduling the payment program (F110S).
