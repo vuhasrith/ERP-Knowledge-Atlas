@@ -2,6 +2,14 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.7.0 (2026-12-13)
+
+- Configuration steps from a contributed FI/CO configuration document (client withheld; standard IMG activities only): posting keys OB41, fiscal year variant assignment OB37, posting period variants, chart of accounts OB13/OB62, financial statement versions OB58, classifying document types for document splitting.
+- Customer account groups OBD2 and number ranges XDN1 on Business partner; a cash journal set-up group (FBCJC1, FBCJC0, FBCJC2) on Bank accounting.
+- Asset Accounting: screen layout rules, declining-balance, multi-level (AFAMS) and period control (AFAMP) methods, input tax indicator OBCL.
+- Tax: tax processing settings OBCN and a 10-step extended withholding tax (India TDS) set-up group.
+- Filled missing transaction codes: OBA7, OB29, OBD4, OB53.
+
 ## 3.6.0 (2026-12-13)
 
 - General Ledger: new blocks on cross-company postings, interest calculation and validations/substitutions, 9 configuration steps (interest OB46 to OBV2, OB28, OBBH, and the Cloud rules app), 3 Run rows (F.52, FBU8, RFBVOR00) and 3 quiz questions.

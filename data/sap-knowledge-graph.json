@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "3.6.0",
+  "guideVersion": "3.7.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "3.7.0",
+    "date": "2026-12-13",
+    "changes": [
+     "Configuration steps from a contributed FI/CO configuration document (client withheld; standard IMG activities only): posting keys OB41, fiscal year variant assignment OB37, posting period variants, chart of accounts OB13/OB62, financial statement versions OB58, classifying document types for document splitting.",
+     "Customer account groups OBD2 and number ranges XDN1 on Business partner; a cash journal set-up group (FBCJC1, FBCJC0, FBCJC2) on Bank accounting.",
+     "Asset Accounting: screen layout rules, declining-balance, multi-level (AFAMS) and period control (AFAMP) methods, input tax indicator OBCL.",
+     "Tax: tax processing settings OBCN and a 10-step extended withholding tax (India TDS) set-up group.",
+     "Filled missing transaction codes: OBA7, OB29, OBD4, OB53."
+    ]
+   },
    {
     "version": "3.6.0",
     "date": "2026-12-13",
@@ -1911,6 +1922,11 @@
    "label": "Course study notes: Validation example (reference field required for document type SA)",
    "url": "",
    "tier": "user"
+  },
+  "BBPC": {
+   "label": "Contributed: FI/CO configuration document from an S/4HANA project (2026; client withheld). Used only for standard IMG activity names, menu paths and transaction codes, not the client's own design.",
+   "url": "",
+   "tier": 4
   }
  },
  "nodes": [
@@ -3681,6 +3697,32 @@
         ]
        ],
        [
+        "Customer account groups",
+        "Financial Accounting > Accounts Receivable and Accounts Payable > Customer Accounts > Master Data > Preparations for Creating Customer Master Data > Define Account Groups with Screen Layout (Customers)",
+        "OBD2",
+        "Customer account groups and their field status; in S/4HANA each BP grouping is mapped to one.",
+        [
+         "S/4HANA (all)",
+         "ECC 6.0"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Customer number ranges",
+        "Financial Accounting > Accounts Receivable and Accounts Payable > Customer Accounts > Master Data > Preparations for Creating Customer Master Data > Create Number Ranges for Customer Accounts",
+        "XDN1",
+        "Number intervals that customer account groups draw from.",
+        [
+         "S/4HANA (all)",
+         "ECC 6.0"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
         "Vendor account groups",
         "Financial Accounting > Accounts Receivable and Accounts Payable > Vendor Accounts > Master Data > Preparations for Creating Vendor Master Data > Define Account Groups with Screen Layout (Vendors)",
         "OBD3",
@@ -4440,14 +4482,27 @@
        [
         "Define document types",
         "Financial Accounting > Financial Accounting Global Settings > Document > Document Types > Define Document Types",
-        "",
+        "OBA7",
         "Each document type controls its number range, reversal type and allowed account types.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "NGL",
-         "LDOC"
+         "LDOC",
+         "BBPC"
+        ]
+       ],
+       [
+        "Define posting keys",
+        "Financial Accounting > Financial Accounting Global Settings > Document > Define Posting Keys",
+        "OB41",
+        "The two-digit key on each line: debit or credit, account type (G/L, customer, vendor, asset, material) and which fields show.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ],
        [
@@ -4980,14 +5035,39 @@
        [
         "Maintain fiscal year variant",
         "Financial Accounting > Financial Accounting Global Settings > Ledgers > Fiscal Year and Posting Periods > Maintain Fiscal Year Variant",
-        "",
+        "OB29",
         "Up to 16 periods, for example 12 normal plus 4 special.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "NGL",
-         "LFYV"
+         "LFYV",
+         "BBPC"
+        ]
+       ],
+       [
+        "Assign company code to fiscal year variant",
+        "Financial Accounting > Financial Accounting Global Settings > Ledgers > Fiscal Year and Posting Periods > Assign Company Code to a Fiscal Year Variant",
+        "OB37",
+        "Which fiscal year variant (for example April to March) each company code uses.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Define variants for open posting periods",
+        "Financial Accounting > Financial Accounting Global Settings > Ledgers > Fiscal Year and Posting Periods > Posting Periods > Define Variants for Open Posting Periods",
+        "",
+        "A posting period variant that several company codes can share, so periods open and close together.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ],
        [
@@ -5022,29 +5102,55 @@
       "g": "G/L account master data",
       "rows": [
        [
+        "Edit chart of accounts list",
+        "Financial Accounting > General Ledger Accounting > Master Data > G/L Accounts > Preparations > Edit Chart of Accounts List",
+        "OB13",
+        "The chart of accounts key, its language and the length of G/L account numbers.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Assign company code to chart of accounts",
+        "Financial Accounting > General Ledger Accounting > Master Data > G/L Accounts > Preparations > Assign Company Code to Chart of Accounts",
+        "OB62",
+        "The operating chart each company code posts with (and an optional country chart).",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
         "Define account group",
         "Financial Accounting > General Ledger Accounting > G/L Accounts > Master Data > Preparations > Define Account Group",
-        "",
+        "OBD4",
         "Controls G/L number ranges and the field status of the company code segment.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "NGL",
-         "LGLA"
+         "LGLA",
+         "BBPC"
         ]
        ],
        [
         "Define retained earnings account",
         "Financial Accounting > General Ledger Accounting > Master Data > G/L Accounts > Preparations > Define Retained Earnings Account",
-        "",
+        "OB53",
         "Where P&L balances are carried at year end.",
         [
          "On-premise & private (IMG)"
         ],
         [
          "NGL",
-         "LTECH"
+         "LTECH",
+         "BBPC"
         ]
        ],
        [
@@ -5058,6 +5164,18 @@
         [
          "HCE",
          "LGLA"
+        ]
+       ],
+       [
+        "Define financial statement versions",
+        "Financial Accounting > General Ledger Accounting > Master Data > G/L Accounts > Define Financial Statement Versions",
+        "OB58",
+        "The hierarchy that groups G/L accounts into balance sheet and P&L lines for reporting.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ]
       ]
@@ -5076,6 +5194,18 @@
         [
          "NGL",
          "LDSP"
+        ]
+       ],
+       [
+        "Classify document types for document splitting",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Document Splitting > Classify Document Types for Document Splitting",
+        "",
+        "Which business transaction and variant each document type stands for, so the splitting rule knows how to split it.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ],
        [
@@ -8486,6 +8616,18 @@
         ]
        ],
        [
+        "Screen layout rules",
+        "Financial Accounting > Asset Accounting > Organizational Structures > Asset Classes > Create Screen Layout Rules",
+        "",
+        "Which asset master fields are required, optional or hidden for each class.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
         "Specify account determination",
         "Financial Accounting > Asset Accounting > Organizational Structures > Asset Classes > Specify Account Determination",
         "",
@@ -8566,6 +8708,42 @@
         ]
        ],
        [
+        "Define declining-balance methods",
+        "Financial Accounting > Asset Accounting > Depreciation > Valuation Methods > Depreciation Key > Calculation Methods > Define Declining-Balance Methods",
+        "",
+        "The multiplier and maximum and minimum rates for declining-balance depreciation.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Define multi-level methods",
+        "Financial Accounting > Asset Accounting > Depreciation > Valuation Methods > Depreciation Key > Calculation Methods > Define Multi-Level Methods",
+        "AFAMS",
+        "Rates that change by period of useful life, with the base value they apply to.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Maintain period control methods",
+        "Financial Accounting > Asset Accounting > Depreciation > Valuation Methods > Depreciation Key > Calculation Methods > Maintain Period Control Methods",
+        "AFAMP",
+        "When depreciation starts and stops for acquisitions, additions, retirements and transfers (for example from the month of acquisition).",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
         "Maintain depreciation key",
         "Financial Accounting > Asset Accounting > Depreciation > Valuation Methods > Depreciation Key > Maintain Depreciation Key",
         "AFAMA",
@@ -8642,6 +8820,18 @@
         [
          "NPA",
          "BNAA"
+        ]
+       ],
+       [
+        "Input tax indicator for non-taxable acquisitions",
+        "Financial Accounting > Asset Accounting > Integration with General Ledger Accounting > Assign Input Tax Indicator for Non-Taxable Acquisitions",
+        "OBCL",
+        "The tax code used when an asset acquisition carries no input tax.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ]
       ]
@@ -9367,6 +9557,47 @@
         ],
         [
          "NBOE"
+        ]
+       ]
+      ]
+     },
+     {
+      "g": "Cash journal",
+      "rows": [
+       [
+        "Number ranges for cash journal documents",
+        "Financial Accounting > Bank Accounting > Business Transactions > Cash Journal > Define Number Range Intervals for Cash Journal Documents",
+        "FBCJC1",
+        "Internal numbering of cash journal entries per company code (separate from the FI document number).",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Set up cash journal",
+        "Financial Accounting > Bank Accounting > Business Transactions > Cash Journal > Set Up Cash Journal",
+        "FBCJC0",
+        "Each cash journal: company code, its four-digit ID, the G/L cash account, currency and document types.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Maintain business transactions",
+        "Financial Accounting > Bank Accounting > Business Transactions > Cash Journal > Create, Change, Delete Business Transactions",
+        "FBCJC2",
+        "Named transactions (for example expense, revenue, bank transfer) with their offset G/L account and tax code, so users pick a transaction instead of an account.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ]
       ]
@@ -10210,6 +10441,18 @@
         ]
        ],
        [
+        "Check and change settings for tax processing",
+        "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Basic Settings > Check and Change Settings for Tax Processing",
+        "OBCN",
+        "Processing keys behind each tax condition: whether tax is non-deductible, posted to its own account, or allowed to differ.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
         "Define tax codes",
         "Financial Accounting > Financial Accounting Global Settings > Tax on Sales/Purchases > Calculation > Define Tax Codes for Sales and Purchases",
         "FTXP",
@@ -10414,6 +10657,131 @@
         ],
         [
          "K_GSTRATE"
+        ]
+       ]
+      ]
+     },
+     {
+      "g": "Extended withholding tax (India TDS)",
+      "rows": [
+       [
+        "Check withholding tax countries",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Basic Settings > Check Withholding Tax Countries",
+        "",
+        "Countries for withholding tax reporting.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Withholding tax types for invoice posting",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Calculation > Withholding Tax Type > Define Withholding Tax Type for Invoice Posting",
+        "",
+        "Types that deduct tax when the invoice is posted (the usual TDS case: tax on credit or payment, whichever comes first).",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Withholding tax types for payment posting",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Calculation > Withholding Tax Type > Define Withholding Tax Type for Payment Posting",
+        "",
+        "Types that deduct tax only when the payment is made.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Define withholding tax codes",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Calculation > Withholding Tax Codes > Define Withholding Tax Codes",
+        "",
+        "Rate and base for each code under a type, for example one code per TDS section and rate.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Check recipient types",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Basic Settings > Check Recipient Types",
+        "",
+        "Groupings of payees (for example company or individual) used in reporting.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Assign withholding tax types to company codes",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Company Code > Assign Withholding Tax Types to Company Codes",
+        "",
+        "Which types a company code uses, from when, and whether it is a withholding agent.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Activate extended withholding tax",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Company Code > Activate Extended Withholding Tax",
+        "",
+        "Switches the company code to extended withholding tax; do it before any postings with tax.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Define section codes (India)",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Basic Settings > India > Define Section Codes for Withholding Tax",
+        "",
+        "Section codes per company code, linked to business places, for TDS challans and certificates.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Maintain tax due dates (India)",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Basic Settings > India > Maintain Tax Due Dates",
+        "",
+        "When deducted tax must be paid to the government, per official withholding tax key.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
+        ]
+       ],
+       [
+        "Accounts for withholding tax to be paid over",
+        "Financial Accounting > Financial Accounting Global Settings > Withholding Tax > Extended Withholding Tax > Posting > Accounts for Withholding Tax > Define Accounts for Withholding Tax to Be Paid Over",
+        "",
+        "The G/L liability account for each withholding tax type and code.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "BBPC"
         ]
        ]
       ]
