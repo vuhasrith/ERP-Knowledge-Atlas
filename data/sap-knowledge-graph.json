@@ -1,8 +1,16 @@
 {
  "meta": {
-  "guideVersion": "3.7.0",
+  "guideVersion": "3.7.1",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "3.7.1",
+    "date": "2026-12-13",
+    "changes": [
+     "Data schema for the coming 3D version: every connection now has a type (process flow, configuration dependency, structure, platform), each source has a 'last checked' date, topics have a status, and a staging list holds unverified items.",
+     "Content and app now have separate version numbers; the build checks sources, validity tags and connection types and writes a gap report."
+    ]
+   },
    {
     "version": "3.7.0",
     "date": "2026-12-13",
@@ -270,1663 +278,2040 @@
    "Every fact carries numbered sources, a 'valid for' tag (release or edition) and a confidence level. Sources are mainly SAP Help, SAP Learning, SAP News, SAP Knowledge Base Articles and SAP Best Practices documents, plus a learner's course notes and contributed project material. All text is paraphrased, and no client or personal names are included.",
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
+  ],
+  "contentVersion": "3.7.1",
+  "appVersion": "3.7.1",
+  "edgeKinds": {
+   "flow": "Documents, postings or data move from one to the other",
+   "config": "One needs settings or master data from the other",
+   "structure": "One is part of, or a version of, the other",
+   "platform": "One runs on, is built on or extends the other"
+  },
+  "validTags": [
+   "All releases",
+   "Announcement (May 2026)",
+   "As of 2026-12",
+   "Business Suite 7",
+   "Changed from ECC 6.0",
+   "Classic ABAP: ECC and S/4HANA on-premise / Private",
+   "Cloud",
+   "Cloud (SaaS)",
+   "Cloud (configured in Central Business Configuration)",
+   "Cloud editions",
+   "Cloud editions (private)",
+   "Cloud editions (public)",
+   "ECC 6.0",
+   "ECC 6.0 on non-HANA databases",
+   "ECC 6.0 → S/4HANA",
+   "India GST law (as of Dec 2026)",
+   "On-premise",
+   "On-premise & private (IMG)",
+   "Private cloud",
+   "S/4HANA",
+   "S/4HANA (all)",
+   "S/4HANA 1709+",
+   "S/4HANA 1709–2023",
+   "S/4HANA 1809+",
+   "S/4HANA 2020+",
+   "S/4HANA 2022+",
+   "S/4HANA 2023+",
+   "S/4HANA 2025 FPS02 (on-premise)",
+   "S/4HANA Cloud",
+   "S/4HANA Cloud Public (2608)",
+   "S/4HANA Private / on-premise (SAP GUI)",
+   "S/4HANA on-premise",
+   "S/4HANA on-premise & private (IMG)",
+   "SAP Accounting powered by SAP HANA 1.0+",
+   "SAP BTP (cloud)",
+   "SAP Business AI Platform"
   ]
  },
  "sources": {
   "SUP": {
    "label": "SAP Support Portal: Maintenance strategy for SAP S/4HANA and SAP Business Suite 7",
    "url": "https://support.sap.com/en/release-upgrade-maintenance/maintenance-information/maintenance-strategy/s4hana-business-suite7.html",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "NBS7": {
    "label": "SAP News (Oct 2026): Beyond 2030 for SAP Business Suite 7 and SAP NetWeaver customers",
    "url": "https://news.sap.com/2026/10/beyond-2030-sap-business-suite-7-sap-netweaver-customers-third-party-databases-java/",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "NSAP": {
    "label": "SAP News (May 2026): SAP Unveils the Autonomous Enterprise",
    "url": "https://news.sap.com/2026/05/sap-sapphire-sap-unveils-autonomous-enterprise/",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "NAI3": {
    "label": "SAP News (Oct 2026): AI release highlights Q3 2026",
    "url": "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "NCC": {
    "label": "SAP News (Aug 2025): Extend SAP S/4HANA Cloud the right way",
    "url": "https://news.sap.com/2025/08/extend-sap-s4hana-cloud-right-way-clean-clear/",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "FIO": {
    "label": "SAP.com: SAP Fiori product page",
    "url": "https://www.sap.com/uk/products/technology-platform/fiori.html",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "HAN": {
    "label": "SAP.com: What is SAP HANA?",
    "url": "https://www.sap.com/products/data-cloud/hana/what-is-sap-hana.html",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L3T": {
    "label": "SAP Learning: The SAP three-tier client server architecture",
    "url": "https://learning.sap.com/courses/introducing-sap-abap-platform-fundamentals/discussing-the-sap-three-tier-client-server-architecture",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBP": {
    "label": "SAP Learning: Working with business partners",
    "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LUJ": {
    "label": "SAP Learning: The concept of the universal journal",
    "url": "https://learning.sap.com/courses/outlining-cost-management-and-profitability-analysis/discussing-the-concept-of-the-universal-journal_f62cf151-5562-44f5-8ff6-df16fb232e94",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LR2R": {
    "label": "SAP Learning: Recording financial transactions for the universal journal (Record to Report)",
    "url": "https://learning.sap.com/courses/outlining-processes-in-record-to-report/recording-financial-transactions-for-the-general-ledger-accounting-in-sap-s-4hana-to-support-the-universal-journal_c9331290-59f3-4e44-853a-08bfabc1a796",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LO2C": {
    "label": "SAP Learning: Describing the order-to-cash process",
    "url": "https://learning.sap.com/courses/exploring-sap-s-4hana-sales-essentials/describing-the-order-to-cash-process_e4256fc4-3382-4545-a18e-465b69737b5f",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LP2P": {
    "label": "SAP Learning: Exploring the procure-to-pay process",
    "url": "https://learning.sap.com/courses/explaining-payables-invoice-processing/exploring-the-procure-to-pay-process_d7a4061e-3d6a-44ff-bab5-e548bc258dfc",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBTP": {
    "label": "SAP Learning: Key areas of SAP Business Technology Platform",
    "url": "https://learning.sap.com/courses/discovering-sap-business-technology-platform-1/describing-the-key-areas-of-sap-business-technology-platform_aa41bbd6-2059-47a2-8420-2b1d2cd096be",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LRG": {
    "label": "SAP Learning: Differentiating SAP GROW and RISE with SAP",
    "url": "https://learning.sap.com/courses/exploring-sap-cloud-erp/differentiating-sap-grow-and-rise-with-sap_b3cd2d48-289a-4842-a8ce-bb3a40527cbb",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSTR": {
    "label": "SAP Learning: Strategy updates for RISE with SAP and SAP GROW",
    "url": "https://learning.sap.com/courses/discovering-the-autonomous-enterprise/exploring-the-strategy-updates-for-rise-with-sap-and-sap-grow_ddbdcd8d-bf12-4298-a71e-a2c895a3673c",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "WCN": {
    "label": "Walldorf Consulting (partner opinion): SAP simplifies the naming of its cloud ERP offering",
    "url": "https://walldorf.consulting/en/blog/sap-simplifies-the-naming-of-its-cloud-erp-offering",
-   "tier": 4
+   "tier": 4,
+   "checked": "2026-12-12"
   },
   "HCE": {
    "label": "SAP Help (Simple Finance): Cost elements as G/L accounts",
    "url": "https://help.sap.com/saphelp_sfin300/helpdata/en/f9/acc2531bb9b44ce10000000a174cb4/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "HAA": {
    "label": "SAP Help (SAP Accounting powered by SAP HANA 1.0): New Asset Accounting",
    "url": "https://help.sap.com/saphelp_sfin100/helpdata/en/a5/9b8d5389a7f37ae10000000a44176d/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "KBH": {
    "label": "SAP KBA 3327576: Changing the bank key in house banks and bank accounts (preview)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3327576",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "LAAD": {
    "label": "SAP Learning: Describing automatic account determination (MM)",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/describing-automatic-account-determination",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "UGL1": {
    "label": "Course study notes: s4hana_general_ledger and basic config.pdf, p.2, 10–21",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UGL2": {
    "label": "Course study notes: s4hana_general_ledger and basic config.pdf, p.22–30",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UGL3": {
    "label": "Course study notes: s4hana_general_ledger and basic config.pdf, p.24, 45",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UREV": {
    "label": "Course study notes: s4hana_Document Reversal.pdf, p.4, 11–14",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UPA": {
    "label": "Course study notes: S4HANA_Parallel_Accounting and AA_END_USER NOTES 06022026.pdf, p.2, 10–12",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UAP1": {
    "label": "Course study notes: s4hana_accounts_payable1_updated.pdf, p.4–6",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UAP2": {
    "label": "Course study notes: s4hana_accounts_payable2_updated.pdf, p.5, 9, 16–18",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UHB": {
    "label": "Course study notes: s4hana_House_Bank_APP_Notes.pdf, p.4–5, 7–9",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UTOP": {
    "label": "Course study notes: s4hana_Terms of Payment.pdf, p.1–6",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UAR1": {
    "label": "Course study notes: S4HANA Accounts Receivable Notes.pdf, p.1–2, 7",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UAR2": {
    "label": "Course study notes: S4HANA Accounts Receivable Notes.pdf, p.28, 46–53",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "ULB": {
    "label": "Course study notes: lockbox and BAI2 Notes.pdf, p.1–4",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UBOE": {
    "label": "Course study notes: S4HANA Bills of Exchange Notes.pdf, p.1",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UAA": {
    "label": "Course study notes: FI-AA_Notes_Updated.pdf, p.2–3",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UMM": {
    "label": "Course study notes: S4HANA_MM_Integration Notes.pdf, p.13–15, 23–25",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "USD": {
    "label": "Course study notes: S4HANA_SD_Integration Notes.pdf, p.9–10",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "LORG": {
    "label": "SAP Learning: Defining and assigning the enterprise structure",
    "url": "https://learning.sap.com/courses/exploring-end-to-end-business-processes-in-sap/providing-a-general-definition-of-the-enterprise-structure-in-sap-s-4hana_caeaf054-4564-4e5b-8824-86ac6b03cf5b",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMGA": {
    "label": "SAP Learning: Components of management accounting",
    "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/describing-the-components-of-management-accounting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPA": {
    "label": "SAP Learning: Profitability management options",
    "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/outlining-profitability-management-options-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LEWM": {
    "label": "SAP Learning: Differentiating the SAP solutions for warehouse management",
    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/differentiating-the-sap-solutions-for-warehouse-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMRP": {
    "label": "SAP Learning: Understanding MRP in SAP S/4HANA",
    "url": "https://learning.sap.com/courses/exploring-production-planning-in-sap-s-4hana/understanding-mrp-in-sap-s-4hana",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMRPL": {
    "label": "SAP Learning: Outlining MRP with MRP Live",
    "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-production-planning/outlining-material-requirements-planning-with-mrp-live",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPO": {
    "label": "SAP Learning: Integration of production orders",
    "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/describing-the-integration-of-production-orders",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LQM": {
    "label": "SAP Learning: Identifying the SAP S/4HANA Quality Management functions",
    "url": "https://learning.sap.com/courses/applying-sap-s-4hana-quality-management/identifying-the-sap-s-4hana-quality-management-functions_cfc42f85-b1d7-4858-bd8f-eecec7d90d27",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPM": {
    "label": "SAP Learning: Managing maintenance orders",
    "url": "https://learning.sap.com/courses/discovering-business-processes-in-sap-intelligent-asset-management/managing-maintenance-orders",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPAY": {
    "label": "SAP Learning: Executing an automatic payment run",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/executing-an-automatic-payment-run",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBANK": {
    "label": "SAP Learning: Using bank accounts",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/using-bank-accounts",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPCP": {
    "label": "SAP Learning: Creating cost estimates with quantity structures",
    "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/creating-cost-estimates-with-quantity-structures",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LTAX": {
    "label": "SAP Learning: Maintaining taxes and tax codes",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/maintaining-taxes-and-tax-codes",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMIRO": {
    "label": "SAP Learning: Using the advanced transaction for invoice verification",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/using-the-advanced-transaction-for-invoice-verification",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMIGO": {
    "label": "SAP Learning: Posting a goods receipt with reference",
    "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-receipt-with-reference",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBILL": {
    "label": "SAP Learning: Creating billing documents in various ways",
    "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/creating-billing-documents-in-various-ways",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMAT": {
    "label": "SAP Learning: Managing the material",
    "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/managing-the-material",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPOC": {
    "label": "SAP Learning: Using the advanced transaction for purchase order creation",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/using-advanced-transaction-for-purchase-order-creation",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LVA": {
    "label": "SAP Learning: Selling to customers: sales order (retail)",
    "url": "https://learning.sap.com/courses/discovering-retail-functions-and-business-processes-in-sap-s-4hana-retail/selling-to-customers-sales-order_fb704049-b43b-49c4-b17b-daf3fc42793f",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "NCP": {
    "label": "SAP News (Dec 2025): Final transition period for compatibility packs",
    "url": "https://news.sap.com/2025/12/sap-announced-final-transition-period-for-compatibility-packs-for-sap-s-4hana-on-premise/",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "USDP": {
    "label": "Course study notes: S4HANA_SD_Integration Notes.pdf, p.2, 11–13",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UMMP": {
    "label": "Course study notes: S4HANA_MM_Integration Notes.pdf, p.23",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "LSF": {
    "label": "SAP Learning: Key functions of SAP SuccessFactors solutions",
    "url": "https://learning.sap.com/courses/exploring-end-to-end-business-processes-in-sap/introducing-sap-successfactors-solutions_c7f43ed4-8249-4a72-9c2b-bd48dbe4f809",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LEC": {
    "label": "SAP Learning: Overview of SAP SuccessFactors Employee Central",
    "url": "https://learning.sap.com/courses/navigating-the-employee-lifecycle-through-sap-successfactors/overview-of-sap-successfactors-employee-central",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "BH4": {
    "label": "SAP Community (SAP blog): SAP HCM for SAP S/4HANA available with the 2022 release",
    "url": "https://blogs.sap.com/t5/enterprise-resource-planning-blogs-by-sap/sap-human-capital-management-for-sap-s-4hana-now-available-as-part-of-the/ba-p/13405101",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "LARI": {
    "label": "SAP Learning: End-to-end overview of SAP Ariba",
    "url": "https://learning.sap.com/courses/positioning-sap-solutions-for-procurement/exploring-the-end-to-end-overview-of-sap-ariba",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSPM": {
    "label": "SAP Learning: Essential applications of spend management",
    "url": "https://learning.sap.com/courses/positioning-sap-spend-management-solutions/summarizing-essential-applications-of-spend-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBN": {
    "label": "SAP Learning: Buyer-supplier interaction through SAP Business Network",
    "url": "https://learning.sap.com/courses/overview-of-sap-business-network/explaining-the-buyer-supplier-interaction-through-sap-business-network_c4763680-5876-4771-8481-42ffc8bd4ece",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCON": {
    "label": "SAP Learning: Key capabilities of Concur Travel & Expense",
    "url": "https://learning.sap.com/courses/discovering-travel-expense-solutions/summarizing-key-capabilities-of-concur-travel-expense-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LFG": {
    "label": "SAP Learning: Key functions of SAP Fieldglass",
    "url": "https://learning.sap.com/courses/discovering-external-workforce-solutions/summarizing-the-key-functions-of-sap-fieldglass-2",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCX": {
    "label": "SAP Learning: Solutions in the SAP Customer Experience portfolio",
    "url": "https://learning.sap.com/courses/sap-customer-experience-lead-to-cash/identifying-the-solutions-in-the-sap-customer-experience-portfolio",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LIBP": {
    "label": "SAP Learning: Supply chain planning with SAP Integrated Business Planning",
    "url": "https://learning.sap.com/courses/discovering-sap-ibp-for-s-op/optimizing-supply-chain-planning-efficiency-with-sap-integrated-business-planning_b5b5261a-4bd4-462a-8d36-1140ab6e6ec8",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LTM": {
    "label": "SAP Learning: End-to-end transportation process (S/4HANA TM)",
    "url": "https://learning.sap.com/courses/planning-and-execution-in-sap-s-4hana-transportation-management/end-to-end-transportation-process",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LABAP": {
    "label": "SAP Learning: Understanding ABAP",
    "url": "https://learning.sap.com/courses/learn-the-basics-of-abap-programming-on-sap-btp/understanding-abap",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LRAP": {
    "label": "SAP Learning: Concept and architecture of RAP",
    "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/exploring-the-concept-and-architecture-of-rap",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LLAND": {
    "label": "SAP Learning: SAP system landscape",
    "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/sap-system-landscape-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCLR": {
    "label": "SAP Learning: Outlining different client roles",
    "url": "https://learning.sap.com/courses/introducing-sap-abap-platform-fundamentals/outlining-different-client-roles",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAUTH": {
    "label": "SAP Learning: Elements and terminology of the ABAP authorization concept",
    "url": "https://learning.sap.com/courses/exploring-the-authorization-concept-for-sap-s-4hana-and-sap-business-suite/explaining-elements-and-terminology-of-the-abap-authorization-concept",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LGRC": {
    "label": "SAP Learning: Describing SAP Access Control",
    "url": "https://learning.sap.com/courses/exploring-the-fundamentals-of-sap-system-security/describing-sap-access-control_d8e2aac1-e2ff-4d2e-ae86-d06fcfaa1f85",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LIAG": {
    "label": "SAP Learning: SAP Access Control vs SAP Cloud Identity Access Governance",
    "url": "https://learning.sap.com/courses/sap-cloud-identity-access-governance-implementation-and-configuration/understanding-the-differences-between-sap-access-control-and-sap-cloud-identity-access-governance",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LIS": {
    "label": "SAP Learning: API Management, Event Mesh and Cloud Integration",
    "url": "https://learning.sap.com/courses/administering-sap-integration-suite/exploring-api-management-event-mesh-and-cloud-integration",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LRFC": {
    "label": "SAP Learning: Integration technology based on BAPIs and IDocs",
    "url": "https://learning.sap.com/courses/developing-integration-scenarios-using-idoc-rfc-adapter-of-sap-process-orchestration/explaining-the-integration-technology-based-on-bapis-and-idocs-basics_db458c59-a70f-480d-b139-65065be1b9e9",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LGW": {
    "label": "SAP Learning: SAP Gateway services based on CDS views",
    "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-sap-gateway-services-based-on-cds-views",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBWDS": {
    "label": "SAP Learning: Positioning SAP Datasphere and SAP Business Data Cloud",
    "url": "https://learning.sap.com/courses/sap-bw-4hana/positioning-sap-datasphere-and-sap-business-data-cloud_af94de09-fdf8-4e52-ae9a-93806208fe96",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBDC": {
    "label": "SAP Learning: Key components of SAP Business Data Cloud",
    "url": "https://learning.sap.com/courses/positioning-sap-business-data-cloud-1/explaining-the-key-components-and-capabilities-of-sap-business-data-cloud",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBW": {
    "label": "SAP Learning: How SAP BW/4HANA supports data warehousing",
    "url": "https://learning.sap.com/courses/getting-started-building-an-on-premise-data-warehouse-using-sap-bw-4hana/describing-how-sap-bw-4hana-supports-data-warehousing_f641e3d4-4c02-40f8-a56e-8080a2371567",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCCA_MC": {
    "label": "SAP Learning: Components of Management Accounting",
    "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/describing-the-components-of-management-accounting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCCCR": {
    "label": "SAP Learning: Creating company codes",
    "url": "https://learning.sap.com/courses/maintaining-financial-accounting-core-settings/creating-company-codes",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LOKKP": {
    "label": "SAP Learning: Steps for direct activity allocation",
    "url": "https://learning.sap.com/courses/configuring-cost-center-accounting/checking-the-steps-to-ensure-direct-activity-allocation_d1b67d8f-07f9-4e2e-9682-94a116a34fc8",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LOPC": {
    "label": "SAP Learning: Managing the operating concern",
    "url": "https://learning.sap.com/courses/detailing-margin-analysis/managing-the-operating-concern_a76c22c9-6307-470d-9bb3-3e440d2f6bba",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LORGFI": {
    "label": "SAP Learning: Organizational units in Financial Accounting",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-organizational-units-in-financial-accounting-fi",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LORGSD": {
    "label": "SAP Learning: Setting up organizational units (billing)",
    "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/setting-up-organizational-units-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPLANT": {
    "label": "SAP Learning: Defining and assigning plants",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/defining-and-assigning-plants",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCCMD": {
    "label": "SAP Learning: Managing CO master data",
    "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/managing-master-data-2",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCCC": {
    "label": "SAP Learning: Creating and managing cost centers",
    "url": "https://learning.sap.com/courses/explaining-cost-center-accounting/creating-and-managing-cost-centers_e1a4e69a-1c6d-4d4d-a7f6-0c2a869be8b1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LALLOC": {
    "label": "SAP Learning: Improving universal allocation cycles",
    "url": "https://learning.sap.com/courses/configuring-cost-center-accounting/improving-universal-allocation-cycles_b61cc767-8081-4871-b061-fd1962ac840a",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCCPEC": {
    "label": "SAP Learning: Period-end closing in cost center accounting",
    "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/performing-period-end-closing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCCCRD": {
    "label": "SAP Learning: Periodic credit postings",
    "url": "https://learning.sap.com/courses/cost-center-and-internal-order-accounting-in-sap-s-4hana/explaining-periodic-credit-postings",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPCA1": {
    "label": "SAP Learning: Updating profit center actual values",
    "url": "https://learning.sap.com/courses/profit-center-accounting-in-sap-s-4hana/updating-profit-center-actual-values",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPCA2": {
    "label": "SAP Learning: Global settings for profit center accounting",
    "url": "https://learning.sap.com/courses/profit-center-accounting-in-sap-s-4hana/outlining-global-settings-for-profit-center-accounting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSEG": {
    "label": "SAP Learning: Creating profit centers and segments",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/creating-profit-centers-and-segments",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LDSP": {
    "label": "SAP Learning: Analyzing document splitting",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/analyzing-document-splitting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LIO1": {
    "label": "SAP Learning: Processing internal orders",
    "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/processing-internal-orders",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LIO2": {
    "label": "SAP Learning: Settling internal orders",
    "url": "https://learning.sap.com/courses/internal-order-accounting/settling-internal-orders_e58da147-6199-44b9-866e-7cf90a994dce",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSETP": {
    "label": "SAP Learning: The settlement profile",
    "url": "https://learning.sap.com/courses/detailing-overhead-cost-accounting/controlling-settlement-using-the-settlement-profile_cef6c062-84cf-48bf-ac7e-701fff3fc361",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCV": {
    "label": "SAP Learning: The costing variant",
    "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/explaining-the-costing-variant",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LCOC": {
    "label": "SAP Learning: Cost object controlling",
    "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/outlining-cost-object-controlling",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LWIP": {
    "label": "SAP Learning: Calculating work in process",
    "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/calculating-work-in-process-wip",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LVAR": {
    "label": "SAP Learning: Variances for delivered manufacturing orders",
    "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/calculating-variances-for-final-delivered-manufacturing-orders",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSETL": {
    "label": "SAP Learning: Settlement of manufacturing orders",
    "url": "https://learning.sap.com/courses/cost-object-controlling-in-sap-s-4hana/performing-settlement",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LML": {
    "label": "SAP Learning: Material Ledger",
    "url": "https://learning.sap.com/courses/product-cost-planning-in-sap-s-4hana/describing-material-ledger",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMA1": {
    "label": "SAP Learning: Costing-based CO-PA vs Margin Analysis",
    "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/costing-based-co-pa-vs-margin-analysis-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMA2": {
    "label": "SAP Learning: Accounting methods and Margin Analysis",
    "url": "https://learning.sap.com/courses/detailing-margin-analysis/getting-into-accounting-methods-and-margin-analysis_bcd3774d-7a99-4ef1-a710-39626b89865b",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMA3": {
    "label": "SAP Learning: Profitability management options",
    "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/outlining-profitability-management-options-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSDPA": {
    "label": "SAP Learning: Integration of CO-PA with sales",
    "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/analyzing-the-integration-with-sales-order-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LACT": {
    "label": "SAP Learning: Flow of actual data to profitability",
    "url": "https://learning.sap.com/courses/profitability-analysis-in-sap-s-4hana/defining-the-flow-of-actual-data",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAACO": {
    "label": "SAP Learning: Management accounting objects on fixed assets",
    "url": "https://learning.sap.com/courses/configuring-asset-accounting-in-sap-s4hana/assigning-management-accounting-objects-to-fixed-assets",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAACL": {
    "label": "SAP Learning: Closing activities in Asset Accounting",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/executing-closing-activities-within-asset-accounting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LUJ2": {
    "label": "SAP Learning: The concept of the Universal Journal",
    "url": "https://learning.sap.com/courses/outlining-cost-management-and-profitability-analysis/discussing-the-concept-of-the-universal-journal_f62cf151-5562-44f5-8ff6-df16fb232e94",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LLED1": {
    "label": "SAP Learning: Basic settings in G/L accounting",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/checking-the-basic-settings-in-general-ledger-g-l-accounting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LLED2": {
    "label": "SAP Learning: Maintaining ledgers",
    "url": "https://learning.sap.com/courses/maintaining-financial-accounting-core-settings/maintaining-ledgers-in-financial-accounting",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LMMCL": {
    "label": "SAP Learning: Closing activities in Materials Management",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-closing-activities-in-materials-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LGLA": {
    "label": "SAP Learning: Maintaining G/L accounts",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/maintaining-general-ledger-g-l-accounts",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LTECH": {
    "label": "SAP Learning: Technical steps in period-end closing",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-technical-steps-during-the-period-end-closing-activities",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LFYV": {
    "label": "SAP Learning: Fiscal year variants",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-fiscal-year-variants-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPP": {
    "label": "SAP Learning: Posting periods",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-posting-periods",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LDOC": {
    "label": "SAP Learning: Header and line items of FI documents",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LTAXC": {
    "label": "SAP Learning: Taxes and tax codes",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/maintaining-taxes-and-tax-codes",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBPM": {
    "label": "SAP Learning: Managing business partners",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-business-partners",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPT": {
    "label": "SAP Learning: Payment terms and cash discounts",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-payment-terms-and-cash-discounts",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAPP1": {
    "label": "SAP Learning: Company code settings for the payment program",
    "url": "https://learning.sap.com/courses/managing-automatic-payments/reviewing-company-code-settings-for-payment-program_d4a3bf91-108f-472e-9bdd-2d9b0a4b98f0",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAPP2": {
    "label": "SAP Learning: Payment methods for the payment program",
    "url": "https://learning.sap.com/courses/managing-automatic-payments/payment-methods-for-the-payment-program_ca945fa8-28bd-4d8c-bb1b-4d8075e6fffc",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAPP3": {
    "label": "SAP Learning: Bank section of the payment program",
    "url": "https://learning.sap.com/courses/managing-automatic-payments/bank-section-for-the-payment-program_f0a57ea0-49e5-4bb5-be6e-43c0d337259f",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPRUN": {
    "label": "SAP Learning: Running the payment program",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/running-the-payment-program",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LDUN": {
    "label": "SAP Learning: Configuring the dunning program",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/configuring-the-dunning-program",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LSGL": {
    "label": "SAP Learning: Special G/L transaction use cases",
    "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/outlining-special-g-l-transaction-use-cases",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LDP": {
    "label": "SAP Learning: SD and FI integration for down payments",
    "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/exploring-the-integration-of-sd-and-fi-for-down-payment-processing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LDPA": {
    "label": "SAP Learning: Posting down payments",
    "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/posting-down-payments",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LOIC": {
    "label": "SAP Learning: Open item clearing",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/performing-open-item-clearing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LPDIF": {
    "label": "SAP Learning: Payment differences",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-payment-differences",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LXRD": {
    "label": "SAP Learning: Exchange rate differences",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/managing-exchange-rate-differences",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAA1": {
    "label": "SAP Learning: Asset Accounting configuration data",
    "url": "https://learning.sap.com/courses/configuring-basic-settings-for-asset-accounting/checking-asset-accounting-configuration-data_ac2e5522-4176-4e52-9216-ea25f57caef9",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAA2": {
    "label": "SAP Learning: Asset Accounting company code settings",
    "url": "https://learning.sap.com/courses/configuring-basic-settings-for-asset-accounting/defining-asset-accounting-specific-company-code-settings_a89c6ad1-a546-41cd-ba75-87159daacfa0",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBAM": {
    "label": "SAP Learning: Bank master data in Bank Account Management",
    "url": "https://learning.sap.com/learning-journeys/overview-of-financials-in-sap-s-4hana/capturing-bank-master-data-in-bank-account-management_dd44dd42-1aa1-4191-aa4e-80104a38bbf5",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LBILLAD": {
    "label": "SAP Learning: Account determination in billing",
    "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/setting-up-account-determination",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LFCV": {
    "label": "SAP Learning: Foreign currency valuation",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-the-foreign-currency-valuation",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LACR": {
    "label": "SAP Learning: Purchase order accruals",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/accruals-management-purchase-order-accruals",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LFCC": {
    "label": "SAP Learning: Financial Closing cockpit",
    "url": "https://learning.sap.com/courses/configuring-the-financial-closing-in-sap-s-4hana/managing-the-financial-closing-cockpit",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAAD2": {
    "label": "SAP Learning: Automatic account determination (MM)",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/describing-automatic-account-determination",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "LAAD3": {
    "label": "SAP Learning: Account determination for specific transactions (MM)",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/setting-up-account-determination-for-specific-transactions",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "HKKS": {
    "label": "SAP Help (S/4HANA Finance): Variance calculation KKS1H",
    "url": "https://help.sap.com/saphelp_sfin100/helpdata/en/b7/518f53797b590de10000000a44176d/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "CTC": {
    "label": "SAP Community (member blog): S/4HANA Finance new vs old transaction codes",
    "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/s-4hana-finance-new-vs-old-transaction-code/ba-p/13409452",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "BTAC": {
    "label": "SAP Community, Gianluca Taccone: What you should know about Controlling in S/4HANA, part 1",
    "url": "https://blogs.sap.com/2020/04/23/what-you-should-know-about-controlling-in-sap-s-4hana.-part-1/",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "BNAA": {
    "label": "SAP Community, Ajeet Kumar Agarwal: S/4HANA New Asset Accounting key aspects",
    "url": "https://blogs.sap.com/2017/03/25/s4-hana-new-asset-accounting-considering-key-aspects/",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "BBAM": {
    "label": "SAP Community, Mandeep Singh Grover: Bank Account Management in S/4HANA",
    "url": "https://blogs.sap.com/2020/09/24/bank-account-management-in-sap-s-4-hana-a-master-data-perspective/",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "BLBX": {
    "label": "SAP Community (blog by SAP): Lockbox deep dive in S/4HANA",
    "url": "https://answers.sap.com/t5/enterprise-resource-planning-blogs-by-sap/lockbox-deep-dive-in-sap-s-4hana/ba-p/13470965",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "BECP": {
    "label": "SAP Community (member blog): Posting from Employee Central Payroll to S/4HANA",
    "url": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/posting-documents-from-employee-central-payroll-to-s-4-hana/ba-p/13500002",
-   "tier": 3
+   "tier": 3,
+   "checked": "2026-12-12"
   },
   "NGL": {
    "label": "Course study notes: s4hana_general_ledger and basic config (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NMM": {
    "label": "Course study notes: S4HANA_MM_Integration Notes (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NSD": {
    "label": "Course study notes: S4HANA_SD_Integration Notes (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NAR": {
    "label": "Course study notes: S4HANA Accounts Receivable Notes (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NAP1": {
    "label": "Course study notes: s4hana_accounts_payable1_updated (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NAP2": {
    "label": "Course study notes: s4hana_accounts_payable2_updated (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NPA": {
    "label": "Course study notes: S4HANA_Parallel_Accounting and AA_END_USER NOTES (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NTOP": {
    "label": "Course study notes: s4hana_Terms of Payment (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NINT": {
    "label": "Course study notes: s4hana_Interest Calculations (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NFX": {
    "label": "Course study notes: s4hana_Foreign Currency Configuration and Testing (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NHB": {
    "label": "Course study notes: s4hana_House_Bank_APP_Notes (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NBOE": {
    "label": "Course study notes: S4HANA Bills of Exchange Notes (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NCLR": {
    "label": "Course study notes: s4hana_Clearing difference (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NXCC": {
    "label": "Course study notes: s4hana_Cross Company Document Posting (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NREV": {
    "label": "Course study notes: s4hana_Document Reversal (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "NTAX": {
    "label": "Course study notes: s4hana_tax on sales and purchase (IMG paths and steps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "UFIO": {
    "label": "Contributed file: FIORI_APP_Configuration1.xlsx (app list with SAP Fiori apps reference library links)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "X_DTP": {
    "label": "SAP Learning: Document types in purchasing",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/creating-document-types-in-purchasing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_REL": {
    "label": "SAP Learning: Release procedures for purchase orders",
    "url": "https://learning.sap.com/courses/exploring-operational-procurement-in-sap-s-4hana/processing-release-procedures-for-purchase-orders_b4d10eab-5570-4b08-b90f-e236ddddb2ae",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_FWF": {
    "label": "SAP Learning: Flexible workflows in purchasing",
    "url": "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/setting-up-flexible-workflows-in-purchasing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_BPS": {
    "label": "SAP Learning: Business partner settings for suppliers",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/defining-settings-for-business-partners",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_MVT": {
    "label": "SAP Learning: Setting up movement types",
    "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/setting-up-movement-types-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_GRM": {
    "label": "SAP Learning: Goods receipt with reference",
    "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-receipt-with-reference",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_UGI": {
    "label": "SAP Learning: Unplanned goods issues",
    "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-unplanned-goods-issues",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_P2PS": {
    "label": "SAP Learning: Procure-to-pay capabilities in S/4HANA",
    "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovation-in-sap-s-4hana-sourcing-and-procurement/understanding-the-capabilities-of-the-procure-to-pay-solution_d9d06458-9eec-4938-9678-d7c6659e2f1e",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_MATS": {
    "label": "SAP Learning: Material master simplifications",
    "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovation-in-sap-s-4hana-sourcing-and-procurement/listing-simplifications-for-the-material-master-in-sap-s-4hana_acda4aa1-4ce7-4bb4-a41b-745dd33621f9",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_AGC": {
    "label": "SAP Learning: Account grouping code",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/subdividing-a-transaction-with-the-account-grouping-code",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_VCR": {
    "label": "SAP Learning: Valuation classes and account category references",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/creating-valuation-classes-and-account-category-references",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_SPC": {
    "label": "SAP Learning: Account determination special cases",
    "url": "https://learning.sap.com/courses/cross-functional-customizing-in-sap-s-4hana-materials-management/adjusting-account-determination-for-special-cases",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_IVV": {
    "label": "SAP Learning: Invoices with variances",
    "url": "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/entering-invoices-with-variances-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_IVB": {
    "label": "SAP Learning: Further blocking reasons",
    "url": "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/use-further-blocking-reasons",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_GRIR": {
    "label": "SAP Learning: Fiori apps for GR/IR reconciliation",
    "url": "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/using-fiori-apps-for-gr-ir-reconciliation",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_STO": {
    "label": "SAP Learning: Stock transfers between plants",
    "url": "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/performing-stock-transfers-between-plants",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_STO2": {
    "label": "SAP Learning: Options for stock transfer",
    "url": "https://learning.sap.com/courses/configuring-cross-application-processes-in-sap-s-4hana-sales-and-procurement/identifying-different-options-for-executing-a-stock-transfer",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_3RD": {
    "label": "SAP Learning: Third-party: billing the customer",
    "url": "https://learning.sap.com/courses/configuring-cross-application-processes-in-sap-s-4hana-sales-and-procurement/billing-the-customer",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_GIPO": {
    "label": "SAP Learning: Goods issues for production orders",
    "url": "https://learning.sap.com/learning-journeys/exploring-business-processes-in-sap-s4-hana-discrete-shopfloor-control/posting-goods-issues-for-production-orders_f5cc56c2-9b3f-42e8-a745-a4cf185e612b",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM1": {
    "label": "SAP Learning: Introducing S/4HANA EWM",
    "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-ewm-for-sap-s-4hana-cloud-private-edition/introducing-sap-s4-hana-extended-warehouse-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM2": {
    "label": "SAP Learning: SAP solutions for warehouse management",
    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/differentiating-the-sap-solutions-for-warehouse-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM3": {
    "label": "SAP Learning: Warehouse structures",
    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/outlining-warehouse-structures",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM4": {
    "label": "SAP Learning: Creating storage bins",
    "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/creating-storage-bins",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM5": {
    "label": "SAP Learning: Warehouse process types",
    "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/applying-warehouse-process-types",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM6": {
    "label": "SAP Learning: Storage control",
    "url": "https://learning.sap.com/courses/processes-in-sap-s-4hana-ewm/applying-storage-control",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM7": {
    "label": "SAP Learning: Delivery document integration",
    "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/setting-up-delivery-document-integration",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EWM8": {
    "label": "SAP Learning: Goods receipt for embedded EWM",
    "url": "https://learning.sap.com/courses/basic-customizing-in-sap-s-4hana-ewm/posting-goods-receipt-for-embedded-ewm",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_QM1": {
    "label": "SAP Learning: QM master data",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-the-required-master-data",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_QM2": {
    "label": "SAP Learning: QM view of the material master",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/enhancing-the-material-master",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_QM3": {
    "label": "SAP Learning: QM at goods receipt",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_QM4": {
    "label": "SAP Learning: Lifecycle of an inspection lot",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/explaining-the-lifecycle-of-an-inspection-lot",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_QM5": {
    "label": "SAP Learning: Configuring usage decisions",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/configuring-usage-decisions",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_QM6": {
    "label": "SAP Learning: Inspection lots for production goods receipt",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/processing-of-inspection-lots-for-the-goods-receipt-for-the-production-order",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_SDORG": {
    "label": "SAP Learning: Organizational units in S/4HANA Sales",
    "url": "https://learning.sap.com/courses/exploring-sap-s-4hana-sales-essentials/identifying-organizational-units-in-sap-s-4hana-sales_ddb48d1e-1f57-46bd-8d13-d8e4ef6d0560",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_ITC": {
    "label": "SAP Learning: Configuring an item category",
    "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-an-item-category-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_SLC": {
    "label": "SAP Learning: Configuring schedule line categories",
    "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-schedule-line-categories",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_CPY": {
    "label": "SAP Learning: Copy control for sales documents",
    "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-copying-control-for-sales-documents",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_PRC1": {
    "label": "SAP Learning: The condition technique",
    "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_PRC2": {
    "label": "SAP Learning: Configuring pricing",
    "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/configuring-pricing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_SDDM": {
    "label": "SAP Learning: Sales data model simplifications",
    "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/identifying-data-model-simplifications-in-sap-s-4hana_fd1c3867-7016-40f1-9e98-3d44a5e81f25",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_CRM": {
    "label": "SAP Learning: SAP Credit Management",
    "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-sap-credit-management_d6b177ee-a8bb-4b77-80dc-87c04a9dd3f1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_ATP": {
    "label": "SAP Learning: Advanced ATP in S/4HANA",
    "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/using-advanced-available-to-promise-aatp-in-sap-s-4hana_ef38afd2-4730-433f-854a-613b8e4afec5",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_DLV1": {
    "label": "SAP Learning: Processing outbound deliveries",
    "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/processing-outbound-deliveries",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_DLV2": {
    "label": "SAP Learning: Executing the shipping process",
    "url": "https://learning.sap.com/courses/exploring-sap-s-4hana-sales-essentials/executing-the-shipping-process_e796d891-1485-4b97-874b-f4cbcbd9dbc9",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_DLV3": {
    "label": "SAP Learning: Posting a goods issue",
    "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/posting-a-goods-issue",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_BIL2": {
    "label": "SAP Learning: Billing: output, technical information, accounting",
    "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/getting-more-information-on-output-management-technical-information-and-basics-of-accounting-principles",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_BIL3": {
    "label": "SAP Learning: Billing functionality in S/4HANA",
    "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/using-billing-functionality-in-sap-s-4hana_c98c3917-bdd2-461a-a430-80effce890ac",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_PPMD": {
    "label": "SAP Learning: Master data for discrete manufacturing",
    "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s4-hana-discrete-shopfloor-control/analyzing-master-data-for-discrete-manufacturing_b433d06b-61c9-4c99-858b-b9c596a97cad",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_MRPL1": {
    "label": "SAP Learning: Planning selected materials interactively (MRP Live)",
    "url": "https://learning.sap.com/courses/consumption-based-planning-and-forecasting-in-sap-cloud-erp/planning-selected-materials-interactively",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_MRPL2": {
    "label": "SAP Learning: MRP with MRP Live",
    "url": "https://learning.sap.com/courses/exploring-business-processes-in-sap-s-4hana-production-planning/outlining-material-requirements-planning-with-mrp-live",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_MRP3": {
    "label": "SAP Learning: Understanding MRP in S/4HANA",
    "url": "https://learning.sap.com/courses/exploring-production-planning-in-sap-s-4hana/understanding-mrp-in-sap-s-4hana",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_MRPA": {
    "label": "SAP Learning: Customizing MRP areas",
    "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/customizing-mrp-areas",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_PPDS": {
    "label": "SAP Learning: Advanced planning PP/DS in S/4HANA",
    "url": "https://learning.sap.com/courses/exploring-advanced-production-planning-with-sap-s-4hana-pp-ds/outlining-advanced-planning-pp-ds-in-sap-s-4hana-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_POT": {
    "label": "SAP Learning: Configuring production order types (cloud)",
    "url": "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-execution/configuring-production-order-types",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_POP": {
    "label": "SAP Learning: Production order processing",
    "url": "https://learning.sap.com/courses/exploring-end-to-end-business-processes-in-sap/production-order-processing_b61dc067-bab8-461e-aa8a-2331d7d04bf4",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_POC": {
    "label": "SAP Learning: Steps of production order processing",
    "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/executing-the-various-steps-of-production-order-processing",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_PPCO": {
    "label": "SAP Learning: MTS production process steps (production accounting)",
    "url": "https://learning.sap.com/courses/explaining-scenarios-in-production-accounting/outlining-the-mts-production-process-steps",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EAM1": {
    "label": "SAP Learning: Technical asset structures",
    "url": "https://learning.sap.com/courses/discovering-sap-enterprise-asset-management/explaining-technical-asset-structures_bcb5b28f-a3a4-4ad6-bd20-1510a79a0517",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EAM2": {
    "label": "SAP Learning: Initiating and screening maintenance",
    "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-asset-management/initiating-and-screening-maintenance_c2b7750e-916c-485a-b22c-b3964f75fb7a",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EAM3": {
    "label": "SAP Learning: Managing maintenance orders",
    "url": "https://learning.sap.com/courses/discovering-business-processes-in-sap-intelligent-asset-management/managing-maintenance-orders",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EAM4": {
    "label": "SAP Learning: Maintenance plans",
    "url": "https://learning.sap.com/courses/exploring-preventive-maintenance-in-sap-s-4hana-asset-management/describing-maintenance-plans",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_EAM5": {
    "label": "SAP Learning: Settlement in asset management",
    "url": "https://learning.sap.com/courses/customizing-in-sap-s-4hana-asset-management/settlement",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_TM1": {
    "label": "SAP Learning: Defining freight units",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/defining-freight-units",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_TM2": {
    "label": "SAP Learning: TM features and functions",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-the-transportation-management-features-and-functions",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_TM3": {
    "label": "SAP Learning: Organizational structures for TM",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-organizational-structures-for-transportation-management_bcf99d5c-685b-42d0-8586-1bb6c468d128",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_TM4": {
    "label": "SAP Learning: Charge calculation master data",
    "url": "https://learning.sap.com/courses/charges-and-settlement-in-sap-s-4hana-transportation-management/managing-charge-calculation-master-data-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_TM5": {
    "label": "SAP Learning: Freight settlement documents",
    "url": "https://learning.sap.com/courses/charges-and-settlement-in-sap-s-4hana-transportation-management/creating-freight-settlement-documents",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "X_TM6": {
    "label": "SAP Learning: Distributing freight costs",
    "url": "https://learning.sap.com/courses/charges-and-settlement-in-sap-s-4hana-transportation-management/distributing-freight-costs-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "UAPL": {
    "label": "Contributed file: AppList.xlsx (SAP Fiori apps library export, 3,841 apps)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "BD9": {
    "label": "SAP Best Practices test script: Sell from Stock (BD9_IE and BD9_IN), S/4HANA Cloud Public Edition, 2026-07-01 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "BH1": {
    "label": "SAP Best Practices test script: Corrective Maintenance (BH1_IN), S/4HANA Cloud Public Edition, 2026-07-01 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "J58": {
    "label": "SAP Best Practices test script: Accounting and Financial Close (J58_IN and J58_JP), S/4HANA Cloud Public Edition, 2026-07-01 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "J45": {
    "label": "SAP set-up instructions: Setting Up Procurement of Direct Materials (J45), S/4HANA Cloud Public Edition, 2026-06-16 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "BJ5": {
    "label": "SAP Best Practices test script: Make-to-Stock Production – Discrete Manufacturing (BJ5_US), S/4HANA Cloud Public Edition, 2026-07-01 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "BF7": {
    "label": "SAP Best Practices test script: Period-End Closing – Maintenance Orders (BF7_SE), S/4HANA Cloud Public Edition, 2026-08-02 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L_AUTH": {
    "label": "SAP Learning: Maintaining User Authorizations with Roles and Profiles",
    "url": "https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/maintaining-user-authorizations-with-roles-and-profiles",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_TMS": {
    "label": "SAP Learning: Setting Up the Transport Management System (TMS)",
    "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/setting-up-the-transport-management-system-tms--1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_TRP": {
    "label": "SAP Learning: Importing Transport Requests",
    "url": "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/the-transport-process-1",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_LAND": {
    "label": "SAP Learning: Exploring System Landscapes (S/4HANA Cloud Public Edition)",
    "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/exploring-system-landscapes",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_GW": {
    "label": "SAP Learning: Managing an SAP Gateway Service",
    "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/managing-an-sap-gateway-service",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_ABAPC": {
    "label": "SAP Learning: Exploring the ABAP Cloud Development Model",
    "url": "https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/exploring-the-abap-cloud-development-model_cd64db9d-409e-4f09-8ffa-3597a3cf3960",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_CDS": {
    "label": "SAP Learning: Exploring ABAP Core Data Services",
    "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/exploring-abap-core-data-services_f6b58d1f-ca51-461b-8355-aef95aa3864e",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_CDSAC": {
    "label": "SAP Learning: Preventing Unauthorized Access to Data (CDS access control)",
    "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/preventing-unauthorized-access-to-data_e73ee8f7-8547-44d6-95a8-2675a62ee0cf",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_RAPBO": {
    "label": "SAP Learning: Defining Business Objects and their Behavior (RAP)",
    "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/defining-business-objects-and-their-behavior",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_RAPDR": {
    "label": "SAP Learning: Understanding the Draft Concept (RAP)",
    "url": "https://learning.sap.com/courses/building-transactional-apps-with-the-abap-restful-application-programming-model/understanding-the-draft-concept",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_GRC": {
    "label": "SAP Learning: Introducing SAP Access Control Components",
    "url": "https://learning.sap.com/courses/discovering-the-main-functionalities-of-sap-access-control/introducing-sap-access-control-components_b70e473d-74dd-4966-b639-4f8d8d6b3d79",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_EAM": {
    "label": "SAP Learning: Preparing Emergency Access Management",
    "url": "https://learning.sap.com/courses/discovering-the-main-functionalities-of-sap-access-control/preparing-emergency-access-management_a02a6da6-e3aa-4d9f-a060-124b711e3a67",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "H_IDOC": {
    "label": "SAP Help (NetWeaver 7.3): Configuring ALE outbound IDocs to the Integration Server",
    "url": "https://help.sap.com/saphelp_nw73/helpdata/en/48/a9bcca7e28674be10000000a421937/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "H_RFC": {
    "label": "SAP Help (NetWeaver 7.3): RFC variants (sRFC, aRFC, tRFC, qRFC, bgRFC)",
    "url": "https://help.sap.com/saphelp_nw73/helpdata/en/48/88068ad9134076e10000000a42189d/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L_ISCAP": {
    "label": "SAP Learning: Understanding Capabilities (SAP Integration Suite)",
    "url": "https://learning.sap.com/courses/administering-sap-integration-suite/understanding-capabilities",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_CPI": {
    "label": "SAP Learning: Introducing Cloud Integration",
    "url": "https://learning.sap.com/learning-journeys/developing-with-sap-integration-suite/introducing-cloud-integration_b3692797-cbf6-44ac-9b05-20b77411fa96",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_APIM": {
    "label": "SAP Learning: Understanding the Components of API Management",
    "url": "https://learning.sap.com/learning-journey/developing-with-sap-integration-suite/creating-an-api_b3973a9a-62ce-4a5e-b59a-c0ddf6924de5",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_DSP": {
    "label": "SAP Learning: Describing SAP Datasphere",
    "url": "https://learning.sap.com/courses/exploring-sap-datasphere-1/describing-sap-datasphere_b2460800-7b02-4d79-b9b5-6394f0478066",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_DSPRF": {
    "label": "SAP Learning: Working with Replication Flows (SAP Datasphere)",
    "url": "https://learning.sap.com/courses/exploring-sap-datasphere-1/working-with-replication-flows_f38ca7cf-56b7-43a0-a8ae-62da2e0613b2",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "N_BDC": {
    "label": "SAP News (Feb 2025): SAP and Databricks open a bold new era of data and AI (SAP Business Data Cloud)",
    "url": "https://news.sap.com/2025/02/sap-databricks-open-bold-new-era-data-ai/",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L_SACM": {
    "label": "SAP Learning: Explaining Where the Data Comes From (SAC import vs live models)",
    "url": "https://learning.sap.com/courses/designing-data-models-and-transforming-data-in-sap-analytics-cloud/explaining-the-difference-between-import-and-live-model-types_b96b019f-365a-497a-9a95-c84038c6d971",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_BW": {
    "label": "SAP Learning: Outlining the Data Flow (SAP BW/4HANA)",
    "url": "https://learning.sap.com/courses/getting-started-building-an-on-premise-data-warehouse-using-sap-bw-4hana/outlining-the-data-flow_e7ca1018-af16-4f69-ba13-ca8e5f420f65",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_CXINT": {
    "label": "SAP Learning: Listing Integration Scenarios (SAP Sales and Service Cloud V2 with SAP S/4HANA)",
    "url": "https://learning.sap.com/learning-journeys/integrating-sap-sales-cloud-and-sap-service-cloud-version-2-with-sap-s-4hana/listing-integration-scenarios",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_COMM": {
    "label": "SAP Learning: Commerce and SAP S/4HANA Integration Foundations",
    "url": "https://learning.sap.com/courses/commerce-and-s-4hana-integration-foundations",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_EMS": {
    "label": "SAP Learning: Exploring SAP CX Integrations and Connectors (SAP Emarsys)",
    "url": "https://learning.sap.com/courses/implementing-data-inputs-and-integrations-in-sap-engagement-cloud-emarsys-edition/exploring-sap-cx-integrations-and-connectors",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_ARINT": {
    "label": "SAP Learning: Exploring System Integrational Aspects (procurement)",
    "url": "https://learning.sap.com/courses/procurement-process-overview/exploring-system-integrational-aspects",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_BNPO": {
    "label": "SAP Learning: Describing the Purchase Order Collaboration Process Flow (SAP Business Network)",
    "url": "https://learning.sap.com/courses/sap-business-network-supply-chain-collaboration-purchase-order-collaboration-features-and-functions/describing-the-purchase-order-collaboration-process-flow_c456367a-18f4-4cf7-8ab0-a6059daf3843",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_ICS": {
    "label": "SAP Learning: Explaining SAP Integration with SAP Concur Solutions Fundamentals",
    "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/explaining-sap-integration-with-sap-concur-solutions-fundamentals",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_FGINT": {
    "label": "SAP Learning: Exploring Integration Capabilities in SAP Fieldglass",
    "url": "https://learning.sap.com/courses/introducing-sap-fieldglass/exploring-integration-capabilities-in-sap-fieldglass",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_SFINT": {
    "label": "SAP Learning: Integrating with other SAP SuccessFactors Solutions",
    "url": "https://learning.sap.com/learning-journeys/explore-sap-successfactors-solutions/integrating-with-other-sap-successfactors-solutions_bea69dce-82b6-45c3-a976-ba797ff44341",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_ECHYB": {
    "label": "SAP Learning: Describing the Implementation Process for the Hybrid Integration Scenario (Employee Central and S/4HANA)",
    "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/describing-the-implementation-process-for-hybrid-integration-scenario",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_ECREP": {
    "label": "SAP Learning: Setting Up SAP S/4HANA for Replication (from Employee Central)",
    "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/setting-up-sap-s-4hana-for-replication",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_ECMAP": {
    "label": "SAP Learning: Defining Mapping Types for Employee Data Replication",
    "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/preparing-systems-for-replication-from-sap-successfactors-employee-central-to-sap-s-4hana",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_PATHS": {
    "label": "SAP Learning: Describing the Customer Transition Paths to SAP S/4HANA Cloud Private Edition",
    "url": "https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition/describing-the-customer-transition-paths-to-sap-s-4hana-cloud-private-edition_b8aa0951-21d6-44d0-b9f5-81cd24b2b8bb",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_CONV": {
    "label": "SAP Learning: Analyzing System Conversion",
    "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/analyzing-system-conversion",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_SDT": {
    "label": "SAP Learning: Illustrating Selective Data Transition",
    "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/illustrating-selective-data-transition",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_SIC": {
    "label": "SAP Learning: Performing the Simplification Item Checks",
    "url": "https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/performing-the-simplification-item-checks",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_CCA": {
    "label": "SAP Learning: Performing the Custom Code Analysis",
    "url": "https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/performing-the-custom-code-analysis",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_DMC": {
    "label": "SAP Learning: Introducing the SAP S/4HANA Migration Cockpit",
    "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/introducing-the-sap-s-4hana-migration-cockpit",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_ACT": {
    "label": "SAP Learning: Analyzing Each Phase of SAP Activate",
    "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/analyzing-each-phase-of-sap-activate",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "M_CERT": {
    "label": "SAP Learning Help Center: SAP Certification program",
    "url": "https://learning.sap.com/helpcenter/certification-support/certification-program",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L_TMEWM": {
    "label": "SAP Learning: Integrating Transportation and Warehouse Management",
    "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/integrating-transportation-and-warehouse-management",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_IBPRTI": {
    "label": "SAP Learning: Real-Time Integration (SAP IBP order-based planning)",
    "url": "https://learning.sap.com/courses/discovering-order-based-supply-planning-response-with-sap-ibp/real-time-integration",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_MATSD": {
    "label": "SAP Learning: Using Organizational Units and Master Data in SAP S/4HANA Sales",
    "url": "https://learning.sap.com/courses/executing-basic-erp-processes-with-sap-s-4hana/using-organizational-units-and-master-data-in-sap-s-4hana-sales",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "1FM": {
    "label": "SAP Best Practices test script: Quality Management in Procurement (1FM_US), S/4HANA Cloud Public Edition, 2026-07-01 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "J62": {
    "label": "SAP Best Practices test script: Asset Accounting (J62_IN), S/4HANA Cloud Public Edition, 2026-07-01 (contributed copy)",
    "url": "",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "BBP": {
    "label": "Contributed: FI business blueprints from an S/4HANA Private Cloud project (8 documents, 2025; client withheld). Used only for standard SAP transactions and steps, not the client's own design.",
    "url": "",
-   "tier": 4
+   "tier": 4,
+   "checked": "2026-12-12"
   },
   "K_WHTIN": {
    "label": "SAP Knowledge Base Article 2919161: FAQ on India withholding tax (TDS)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2919161",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_CHLN": {
    "label": "SAP Knowledge Base Article 1936104: error 8I704 when posting in J1INCHLN (TDS challan)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/1936104",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "H_CHK": {
    "label": "SAP Help (ERP 6.0 EhP7): Check Management",
    "url": "https://help.sap.com/doc/erp2005_ehp_07/6.07/en-US/67/0ac5536a51204be10000000a174cb4/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "H_TRMIN": {
    "label": "SAP Help (contributed copy): Treasury and Risk Management - India (TRM), GST and withholding tax, SAP S/4HANA 2025 FPS02 (Oct 2026)",
    "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/a960537583144eaeb4d94cad703f809d?locale=en-US&version=2025.002",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "U_GSTLAW": {
    "label": "Contributor's note (from the GST portal's definition of 'GST Law'), pasted 2026-12-12",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "G_FAQ": {
    "label": "GST Council (Sept 2025): FAQs on GST rate changes recommended by the 56th GST Council meeting",
    "url": "https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "G_AIR": {
    "label": "All India Radio News (Jan 2026): Government notifies 1 February as start of additional excise duty on tobacco products",
    "url": "https://www.newsonair.gov.in/govt-notifies-february-1st-as-date-from-which-additional-excise-duty-to-be-levied-on-tobacco-products",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "G_PIB": {
    "label": "PIB (Sept 2025): Next-generation GST reforms, rate changes from the 56th GST Council meeting",
    "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202594628401.pdf",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "U_GSTRATES": {
    "label": "Contributor's note: revised GST slab table, pasted 2026-12-12 (only rows confirmed by GST Council or PIB were used)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "U_CLS": {
    "label": "Course study notes: SAP class screenshots (SAP GUI user menu and ABAP Dictionary screens from a training system), 2026",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "K_FBCJ": {
    "label": "SAP Knowledge Base Article 3555267: Cash Journal, transaction FBCJ overview",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3555267",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L_DDICT": {
    "label": "SAP Learning: Creating database tables (ABAP Dictionary and CDS)",
    "url": "https://learning.sap.com/courses/building-data-models-with-the-abap-dictionary-and-abap-core-data-services/creating-database-tables_ebc1477d-96ed-414b-82d4-4171da43f4a6",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "U_PN": {
    "label": "Course study notes: personal FICO & MM revision notes (AI-assisted), Dec 2026. Only rows confirmed by SAP or reference sources were used",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "H_SFINV": {
    "label": "SAP Help (SAP Simple Finance): tables replaced by views (BSID, BSAD, BSIK, BSAK, KNC1, KNC3, LFC1, LFC3)",
    "url": "https://help.sap.com/saphelp_sfin100/helpdata/en/4e/868d5389a7f37ae10000000a44176d/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_MATDOC": {
    "label": "SAP Knowledge Base Article 2690104 (quoting SAP Note 2206980): material documents are stored in MATDOC only, not in MKPF and MSEG",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2690104",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "R_ANLZ": {
    "label": "SAP data dictionary reference (sapdatasheet.org): ANLZ Time-Dependent Asset Allocations; ANLBZA Time-Dependent Depreciation Terms",
    "url": "https://www.sapdatasheet.org/abap/tabl/anlbza.html",
-   "tier": 4
+   "tier": 4,
+   "checked": "2026-12-12"
   },
   "U_ABAPCLS": {
    "label": "Course study notes: classic ABAP class slides and SAP GUI screenshots (DDIC, reports, ALV, internal tables, RICEFW), May–June 2026",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "K_DECL": {
    "label": "SAP Knowledge Base Article 1960840: not all tables declustered/depooled on migration to Suite on HANA",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/1960840",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "R_LSMW": {
    "label": "Precisely (vendor blog): The risks of using LSMW for data migrations into SAP S/4HANA",
    "url": "https://www.precisely.com/blog/sap-automation/the-risks-of-using-lsmw-for-data-migrations-into-sap-s-4hana/",
-   "tier": 4
+   "tier": 4,
+   "checked": "2026-12-12"
   },
   "K_GSTRATE": {
    "label": "SAP Knowledge Base Article 3653105: GST rate changes of 22 Sept 2025 in S/4HANA Cloud (tax codes, condition records, G/L accounts)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3653105",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_GSTTDS": {
    "label": "SAP Knowledge Base Article 3553210: GST TDS implementation in S/4HANA Cloud Public Edition (input condition types JICG, JISG, JIIG, JIUG)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3553210",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_GSTFI": {
    "label": "SAP Knowledge Base Article 3554262: GST IN: FB60/FB70 tax calculation and the MM/SD access sequences",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3554262",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_HSN": {
    "label": "SAP Knowledge Base Article 3785209: Retrieving HSN/SAC details for customer and supplier invoices (material-plant level)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3785209",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_FTXP": {
    "label": "SAP Knowledge Base Article 2946871: GST IN: tax percentage not saved in FTXP (keywords JICG, JISG, JIIG, JOCG, JOSG, JOIG)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2946871",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_JGS": {
    "label": "SAP Knowledge Base Article 2877942: GST IN: access sequences JGSI/JGSO reset after S/4HANA upgrade",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2877942",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_TAXINN": {
    "label": "SAP Knowledge Base Article 2374453: Telling TAXINJ (formula-based) from TAXINN (condition-based)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2374453",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_BUPLA": {
    "label": "SAP Knowledge Base Article 2431602: GST India: GSTIN on the business place (J_1BBRANCV), plants abroad not supported",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2431602",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_BPGSTIN": {
    "label": "SAP Knowledge Base Article 3658532: GSTIN of a business partner is stored as a BP tax number (DFKKBPTAXNUM)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3658532",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "D_EINV": {
    "label": "SAP webinar deck (Mar 2020): India e-invoicing with SAP Document Compliance",
    "url": "https://assets.dm.ux.sap.com/webinars/sap-user-groups-k4u/pdfs/200316_sap_india_einvoicing.pdf",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "L_XCC": {
    "label": "SAP Learning: Posting cross-company code transactions",
    "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/posting-cross-company-code-transactions",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_VAL": {
    "label": "SAP Learning: Maintaining and executing validations",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/maintaining-and-executing-validations",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "L_SUB": {
    "label": "SAP Learning: Validations and substitutions (maintaining and executing substitutions)",
    "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/maintaining-and-executing-substitutions",
-   "tier": 2
+   "tier": 2,
+   "checked": "2026-12-12"
   },
   "H_VAL": {
    "label": "SAP Help: What are validations? (FI-SL, matrix validation at call-up point 0003)",
    "url": "https://help.sap.com/doc/f9bfd953189a424de10000000a174cb4/3.6/en-US/25bed953189a424de10000000a174cb4.html",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_OB28": {
    "label": "SAP Knowledge Base Articles 2503724 and 3635466: validations and substitutions (OB28, OBBH)",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3635466",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "K_F4406": {
    "label": "SAP Knowledge Base Article 2892205: Manage Substitution/Validation Rules app (F4406) and its business contexts",
    "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2892205",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "H_INT": {
    "label": "SAP Help (ERP): Modifying interest rates (time-dependent terms, reference interest rates)",
    "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/84/85c2531bb9b44ce10000000a174cb4/content.htm",
-   "tier": 1
+   "tier": 1,
+   "checked": "2026-12-12"
   },
   "U_VAL": {
    "label": "Course study notes: Validation example (reference field required for document type SA)",
    "url": "",
-   "tier": "user"
+   "tier": "user",
+   "checked": "2026-12-12"
   },
   "BBPC": {
    "label": "Contributed: FI/CO configuration document from an S/4HANA project (2026; client withheld). Used only for standard IMG activity names, menu paths and transaction codes, not the client's own design.",
    "url": "",
-   "tier": 4
+   "tier": 4,
+   "checked": "2026-12-13"
   }
  },
  "nodes": [
@@ -2069,7 +2454,8 @@
     }
    ],
    "archive": [],
-   "short": "S/4HANA"
+   "short": "S/4HANA",
+   "status": "current"
   },
   {
    "id": "ecc",
@@ -2173,7 +2559,8 @@
     }
    ],
    "archive": [],
-   "short": "ECC 6.0"
+   "short": "ECC 6.0",
+   "status": "current"
   },
   {
    "id": "hana",
@@ -2234,7 +2621,8 @@
     }
    ],
    "archive": [],
-   "short": "SAP HANA"
+   "short": "SAP HANA",
+   "status": "current"
   },
   {
    "id": "abap",
@@ -2491,7 +2879,8 @@
     }
    ],
    "archive": [],
-   "short": "ABAP layer"
+   "short": "ABAP layer",
+   "status": "current"
   },
   {
    "id": "fiori",
@@ -2576,7 +2965,8 @@
     }
    ],
    "archive": [],
-   "short": "Fiori"
+   "short": "Fiori",
+   "status": "current"
   },
   {
    "id": "cloud",
@@ -2714,7 +3104,8 @@
      "replacedBy": "cl-grow"
     }
    ],
-   "short": "RISE & GROW"
+   "short": "RISE & GROW",
+   "status": "current"
   },
   {
    "id": "btp",
@@ -2799,7 +3190,8 @@
     }
    ],
    "archive": [],
-   "short": "BTP / AI Platform"
+   "short": "BTP / AI Platform",
+   "status": "current"
   },
   {
    "id": "joule",
@@ -2885,7 +3277,8 @@
     }
    ],
    "archive": [],
-   "short": "Joule"
+   "short": "Joule",
+   "status": "current"
   },
   {
    "id": "clean",
@@ -2978,7 +3371,8 @@
     }
    ],
    "archive": [],
-   "short": "Clean core"
+   "short": "Clean core",
+   "status": "current"
   },
   {
    "id": "ent",
@@ -3520,7 +3914,8 @@
     }
    ],
    "archive": [],
-   "short": "Org structure"
+   "short": "Org structure",
+   "status": "current"
   },
   {
    "id": "bp",
@@ -3832,7 +4227,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Business Partner"
+   "short": "Business Partner",
+   "status": "current"
   },
   {
    "id": "mat",
@@ -4084,7 +4480,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Material master"
+   "short": "Material master",
+   "status": "current"
   },
   {
    "id": "uj",
@@ -4329,7 +4726,8 @@
     }
    ],
    "archive": [],
-   "short": "Universal Journal"
+   "short": "Universal Journal",
+   "status": "current"
   },
   {
    "id": "fi",
@@ -4626,7 +5024,8 @@
     }
    ],
    "archive": [],
-   "short": "FI"
+   "short": "FI",
+   "status": "current"
   },
   {
    "id": "gl",
@@ -6268,7 +6667,8 @@
     }
    ],
    "archive": [],
-   "short": "General Ledger"
+   "short": "General Ledger",
+   "status": "current"
   },
   {
    "id": "ap",
@@ -7171,7 +7571,8 @@
     }
    ],
    "archive": [],
-   "short": "Payables"
+   "short": "Payables",
+   "status": "current"
   },
   {
    "id": "ar",
@@ -8206,7 +8607,8 @@
      "replacedBy": "ar-bp"
     }
    ],
-   "short": "Receivables"
+   "short": "Receivables",
+   "status": "current"
   },
   {
    "id": "aa",
@@ -9183,7 +9585,8 @@
      "replacedBy": "aa-new"
     }
    ],
-   "short": "Assets"
+   "short": "Assets",
+   "status": "current"
   },
   {
    "id": "bank",
@@ -10183,7 +10586,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Bank & cash"
+   "short": "Bank & cash",
+   "status": "current"
   },
   {
    "id": "tax",
@@ -10921,7 +11325,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Tax"
+   "short": "Tax",
+   "status": "current"
   },
   {
    "id": "co",
@@ -11274,7 +11679,8 @@
      "replacedBy": "co-ce"
     }
    ],
-   "short": "CO"
+   "short": "CO",
+   "status": "current"
   },
   {
    "id": "cca",
@@ -11846,7 +12252,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Cost centers"
+   "short": "Cost centers",
+   "status": "current"
   },
   {
    "id": "pca",
@@ -12082,7 +12489,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Profit centers"
+   "short": "Profit centers",
+   "status": "current"
   },
   {
    "id": "pc",
@@ -12523,7 +12931,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Product costing"
+   "short": "Product costing",
+   "status": "current"
   },
   {
    "id": "pa",
@@ -12762,7 +13171,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "Margin analysis"
+   "short": "Margin analysis",
+   "status": "current"
   },
   {
    "id": "mm",
@@ -15197,7 +15607,8 @@
     }
    ],
    "archive": [],
-   "short": "MM"
+   "short": "MM",
+   "status": "current"
   },
   {
    "id": "sd",
@@ -17055,7 +17466,8 @@
     }
    ],
    "archive": [],
-   "short": "SD"
+   "short": "SD",
+   "status": "current"
   },
   {
    "id": "pp",
@@ -18400,7 +18812,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "PP"
+   "short": "PP",
+   "status": "current"
   },
   {
    "id": "qm",
@@ -18952,7 +19365,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "QM"
+   "short": "QM",
+   "status": "current"
   },
   {
    "id": "pm",
@@ -19706,7 +20120,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "PM"
+   "short": "PM",
+   "status": "current"
   },
   {
    "id": "ewm",
@@ -20095,7 +20510,8 @@
    },
    "facts": [],
    "archive": [],
-   "short": "EWM"
+   "short": "EWM",
+   "status": "current"
   },
   {
    "id": "sf",
@@ -20212,7 +20628,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "ec",
@@ -20395,7 +20812,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "rec",
@@ -20495,7 +20913,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "talent",
@@ -20598,7 +21017,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "hcm4",
@@ -21079,7 +21499,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "ariba",
@@ -21206,7 +21627,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "bn",
@@ -21299,7 +21721,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "concur",
@@ -21406,7 +21829,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "fg",
@@ -21499,7 +21923,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "cx",
@@ -21612,7 +22037,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "salesc",
@@ -21672,7 +22098,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "servc",
@@ -21724,7 +22151,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "comm",
@@ -21775,7 +22203,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "emarsys",
@@ -21826,7 +22255,8 @@
     "quiz": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "ibp",
@@ -21917,7 +22347,8 @@
     "apps": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "tm",
@@ -22345,7 +22776,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "landscape",
@@ -22621,7 +23053,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "auth",
@@ -22882,7 +23315,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "grc",
@@ -23392,7 +23826,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "abapc",
@@ -23533,7 +23968,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "cds",
@@ -23641,7 +24077,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "rap",
@@ -23769,7 +24206,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "odata",
@@ -23981,7 +24419,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "is",
@@ -24169,7 +24608,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "cpi",
@@ -24273,7 +24713,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "apim",
@@ -24366,7 +24807,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "rfc",
@@ -24499,7 +24941,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "idoc",
@@ -24720,7 +25163,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "bdc",
@@ -24851,7 +25295,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "dsp",
@@ -25026,7 +25471,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "bw",
@@ -25165,7 +25611,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "sac",
@@ -25231,7 +25678,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "close",
@@ -25877,7 +26325,8 @@
     "apps": []
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "mig",
@@ -25980,7 +26429,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "greenf",
@@ -26083,7 +26533,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "conv",
@@ -26292,7 +26743,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "sdt",
@@ -26390,7 +26842,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "rc",
@@ -26504,7 +26957,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "ccm",
@@ -26686,7 +27140,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "dmc",
@@ -26791,7 +27246,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "activate",
@@ -26888,7 +27344,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   },
   {
    "id": "career",
@@ -26995,7 +27452,8 @@
     ]
    },
    "facts": [],
-   "archive": []
+   "archive": [],
+   "status": "current"
   }
  ],
  "edges": [
@@ -27013,7 +27471,8 @@
      "As of 2026-12"
     ],
     "c": "high"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "s4hana",
@@ -27029,7 +27488,8 @@
      "S/4HANA (all)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "s4hana",
@@ -27044,7 +27504,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "fiori",
@@ -27060,7 +27521,8 @@
      "S/4HANA (all)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "abap",
@@ -27075,7 +27537,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "fiori",
@@ -27090,7 +27553,8 @@
      "S/4HANA (all)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "cloud",
@@ -27106,7 +27570,8 @@
      "As of 2026-12"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "cloud",
@@ -27122,7 +27587,8 @@
      "Cloud editions"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "clean",
@@ -27138,7 +27604,8 @@
      "Cloud editions"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "btp",
@@ -27154,7 +27621,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "joule",
@@ -27170,7 +27638,8 @@
      "As of 2026-12"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "joule",
@@ -27185,7 +27654,8 @@
      "As of 2026-12"
     ],
     "c": "high"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "s4hana",
@@ -27200,7 +27670,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "s4hana",
@@ -27215,7 +27686,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "ent",
@@ -27231,7 +27703,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "ent",
@@ -27247,7 +27720,8 @@
      "On-premise & private (IMG)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "ent",
@@ -27263,7 +27737,8 @@
      "On-premise & private (IMG)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "ent",
@@ -27281,7 +27756,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "fi",
@@ -27297,7 +27773,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "fi",
@@ -27312,7 +27789,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "fi",
@@ -27328,7 +27806,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "fi",
@@ -27344,7 +27823,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "fi",
@@ -27360,7 +27840,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "fi",
@@ -27377,7 +27858,8 @@
      "ECC 6.0"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "gl",
@@ -27393,7 +27875,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ap",
@@ -27409,7 +27892,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ar",
@@ -27425,7 +27909,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "aa",
@@ -27440,7 +27925,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "uj",
@@ -27458,7 +27944,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "bp",
@@ -27474,7 +27961,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "bp",
@@ -27490,7 +27978,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "bank",
@@ -27506,7 +27995,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "bank",
@@ -27522,7 +28012,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "tax",
@@ -27539,7 +28030,8 @@
      "ECC 6.0"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "tax",
@@ -27555,7 +28047,8 @@
      "On-premise & private (IMG)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "co",
@@ -27570,7 +28063,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "co",
@@ -27585,7 +28079,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "co",
@@ -27601,7 +28096,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "co",
@@ -27616,7 +28112,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "pc",
@@ -27632,7 +28129,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "mat",
@@ -27648,7 +28146,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "mat",
@@ -27663,7 +28162,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "mat",
@@ -27678,7 +28178,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "mat",
@@ -27693,7 +28194,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "sd",
@@ -27710,7 +28212,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "mm",
@@ -27726,7 +28229,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "sd",
@@ -27741,7 +28245,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "pp",
@@ -27758,7 +28263,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "pp",
@@ -27775,7 +28281,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "qm",
@@ -27791,7 +28298,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "qm",
@@ -27806,7 +28314,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "pm",
@@ -27821,7 +28330,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "pm",
@@ -27836,7 +28346,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ewm",
@@ -27852,7 +28363,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ewm",
@@ -27868,7 +28380,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "sf",
@@ -27884,7 +28397,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "sf",
@@ -27899,7 +28413,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "sf",
@@ -27914,7 +28429,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "rec",
@@ -27929,7 +28445,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ec",
@@ -27944,7 +28461,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ec",
@@ -27960,7 +28478,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "hcm4",
@@ -27976,7 +28495,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "hcm4",
@@ -27992,7 +28512,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "ariba",
@@ -28008,7 +28529,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ariba",
@@ -28024,7 +28546,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "bn",
@@ -28039,7 +28562,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "concur",
@@ -28054,7 +28578,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "fg",
@@ -28069,7 +28594,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "concur",
@@ -28084,7 +28610,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "cx",
@@ -28099,7 +28626,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "cx",
@@ -28114,7 +28642,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "cx",
@@ -28129,7 +28658,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "cx",
@@ -28144,7 +28674,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "salesc",
@@ -28160,7 +28691,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "comm",
@@ -28176,7 +28708,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "cx",
@@ -28192,7 +28725,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ibp",
@@ -28208,7 +28742,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "ibp",
@@ -28224,7 +28759,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "tm",
@@ -28239,7 +28775,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "tm",
@@ -28254,7 +28791,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "tm",
@@ -28270,7 +28808,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "landscape",
@@ -28286,7 +28825,8 @@
      "ECC 6.0"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "auth",
@@ -28303,7 +28843,8 @@
      "ECC 6.0"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "grc",
@@ -28318,7 +28859,8 @@
      "On-premise"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "auth",
@@ -28333,7 +28875,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "abapc",
@@ -28349,7 +28892,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "abapc",
@@ -28365,7 +28909,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "abapc",
@@ -28380,7 +28925,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "rap",
@@ -28397,7 +28943,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "rap",
@@ -28413,7 +28960,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "rap",
@@ -28429,7 +28977,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "odata",
@@ -28445,7 +28994,8 @@
      "ECC 6.0"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "cds",
@@ -28460,7 +29010,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "is",
@@ -28475,7 +29026,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "is",
@@ -28491,7 +29043,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "is",
@@ -28507,7 +29060,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "cpi",
@@ -28522,7 +29076,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "apim",
@@ -28537,7 +29092,8 @@
      "SAP BTP (cloud)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "rfc",
@@ -28553,7 +29109,8 @@
      "ECC 6.0"
     ],
     "c": "high"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "idoc",
@@ -28569,7 +29126,8 @@
      "ECC 6.0"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "cpi",
@@ -28585,7 +29143,8 @@
      "ECC 6.0"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "bdc",
@@ -28600,7 +29159,8 @@
      "Cloud (SaaS)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "bdc",
@@ -28615,7 +29175,8 @@
      "Cloud (SaaS)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "bdc",
@@ -28631,7 +29192,8 @@
      "Cloud (SaaS)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "bdc",
@@ -28646,7 +29208,8 @@
      "Cloud (SaaS)"
     ],
     "c": "high"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "bdc",
@@ -28661,7 +29224,8 @@
      "Cloud (SaaS)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "bw",
@@ -28676,7 +29240,8 @@
      "As of 2026-12"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "dsp",
@@ -28692,7 +29257,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "fi",
@@ -28708,7 +29274,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "close",
@@ -28723,7 +29290,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "close",
@@ -28738,7 +29306,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "close",
@@ -28753,7 +29322,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "aa",
@@ -28769,7 +29339,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "mat",
@@ -28785,7 +29356,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "sd",
@@ -28801,7 +29373,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "mm",
@@ -28816,7 +29389,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "mig",
@@ -28831,7 +29405,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "mig",
@@ -28846,7 +29421,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "mig",
@@ -28862,7 +29438,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "ecc",
@@ -28877,7 +29454,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "mig",
@@ -28892,7 +29470,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   },
   {
    "from": "rc",
@@ -28908,7 +29487,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "ccm",
@@ -28924,7 +29504,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "dmc",
@@ -28940,7 +29521,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "activate",
@@ -28955,7 +29537,8 @@
      "All releases"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "config"
   },
   {
    "from": "conv",
@@ -28970,7 +29553,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "flow"
   },
   {
    "from": "conv",
@@ -28985,7 +29569,8 @@
      "ECC 6.0 → S/4HANA"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "ccm",
@@ -29001,7 +29586,8 @@
      "S/4HANA (all)"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "platform"
   },
   {
    "from": "career",
@@ -29016,7 +29602,8 @@
      "All releases"
     ],
     "c": "medium"
-   }
+   },
+   "kind": "structure"
   }
  ],
  "flows": [
@@ -30157,5 +30744,6 @@
     "career"
    ]
   }
- ]
+ ],
+ "staging": []
 }

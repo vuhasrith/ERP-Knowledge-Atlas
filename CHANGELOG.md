@@ -2,6 +2,11 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.7.1 (2026-12-13)
+
+- Data schema for the coming 3D version: every connection now has a type (process flow, configuration dependency, structure, platform), each source has a 'last checked' date, topics have a status, and a staging list holds unverified items.
+- Content and app now have separate version numbers; the build checks sources, validity tags and connection types and writes a gap report.
+
 ## 3.7.0 (2026-12-13)
 
 - Configuration steps from a contributed FI/CO configuration document (client withheld; standard IMG activities only): posting keys OB41, fiscal year variant assignment OB37, posting period variants, chart of accounts OB13/OB62, financial statement versions OB58, classifying document types for document splitting.

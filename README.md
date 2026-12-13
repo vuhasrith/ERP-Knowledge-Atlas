@@ -24,6 +24,8 @@ Other features: a **Lens** switch ("Working in SAP" / "Switching into SAP"), ECC
 
 ## How accuracy works
 
+- **The build enforces it.** `python3 tools/build.py` stops if any T-code row, configuration step, block, quiz question or explained connection has no source, uses an unknown source, or uses a validity tag not listed in `meta.validTags`. Gaps that are shown as placeholders (blank T-codes, unconfirmed IMG paths) are listed in [GAP-REPORT.md](GAP-REPORT.md).
+
 - **Every fact has a source.** Sources are numbered on each topic and listed in the data file.
 - **Every fact has a validity tag**, such as "ECC 6.0", "S/4HANA 2023+" or "Cloud editions", because SAP behaviour differs by release.
 - **Confidence tiers:** Tier 1 is SAP Help, release notes and roadmaps. Tier 2 is SAP Learning and openSAP. Tier 3 is SAP Community posts, cross-checked. Tier 4 is consultancy or analyst material, used only for context. Learner course notes and contributed files are labelled as such.
