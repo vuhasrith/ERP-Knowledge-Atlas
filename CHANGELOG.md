@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.6.0 (2026-12-13)
+
+- General Ledger: new blocks on cross-company postings, interest calculation and validations/substitutions, 9 configuration steps (interest OB46 to OBV2, OB28, OBBH, and the Cloud rules app), 3 Run rows (F.52, FBU8, RFBVOR00) and 3 quiz questions.
+- Period-end close: exchange rates and valuation in practice (rate types M/B/G, translation ratios, KDF/KDB, reversal vs delta logic), 3 more configuration steps (OBBS, OBA7, valuation accounts), OB08 and a quiz question.
+- Sources: the contributed course notes, checked against SAP Learning, SAP Help and SAP Knowledge Base Articles.
+
 ## 3.5.0 (2026-12-13)
 
 - India GST for everyday invoices: 2 new Tax blocks (building blocks: TAXINN, input and output condition types, GSTIN on business place and partner, HSN/SAC; e-invoicing and e-way bills), 5 configuration steps, an architect's note and 2 quiz questions.

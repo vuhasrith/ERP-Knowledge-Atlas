@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "3.5.0",
+  "guideVersion": "3.6.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "3.6.0",
+    "date": "2026-12-13",
+    "changes": [
+     "General Ledger: new blocks on cross-company postings, interest calculation and validations/substitutions, 9 configuration steps (interest OB46 to OBV2, OB28, OBBH, and the Cloud rules app), 3 Run rows (F.52, FBU8, RFBVOR00) and 3 quiz questions.",
+     "Period-end close: exchange rates and valuation in practice (rate types M/B/G, translation ratios, KDF/KDB, reversal vs delta logic), 3 more configuration steps (OBBS, OBA7, valuation accounts), OB08 and a quiz question.",
+     "Sources: the contributed course notes, checked against SAP Learning, SAP Help and SAP Knowledge Base Articles."
+    ]
+   },
    {
     "version": "3.5.0",
     "date": "2026-12-13",
@@ -1862,6 +1871,46 @@
    "label": "SAP webinar deck (Mar 2020): India e-invoicing with SAP Document Compliance",
    "url": "https://assets.dm.ux.sap.com/webinars/sap-user-groups-k4u/pdfs/200316_sap_india_einvoicing.pdf",
    "tier": 1
+  },
+  "L_XCC": {
+   "label": "SAP Learning: Posting cross-company code transactions",
+   "url": "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/posting-cross-company-code-transactions",
+   "tier": 2
+  },
+  "L_VAL": {
+   "label": "SAP Learning: Maintaining and executing validations",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/maintaining-and-executing-validations",
+   "tier": 2
+  },
+  "L_SUB": {
+   "label": "SAP Learning: Validations and substitutions (maintaining and executing substitutions)",
+   "url": "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/maintaining-and-executing-substitutions",
+   "tier": 2
+  },
+  "H_VAL": {
+   "label": "SAP Help: What are validations? (FI-SL, matrix validation at call-up point 0003)",
+   "url": "https://help.sap.com/doc/f9bfd953189a424de10000000a174cb4/3.6/en-US/25bed953189a424de10000000a174cb4.html",
+   "tier": 1
+  },
+  "K_OB28": {
+   "label": "SAP Knowledge Base Articles 2503724 and 3635466: validations and substitutions (OB28, OBBH)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3635466",
+   "tier": 1
+  },
+  "K_F4406": {
+   "label": "SAP Knowledge Base Article 2892205: Manage Substitution/Validation Rules app (F4406) and its business contexts",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2892205",
+   "tier": 1
+  },
+  "H_INT": {
+   "label": "SAP Help (ERP): Modifying interest rates (time-dependent terms, reference interest rates)",
+   "url": "https://help.sap.com/saphelp_erp60_sp/helpdata/en/84/85c2531bb9b44ce10000000a174cb4/content.htm",
+   "tier": 1
+  },
+  "U_VAL": {
+   "label": "Course study notes: Validation example (reference field required for document type SA)",
+   "url": "",
+   "tier": "user"
   }
  },
  "nodes": [
@@ -4611,6 +4660,33 @@
       [
        "U_PN"
       ]
+     ],
+     [
+      "Cross-company postings",
+      "When one company code pays or buys for another, SAP posts one document per company code, because a document belongs to only one company code. It adds balancing lines on clearing accounts (a receivable in one, a payable in the other), and you need these for every pair of company codes, so three company codes need six. All the documents share one cross-company transaction number, made of the first document number, its company code and the fiscal year. Reverse them together, not one by one. Tax goes to the first company code, so it only suits transactions without tax or company codes that are one taxable entity.",
+      [
+       "L_XCC",
+       "NXCC"
+      ]
+     ],
+     [
+      "Interest calculation",
+      "SAP has two kinds. Balance interest (calculation type S) works on G/L account balances, for example to check a bank's interest on a loan account and post it automatically at month end. Item interest (type P) works on open items of customers and suppliers, for example interest on arrears. You set up an interest indicator, a reference interest rate with its values over time, time-dependent terms for debit and credit interest, and the accounts to post to. The indicator then goes on the G/L account master.",
+      [
+       "NINT",
+       "H_INT"
+      ]
+     ],
+     [
+      "Validations and substitutions",
+      "A validation checks entries before posting. Each step has a prerequisite (when to check), a check (what must be true) and a message: I information, W warning, E error that must be corrected, or A cancel. A substitution fills or replaces field values, for example deriving a profit center from the account and material, using a constant, another field or an exit. Both can have up to 999 steps and run at call-up points: document header, line item, and complete document (call-up point 3). On SAP GUI you maintain them with OB28 (validations) and OBBH (substitutions) and activate them per company code. In S/4HANA Cloud you use the Manage Substitution/Validation Rules app (F4406) with business contexts such as journal entry item.",
+      [
+       "L_VAL",
+       "L_SUB",
+       "H_VAL",
+       "K_OB28",
+       "K_F4406"
+      ]
      ]
     ],
     "change": {
@@ -4818,6 +4894,40 @@
       ],
       [
        "BBP"
+      ]
+     ],
+     [
+      "Post balance interest on G/L accounts",
+      "F.52",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "NINT"
+      ]
+     ],
+     [
+      "Reverse a cross-company code document",
+      "FBU8",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "NXCC"
+      ]
+     ],
+     [
+      "List cross-company code transactions (report RFBVOR00)",
+      "",
+      "",
+      [
+       "S/4HANA (all)",
+       "ECC 6.0"
+      ],
+      [
+       "L_XCC"
       ]
      ]
     ],
@@ -5164,6 +5274,128 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "Interest calculation for G/L balances",
+      "rows": [
+       [
+        "Define interest calculation types",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Bank Account Interest Calculation > Interest Calculation Global Settings > Define Interest Calculation Types",
+        "OB46",
+        "The interest indicator and its type: S for balance interest, P for item interest.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NINT"
+        ]
+       ],
+       [
+        "Prepare account balance interest calculation",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Bank Account Interest Calculation > Interest Calculation Global Settings > Prepare Account Balance Interest Calculation",
+        "OBAA",
+        "Frequency, settlement day and calendar type for the indicator.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NINT"
+        ]
+       ],
+       [
+        "Define reference interest rates",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Bank Account Interest Calculation > Interest Calculation > Define Reference Interest Rates",
+        "OBAC",
+        "Named rates, such as a bank's base rate, with currency and start date.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NINT",
+         "H_INT"
+        ]
+       ],
+       [
+        "Define time-dependent terms",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Bank Account Interest Calculation > Interest Calculation > Define Time-Dependent Terms",
+        "OB81",
+        "Debit and credit interest terms per indicator, each pointing to a reference rate (both are needed).",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NINT",
+         "H_INT"
+        ]
+       ],
+       [
+        "Enter interest values",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Bank Account Interest Calculation > Interest Calculation > Enter Interest Values",
+        "OB83",
+        "The actual percentage for each reference rate from a date.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NINT"
+        ]
+       ],
+       [
+        "Accounts for interest posting",
+        "Financial Accounting > General Ledger Accounting > Business Transactions > Bank Account Interest Calculation > Interest Posting > Prepare G/L Account Balance Interest Calculation",
+        "OBV2",
+        "Account symbols (for example interest paid, and the G/L account itself) mapped to G/L accounts, plus the document type.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NINT"
+        ]
+       ]
+      ]
+     },
+     {
+      "g": "Validations and substitutions",
+      "rows": [
+       [
+        "Validation in accounting documents",
+        "(Validation in accounting documents, under Financial Accounting Global Settings)",
+        "OB28",
+        "Assign a validation to a company code and call-up point (header, line item, complete document) and activate it.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "K_OB28",
+         "L_VAL"
+        ]
+       ],
+       [
+        "Substitution in accounting documents",
+        "(Substitution in accounting documents, under Financial Accounting Global Settings)",
+        "OBBH",
+        "Assign a substitution to a company code and call-up point and activate it.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "K_OB28",
+         "L_SUB"
+        ]
+       ],
+       [
+        "Rules in S/4HANA Cloud",
+        "(app) Manage Substitution/Validation Rules (F4406)",
+        "",
+        "Rules per business context, for example journal entry item, coding block or market segment.",
+        [
+         "S/4HANA Cloud Public (2608)"
+        ],
+        [
+         "K_F4406"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -5264,6 +5496,28 @@
       "In Manage Your Solution (F1241) › Configure Your Solution, or in SAP Central Business Configuration.",
       [
        "J58"
+      ]
+     ],
+     [
+      "Three company codes post cross-company to each other. How many clearing accounts do you need?",
+      "Six: one for each direction between every pair of company codes.",
+      [
+       "L_XCC"
+      ]
+     ],
+     [
+      "You want document type SA in company code 6310 to be rejected without a reference number. Validation or substitution, and how is it built?",
+      "A validation at document header level: prerequisite company code 6310 and document type SA, check reference field not empty, message type E so the user must fix it.",
+      [
+       "U_VAL",
+       "L_VAL"
+      ]
+     ],
+     [
+      "What is the difference between interest calculation type S and P?",
+      "S is balance interest on G/L account balances. P is item interest on customer or supplier open items, for example interest on arrears.",
+      [
+       "NINT"
       ]
      ]
     ],
@@ -24707,6 +24961,14 @@
       [
        "LFCC"
       ]
+     ],
+     [
+      "Exchange rates and valuation in practice",
+      "Three standard rate types are M (average, used by default when a document type names no other type), B (bank selling) and G (bank buying). Rates are entered per type, currency pair and date, and translation ratios (for example 1 USD to 1 INR, or 100 JPY) must stay the same over time. The valuation run FAGL_FCV revalues open items line by line and foreign-currency balance sheet accounts at the closing rate. Account determination for open items is KDF and for balances KDB. The postings reverse on the first day of the next month, unless the valuation area uses delta logic, which only posts the change since the last run.",
+      [
+       "NFX",
+       "LFCV"
+      ]
      ]
     ],
     "change": null,
@@ -24877,6 +25139,17 @@
       [
        "J58"
       ]
+     ],
+     [
+      "Enter exchange rates",
+      "OB08",
+      "",
+      [
+       "S/4HANA Private / on-premise (SAP GUI)"
+      ],
+      [
+       "NFX"
+      ]
      ]
     ],
     "work": [
@@ -24942,6 +25215,42 @@
         ],
         [
          "NFX"
+        ]
+       ],
+       [
+        "Translation ratios",
+        "SAP NetWeaver > General Settings > Currencies > Define Translation Ratios for Currency Translation",
+        "OBBS",
+        "Ratio per rate type and currency pair. Keep it constant over the years, or translations go wrong.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NFX"
+        ]
+       ],
+       [
+        "Default rate type per document type",
+        "(Document types, field exchange rate type)",
+        "OBA7",
+        "If a document type names no rate type, the average rate M is used.",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "NFX"
+        ]
+       ],
+       [
+        "Valuation account determination",
+        "(Under General Ledger Accounting > Periodic Processing > Valuate)",
+        "",
+        "Gain and loss accounts per reconciliation account for open items (KDF) and per exchange rate difference key for balances (KDB).",
+        [
+         "On-premise & private (IMG)"
+        ],
+        [
+         "LFCV"
         ]
        ]
       ]
@@ -25187,6 +25496,13 @@
       "Schedule General Ledger Jobs (F1927); results in Analyze Closing Run Results (F3753).",
       [
        "J58"
+      ]
+     ],
+     [
+      "Your country doesn't allow FX valuation to be reversed at the start of the next month. What do you use?",
+      "Delta logic on the valuation area: no reversal, only the change since the last valuation is posted.",
+      [
+       "LFCV"
       ]
      ]
     ],
