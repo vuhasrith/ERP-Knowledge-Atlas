@@ -2,6 +2,10 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 4.2.0 (2026-12-13)
+
+- Engine made subject-neutral for the coming Knowledge Nebula: labels, colours, layout and hub topics now come from the data (meta.ui, meta.centre, cluster color/pos/hub). The SAP guide looks and works the same. Content is unchanged (content version 3.7.1).
+
 ## 4.1.0 (2026-12-13)
 
 - New Learn mode: pick an area and go through its topics in the suggested order, with Back and Next on each topic, then finish with that area's questions.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The SAP Knowledge Graph</title>
-<meta name="claude:search" content="A zoomable map of SAP: clusters for platform, foundations, finance, controlling and logistics open into plain-language topic pages that explain why each module matters, how it works step by step, its building blocks, what changed from ECC to S/4HANA and which T-codes and Fiori apps you use, with numbered sources. Step-by-step journeys such as order-to-cash show documents and debit and credit postings. A 3D star-map view on a deep navy background (with a flat map fallback) lets you turn, zoom and fly between topics; Process mode plays journeys as a moving path. Like an interactive study guide or concept map.">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@
 --bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56606b,#9aa5b1);
 --line:light-dark(#e1e5ea,#26303a);--panel:light-dark(#ffffff,#141a20);--soft:light-dark(#f4f6f8,#1b232b);
 --acc:#ffd84a;--accInk:#101418;--hi:light-dark(#e0b000,#ffd84a);--edge:light-dark(#c9cfd6,#36424e);
---c-platform:light-dark(#475569,#a3b1c2);--c-mig:light-dark(#9a3412,#fdba74);--c-found:light-dark(#7a52c7,#b394f2);--c-fin:light-dark(#2f6fd6,#6aa1ff);--c-ctrl:light-dark(#b0472b,#ff9a7a);--c-log:light-dark(#0f8f7e,#3fd0b8);--c-people:light-dark(#a33a7a,#f08fc8);--c-spend:light-dark(#8a6a00,#e8c547);--c-cx:light-dark(#5b6b00,#c3d65a);--c-tech:light-dark(#8a5a2b,#e0a46a);--c-integ:light-dark(#0b7aa6,#5cc8f5);--c-data:light-dark(#2e7d32,#7bd389);--warn:light-dark(#b0472b,#ff9a7a)}
+--warn:light-dark(#b0472b,#ff9a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -251,13 +251,13 @@ body.v3 #stage{background:#0b1424}
 <body>
 <header>
  <div class="brand">
-  <h1>The SAP Knowledge Graph</h1>
+  <h1 id="ttl">__TITLE__</h1>
   <div class="sub"><span id="ver"></span> · <button id="logbtn">Change log</button> · <button id="abtbtn">About</button> · <button id="setbtn">Settings</button></div>
  </div>
  <div class="ctrl">
   <div class="seg" role="group" aria-label="Lens">
-   <button id="lw" aria-pressed="true">Working in SAP</button>
-   <button id="ls" aria-pressed="false">Switching into SAP</button>
+   <button id="lw" aria-pressed="true"></button>
+   <button id="ls" aria-pressed="false"></button>
   </div>
   <div class="seg modes" role="group" aria-label="Mode">
    <button id="mExplore" aria-pressed="true">Explore</button>
@@ -271,15 +271,15 @@ body.v3 #stage{background:#0b1424}
  </div>
 </header>
 
-<div id="stage"><canvas id="gl" aria-label="3D map of SAP topics. Use the topic search or the topic list in each panel to move around." role="img"></canvas><div id="labels" aria-hidden="true"></div><svg id="svg" role="img" aria-label="Map of SAP topics"><g id="world"><g id="cls"></g><g id="edges"></g><g id="jl"></g><g id="parts"></g><g id="nodes"></g></g></svg></div>
+<div id="stage"><canvas id="gl" aria-label="3D map of topics. Use the topic search or the topic list in each panel to move around." role="img"></canvas><div id="labels" aria-hidden="true"></div><svg id="svg" role="img" aria-label="Map of topics"><g id="world"><g id="cls"></g><g id="edges"></g><g id="jl"></g><g id="parts"></g><g id="nodes"></g></g></svg></div>
 <div id="hint">Drag to turn the map, pinch or scroll to zoom, tap a topic to read it, or choose Process to follow a journey.</div><div id="note3" role="status"></div><div id="live" class="sr" aria-live="polite"></div>
 
 <details id="legend">
  <summary>Legend</summary>
  <div class="row" id="lgCl"></div>
- <div class="row"><sup class="fn high">1</sup>confirmed by SAP's own pages</div>
- <div class="row"><sup class="fn medium">2</sup>SAP Learning or your notes</div>
- <div class="row"><span class="chip">S/4HANA (all)</span>release or edition it applies to</div>
+ <div class="row"><sup class="fn high">1</sup><span id="lgT1"></span></div>
+ <div class="row"><sup class="fn medium">2</sup><span id="lgT2"></span></div>
+ <div class="row"><span class="chip" id="lgTag"></span>release or edition it applies to</div>
  <div class="row"><span class="cfl" style="margin:0;padding:1px 8px">Conflict</span>sources disagree, both shown</div>
  <div class="row" id="lg3">3D lines: <span>━ process flow</span><span>╍ configuration dependency</span><span>┈ part of</span><span>─ platform (faint)</span></div>
  <div class="row">3D shapes: ● module · ◆ platform or technology · ■ concept</div>
@@ -309,6 +309,8 @@ const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const U=Object.assign({title:'Knowledge Graph',subject:'this subject',lensA:'Working in it',lensB:'Switching into it',tier1:'confirmed by the official documentation',tier2:'other learning sources or study notes',sampleTag:'Version',changeTitle:'What changed',changeA:'Before',changeB:'Now',cfgNote:'Set-up steps in a sensible build order, each with its source number.',cfgPrefix:'',runTitle:'Tools and commands',colCode:'Command',colApp:'App',appsTitle:'More apps for this topic',appsNote:'',codeQ:'Which command?',codeKind:'Command questions'},KG.meta.ui||{});
+KG.clusters.forEach(c=>{if(c.color)document.documentElement.style.setProperty('--c-'+c.id,`light-dark(${c.color[0]},${c.color[1]})`)});
 const byId={};KG.nodes.forEach(n=>byId[n.id]=n);
 const clById={};KG.clusters.forEach(c=>clById[c.id]=c);
 let lens='working',sel=null,journey=null,jstep=0,tab='u';
@@ -323,9 +325,8 @@ const cc=cl=>`var(--c-${cl})`;
 
 // ---- layout: clusters and nodes
 const PORT=matchMedia('(max-width:820px) and (orientation:portrait)').matches;
-const CPOS=PORT?(()=>{const o=['platform','found','fin','ctrl','log','spend','cx','people','tech','integ','data','mig'],m={};o.forEach((id,i)=>{m[id]=[300+(i%2)*600,330+Math.floor(i/2)*640]});return m})()
- :{platform:[280,300],found:[760,330],fin:[1255,285],ctrl:[1750,320],cx:[260,820],log:[760,830],spend:[1240,820],people:[1740,820],tech:[260,1460],integ:[760,1450],data:[1240,1440],mig:[1750,1460]};
-const HUB={platform:'s4hana',found:'uj',fin:'fi',ctrl:'co',log:'mm',people:'sf',spend:'ariba',cx:'cx',tech:'landscape',integ:'is',data:'bdc',mig:'mig'};
+const CPOS=(()=>{const L=KG.clusters.filter(c=>!c.ghost),m={};if(PORT){const o=L.slice().sort((a,b)=>(a.port??99)-(b.port??99));o.forEach((c,i)=>{m[c.id]=[300+(i%2)*600,330+Math.floor(i/2)*640]})}else L.forEach((c,i)=>{m[c.id]=c.pos||[260+(i%4)*495,300+Math.floor(i/4)*560]});return m})();
+const HUB={};KG.clusters.forEach(c=>{if(c.hub)HUB[c.id]=c.hub});
 const pos={},crad={};
 const LIVE=KG.clusters.filter(c=>!c.ghost);
 LIVE.forEach((c,ci)=>{const [cx,cy]=CPOS[c.id]||[820+ci*80,1300];
@@ -348,6 +349,7 @@ gN.innerHTML=KG.nodes.map(n=>{const p=pos[n.id],r=rOf(n);
  return `<g class="node${Object.values(HUB).includes(n.id)?' hub':''}" tabindex="0" role="button" aria-label="${esc(n.title)}" data-id="${esc(n.id)}" style="--cc:${cc(n.cluster)}" transform="translate(${p.x},${p.y})"><circle class="halo" r="${r+7}"/><circle class="dot" r="${r}"/><text y="${r+5}" text-anchor="middle">${esc(n.short||n.title)}</text></g>`}).join('');
 {const gh=KG.clusters.filter(c=>c.ghost);$('lgNext').innerHTML=gh.length?'<b>Coming next:</b> '+gh.map(c=>esc(c.title)+' ('+esc(c.ghost)+')').join(', '):'';if(!gh.length)$('lgNext').style.display='none'}
 $('lgCl').innerHTML=KG.clusters.filter(c=>!c.ghost).map(c=>`<span><i style="background:${cc(c.id)}"></i>${esc(c.title)}</span>`).join('');
+$('lw').textContent=U.lensA;$('ls').textContent=U.lensB;$('lgT1').textContent=U.tier1;$('lgT2').textContent=U.tier2;$('lgTag').textContent=U.sampleTag;
 $('jlbody').innerHTML=KG.flows.map(f=>`<button data-flow="${esc(f.id)}"><b>${esc(f.title)}</b><span>${esc(f.description)}</span><small>${f.steps.length} steps</small></button>`).join('');
 $('nodelist').innerHTML=KG.nodes.map(n=>`<option value="${esc(n.title)}"></option>`).join('');
 $('ver').textContent=`Version ${KG.meta.appVersion||KG.meta.guideVersion} · ${KG.nodes.length} topics · ${KG.flows.length} journeys · updated ${(KG.meta.changelog[0]||{}).date||KG.meta.lastUpdated}`;
@@ -401,7 +403,7 @@ let fnMap,fnList;
 const fresh=()=>{fnMap=new Map();fnList=[]};
 function fn(keys,conf){if(!keys||!keys.length)return'';const ns=keys.filter(k=>KG.sources[k]).map(k=>{if(!fnMap.has(k)){fnList.push(k);fnMap.set(k,fnList.length)}return fnMap.get(k)});
  const c=conf||(keys.some(k=>KG.sources[k]&&KG.sources[k].tier===1)?'high':'medium');
- return `<sup class="fn ${c==='high'?'high':'medium'}" data-fn="${ns.join(',')}" title="${c==='high'?'Confirmed by SAP':'SAP Learning or your notes'}">${ns.join(',')}</sup>`}
+ return `<sup class="fn ${c==='high'?'high':'medium'}" data-fn="${ns.join(',')}" title="${esc(c==='high'?U.tier1:U.tier2)}">${ns.join(',')}</sup>`}
 const chips=v=>v&&v.length?`<span class="chips">${v.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</span>`:'';
 function srcHTML(){return `<ol class="srcs">${fnList.map((k,i)=>{const s=KG.sources[k];const t=s.tier==='user'?'your notes':s.tier===4?'Tier 4 · opinion':`Tier ${s.tier}`;
  return `<li id="src-${i+1}"><span class="n">${i+1}</span><span>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)} · <span class="tier">${esc(t)}</span></span></li>`}).join('')}</ol>`}
@@ -420,7 +422,7 @@ function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';
   if(t.how&&t.how.steps)h+=`<h3>How it works${fn(t.how.s,t.how.c)} ${chips(t.how.v)}</h3><ol class="steps" style="--cc:${cc(n.cluster)}">${t.how.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>`;
   if(t.blocks&&t.blocks.length)h+=`<h3>Key building blocks</h3><dl class="blocks">${t.blocks.map(b=>`<div><dt>${esc(b[0])}</dt><dd>${esc(b[1])}${fn(b[2])}</dd></div>`).join('')}</dl>`;
   if(t.arch&&t.arch.length)h+=`<h3>Architect's notes</h3><ul class="archn" style="--cc:${cc(n.cluster)}">${t.arch.map(a=>`<li>${esc(a.t)}${fn(a.s,a.c)} ${chips(a.v)}</li>`).join('')}</ul>`;
-  if(t.change)h+=`<h3>What changed from ECC to S/4HANA${fn(t.change.s,t.change.c)} ${chips(t.change.v)}</h3><div class="change"><div><b>ECC 6.0</b>${esc(t.change.ecc)}</div><div><b>S/4HANA</b>${esc(t.change.s4)}</div></div>`;
+  if(t.change)h+=`<h3>${esc(U.changeTitle)}${fn(t.change.s,t.change.c)} ${chips(t.change.v)}</h3><div class="change"><div><b>${esc(U.changeA)}</b>${esc(t.change.ecc)}</div><div><b>${esc(U.changeB)}</b>${esc(t.change.s4)}</div></div>`;
   const js=KG.flows.filter(f=>f.steps.some(s=>s.node===n.id));
   if(js.length)h+=`<h3>Appears in journeys</h3><div class="rel">${js.map(f=>`<button data-flow="${esc(f.id)}">▶ ${esc(f.title)}</button>`).join('')}</div>`;
   if(n.facts&&n.facts.length)h+=`<h3>Good to know</h3><ul class="facts">${n.facts.map(f=>`<li>${f.conflict?`<div class="cfl"><b>Conflict</b>${esc(f.conflict)}</div>`:''}${esc(f.text)}${fn(f.sources,f.confidence)}<br>${chips(f.validFor)}${f.lens&&f.lens[lens]?`<div class="empty" style="margin-top:4px">${lens==='working'?'In practice: ':'Analogy: '}${esc(f.lens[lens])}</div>`:''}</li>`).join('')}</ul>`;
@@ -429,14 +431,14 @@ function topicHTML(n){fresh();const t=n.topic||{},cl=clById[n.cluster];let h='';
   h+=`<p class="note">How ${esc(n.short||n.title)} hands data to other areas: what triggers it, what crosses over and which settings control it.</p>`;
   h+=es.map(e=>{const out=e.from===n.id,o=byId[out?e.to:e.from];return `<div class="conn" data-e="${KG.edges.indexOf(e)}"><button class="go" data-go="${esc(o.id)}" style="--cc:${cc(o.cluster)}"><i></i>${out?'→':'←'} ${esc(o.title)} <span>${esc(e.label)}</span></button>${e.how?`<p>${esc(e.how.t)}${fn(e.how.s,e.how.c)} ${chips(e.how.v)}</p>`:`<p class="todo">Detailed explanation comes with the ${esc((clById[o.cluster]||{}).title||'')} batch.</p>`}</div>`}).join('');
  }
- if(tab==='k'){h+=`<p class="note">SPRO paths start from SAP Reference IMG (on-premise and private). Steps tagged Cloud Public use Manage Your Solution or the Communication Management apps instead, because Cloud Public has no SPRO. Steps are in a sensible build order. Each step carries its source number (SAP Help, SAP Best Practices documents, SAP Learning, SAP Community or course study notes); where the source names the activity but not the full path, it says so.</p>`;
-  (t.config||[]).forEach(g=>{h+=`<h3>${esc(g.g)}</h3><ol class="cfg" style="--cc:${cc(n.cluster)}">${g.rows.map(r=>{const app=r[1].startsWith('(app)'),nc=!app&&r[1].startsWith('(');return `<li><div class="act">${esc(r[0])}</div><div class="path${nc||app?' nc':''}">${app?esc(r[1].slice(6)):nc?esc(r[1].slice(1,-1))+' · full IMG path not confirmed':(r[1].includes('›')?esc(r[1]):'SPRO › '+r[1].split(' > ').map(esc).join(' › '))}</div><div class="dec">${esc(r[3])}${fn(r[5])}</div><div class="meta">${r[2]?`<code>${esc(r[2])}</code>`:''}${chips(r[4])}</div></li>`}).join('')}</ol>`});
+ if(tab==='k'){h+=`<p class="note">${esc(U.cfgNote)}</p>`;
+  (t.config||[]).forEach(g=>{h+=`<h3>${esc(g.g)}</h3><ol class="cfg" style="--cc:${cc(n.cluster)}">${g.rows.map(r=>{const app=r[1].startsWith('(app)'),nc=!app&&r[1].startsWith('(');return `<li><div class="act">${esc(r[0])}</div><div class="path${nc||app?' nc':''}">${app?esc(r[1].slice(6)):nc?esc(r[1].slice(1,-1))+' · full IMG path not confirmed':(r[1].includes('›')?esc(r[1]):esc(U.cfgPrefix)+r[1].split(' > ').map(esc).join(' › '))}</div><div class="dec">${esc(r[3])}${fn(r[5])}</div><div class="meta">${r[2]?`<code>${esc(r[2])}</code>`:''}${chips(r[4])}</div></li>`}).join('')}</ol>`});
  }
- if(tab==='r'&&t.where&&t.where.length)h+=`<h3>Transactions and Fiori apps</h3><div class="scroll"><table class="wt"><thead><tr><th>Task</th><th>T-code</th><th>Fiori app</th><th>Valid for</th></tr></thead><tbody>${t.where.map(w=>`<tr><td>${esc(w[0])}${fn(w[4])}<div class="vm">${chips(w[3])}</div></td><td>${w[1]?`<code>${esc(w[1])}</code>`:'–'}</td><td>${w[2]?esc(w[2]):'–'}</td><td>${chips(w[3])}</td></tr>`).join('')}</tbody></table></div>`;
- if(tab==='r'&&t.apps&&t.apps.length){const li=a=>`<li><span>${esc(a[0])}</span><code>${esc(a[1])}</code><small>${esc(a[2])}</small></li>`;h+=`<h3>More Fiori apps for this topic (${t.apps.length})${fn(['UAPL'])}</h3><p class="note">From your Fiori apps library export, grouped by SAP application component.</p><ul class="apps">${t.apps.slice(0,12).map(li).join('')}</ul>${t.apps.length>12?`<details class="more"><summary>Show all ${t.apps.length} apps</summary><ul class="apps">${t.apps.slice(12).map(li).join('')}</ul></details>`:''}`}
+ if(tab==='r'&&t.where&&t.where.length)h+=`<h3>${esc(U.runTitle)}</h3><div class="scroll"><table class="wt"><thead><tr><th>Task</th><th>${esc(U.colCode)}</th><th>${esc(U.colApp)}</th><th>Valid for</th></tr></thead><tbody>${t.where.map(w=>`<tr><td>${esc(w[0])}${fn(w[4])}<div class="vm">${chips(w[3])}</div></td><td>${w[1]?`<code>${esc(w[1])}</code>`:'–'}</td><td>${w[2]?esc(w[2]):'–'}</td><td>${chips(w[3])}</td></tr>`).join('')}</tbody></table></div>`;
+ if(tab==='r'&&t.apps&&t.apps.length){const li=a=>`<li><span>${esc(a[0])}</span><code>${esc(a[1])}</code><small>${esc(a[2])}</small></li>`;h+=`<h3>${esc(U.appsTitle)} (${t.apps.length})${fn(U.appsSrc?[U.appsSrc]:[])}</h3>${U.appsNote?`<p class="note">${esc(U.appsNote)}</p>`:''}<ul class="apps">${t.apps.slice(0,12).map(li).join('')}</ul>${t.apps.length>12?`<details class="more"><summary>Show all ${t.apps.length} apps</summary><ul class="apps">${t.apps.slice(12).map(li).join('')}</ul></details>`:''}`}
  if(tab==='q')h+=`<p class="note">Answer in your head first, then tap to check.</p><div class="quiz">${(t.quiz||[]).map(q=>`<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}${fn(q[2])}</div></details>`).join('')}</div>`;
  const arch=(n.archive||[]).map(f=>`<div class="item">${esc(f.text)}${fn(f.sources,f.confidence)} ${chips(f.validFor)}<div class="why">Archived ${esc(f.archivedOn)}. ${esc(f.reason)}${f.replacedBy?` Replaced by the current fact (${esc(f.replacedBy)}).`:''}</div></div>`).join('');
- h+=`<h3>Sources</h3>${srcHTML()}<p class="empty">Last verified ${esc(KG.meta.lastUpdated)}. Yellow numbers are confirmed by SAP's own pages; outlined numbers rest on SAP Learning or your notes.</p>`;
+ h+=`<h3>Sources</h3>${srcHTML()}<p class="empty">Last verified ${esc(KG.meta.lastUpdated)}. Yellow numbers: ${esc(U.tier1)}; outlined numbers: ${esc(U.tier2)}.</p>`;
  h+=`<details class="arch"><summary>Archive (${(n.archive||[]).length})</summary>${arch||'<p class="empty">No superseded facts. When a fact is replaced, the old version moves here with the date, reason and replacement.</p>'}</details>`;
  return h}
 function openTopic(id,keepJourney){const n=byId[id];if(!n)return;if(journey&&!keepJourney)stopJourney();sel=id;
@@ -486,7 +488,7 @@ $('lw').onclick=()=>setLens('working');$('ls').onclick=()=>setLens('switching');
 $('jump').addEventListener('change',e=>{const q=e.target.value.trim().toLowerCase();if(!q)return;const n=KG.nodes.find(n=>n.title.toLowerCase()===q)||KG.nodes.find(n=>n.title.toLowerCase().includes(q)||n.id===q);if(n){openTopic(n.id);e.target.value='';e.target.blur()}});
 $('jump').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.dispatchEvent(new Event('change'))});
 $('logbody').innerHTML=`<p class="sub">Guide version ${esc(KG.meta.guideVersion)} · last updated ${esc(KG.meta.lastUpdated)}</p>`+KG.meta.changelog.map(c=>`<h3>${esc(c.version)} · ${esc(c.date)}</h3><ul>${c.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
- `<h3>How to read this guide</h3><ul><li>Every statement has a numbered source. Yellow numbers are confirmed by SAP's own pages (Tier 1); outlined numbers rest on SAP Learning (Tier 2) or your study notes.</li><li>Grey chips say which release or edition a statement is valid for.</li><li>Tier 4 sources are partner or analyst opinion and never the only source for a technical fact.</li><li>The Switching lens shows analogies to help orientation; they are not specifications.</li></ul>`;
+ `<h3>How to read this guide</h3><ul><li>Every statement has a numbered source. Yellow numbers: ${esc(U.tier1)} (Tier 1); outlined numbers: ${esc(U.tier2)}.</li><li>Grey chips say which release or edition a statement is valid for.</li><li>Tier 4 sources are partner or analyst opinion and never the only source for a technical fact.</li><li>The Switching lens shows analogies to help orientation; they are not specifications.</li></ul>`;
 $('logbtn').onclick=()=>{$('log').classList.add('show');$('logclose').focus()};
 $('logclose').onclick=()=>$('log').classList.remove('show');
 $('abtbody').innerHTML=(KG.meta.about||[]).map(x=>'<p>'+esc(x)+'</p>').join('');$('abtbtn').onclick=()=>{$('abt').classList.add('show');$('abtclose').focus()};$('abtclose').onclick=()=>$('abt').classList.remove('show');
@@ -548,22 +550,22 @@ function init3D(){const T=window.THREE,cv=$('gl'),lab=$('labels');
  const scene=new T.Scene();scene.fog=new T.Fog(0x0b1424,170,420);
  const cam=new T.PerspectiveCamera(50,1,.5,1500);
  scene.add(new T.AmbientLight(0xffffff,.62));const dl=new T.DirectionalLight(0xffffff,.75);cam.add(dl);dl.position.set(.4,.8,1);scene.add(cam);
- const COL={platform:'#a3b1c2',mig:'#fdba74',found:'#b394f2',fin:'#6aa1ff',ctrl:'#ff9a7a',log:'#3fd0b8',people:'#f08fc8',spend:'#e8c547',cx:'#c3d65a',tech:'#e0a46a',integ:'#5cc8f5',data:'#7bd389'};
- // layout: 12 areas on the 12 vertices of an icosahedron, S/4HANA at the centre
+ const COL={};KG.clusters.forEach(c=>{COL[c.id]=c.color?c.color[1]:'#a3b1c2'});const CEN=KG.meta.centre||'';
+ // layout: up to 12 areas on the vertices of an icosahedron, the meta.centre topic at the centre
  const ph=(1+Math.sqrt(5))/2,ICO=[[0,1,ph],[0,-1,ph],[ph,0,1],[-ph,0,1],[1,ph,0],[-1,ph,0],[1,-ph,0],[-1,-ph,0],[ph,0,-1],[-ph,0,-1],[0,1,-ph],[0,-1,-ph]].map(v=>{const l=Math.hypot(...v);return new T.Vector3(v[0]/l,v[1]/l,v[2]/l)});
- const ORD=['fin','ctrl','log','found','platform','tech','spend','cx','integ','data','people','mig'];
+ const ORD=LIVE.slice().sort((a,b)=>(a.ico??99)-(b.ico??99)).map(c=>c.id);
  const P={},cen={};const RAD=78;
  LIVE.forEach(c=>{const i=ORD.indexOf(c.id);const C=ICO[i>=0?i:LIVE.indexOf(c)%12].clone().multiplyScalar(RAD);cen[c.id]=C;
-  const ms=KG.nodes.filter(n=>n.cluster===c.id),hub=ms.find(n=>n.id===HUB[c.id])||ms[0],rest=ms.filter(n=>n!==hub&&n.id!=='s4hana');
-  if(hub&&hub.id!=='s4hana')P[hub.id]=C.clone();
+  const ms=KG.nodes.filter(n=>n.cluster===c.id),hub=ms.find(n=>n.id===HUB[c.id])||ms[0],rest=ms.filter(n=>n!==hub&&n.id!==CEN);
+  if(hub&&hub.id!==CEN)P[hub.id]=C.clone();
   const rr=11+rest.length*1.1,N=rest.length;
   rest.forEach((n,k)=>{const y=N>1?1-2*(k+.5)/N:0,rad=Math.sqrt(1-y*y),a=k*Math.PI*(3-Math.sqrt(5));P[n.id]=C.clone().add(new T.Vector3(Math.cos(a)*rad,y,Math.sin(a)*rad).multiplyScalar(rr))})});
- P.s4hana=new T.Vector3(0,0,0);
+ if(CEN&&byId[CEN])P[CEN]=new T.Vector3(0,0,0);
  KG.nodes.forEach((n,i)=>{if(!P[n.id])P[n.id]=new T.Vector3(Math.cos(i)*30,Math.sin(i)*30,0)});
  // nodes: one mesh each, shape by type
  const GEO={module:new T.SphereGeometry(1,24,16),platform:new T.OctahedronGeometry(1.25,0),concept:new T.BoxGeometry(1.5,1.5,1.5)};
  const isHub=id=>Object.values(HUB).includes(id);
- const size=n=>n.id==='s4hana'?5:isHub(n.id)?3.2:1.7+Math.min(deg[n.id]||0,6)*.22;
+ const size=n=>n.id===CEN?5:isHub(n.id)?3.2:1.7+Math.min(deg[n.id]||0,6)*.22;
  const M={},L={};
  KG.nodes.forEach(n=>{const m=new T.Mesh(GEO[n.type]||GEO.module,new T.MeshLambertMaterial({color:COL[n.cluster]||'#a3b1c2',emissive:COL[n.cluster]||'#a3b1c2',emissiveIntensity:.28,transparent:true,opacity:1}));
   m.position.copy(P[n.id]);m.scale.setScalar(size(n));m.userData.id=n.id;scene.add(m);M[n.id]=m;
@@ -660,14 +662,14 @@ let IV={scope:'all',kind:'all',queue:[],cur:null,shown:false,picked:null,ok:0,do
 function ivPool(){return BANK.filter(b=>(IV.scope==='all'||b.cl===IV.scope)&&(IV.kind==='all'||b.k===IV.kind))}
 function ivStart(){const pool=ivPool(),t=today();const due=shuf(pool.filter(b=>IVS[b.id]&&IVS[b.id].due<=t)).slice(0,20),fresh=shuf(pool.filter(b=>!IVS[b.id])).slice(0,10);
  IV.queue=shuf([...due,...fresh]);IV.ok=0;IV.done=0;IV.re={};ivNext()}
-function ivNext(){IV.cur=IV.queue.shift()||null;IV.shown=false;IV.picked=null;if(IV.cur&&IV.cur.k==='tcode')IV.opts=shuf([IV.cur.a,...shuf(IV.cur.pool.slice()).slice(0,3)]);ivRender();if(IV.cur)say('Question: '+(IV.cur.k==='tcode'?'Which T-code for '+IV.cur.q:IV.cur.q))}
+function ivNext(){IV.cur=IV.queue.shift()||null;IV.shown=false;IV.picked=null;if(IV.cur&&IV.cur.k==='tcode')IV.opts=shuf([IV.cur.a,...shuf(IV.cur.pool.slice()).slice(0,3)]);ivRender();if(IV.cur)say('Question: '+(IV.cur.k==='tcode'?U.codeQ+' '+IV.cur.q:IV.cur.q))}
 function ivGrade(good){const c=IV.cur,st=IVS[c.id]||{b:0,due:0};IV.done++;
  if(good){IV.ok++;st.b=Math.min(5,(st.b||0)+1);st.due=today()+GAP[st.b-1]*DAY}else{st.b=1;st.due=today();IV.re[c.id]=(IV.re[c.id]||0)+1;if(IV.re[c.id]<=2)IV.queue.splice(Math.min(4,IV.queue.length),0,c)}
  st.seen=today();IVS[c.id]=st;ivSave()}
 function ivBoxes(){const pool=ivPool(),c=[0,0,0,0,0,0];pool.forEach(b=>{c[(IVS[b.id]||{}).b||0]++});return c}
 function ivRender(){const b=$('ivbody'),cls=LIVE.filter(c=>BANK.some(x=>x.cl===c.id)),bx=ivBoxes(),t=today(),dueN=ivPool().filter(x=>IVS[x.id]&&IVS[x.id].due<=t).length;fresh();
  let h=`<div class="ivf"><label>Area <select id="ivscope"><option value="all">All areas</option>${cls.map(c=>`<option value="${esc(c.id)}" ${IV.scope===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select></label>
- <label>Questions <select id="ivkind"><option value="all">All</option><option value="open" ${IV.kind==='open'?'selected':''}>Explain-it questions</option><option value="tcode" ${IV.kind==='tcode'?'selected':''}>T-code questions</option></select></label></div>
+ <label>Questions <select id="ivkind"><option value="all">All</option><option value="open" ${IV.kind==='open'?'selected':''}>Explain-it questions</option><option value="tcode" ${IV.kind==='tcode'?'selected':''}>${esc(U.codeKind)}</option></select></label></div>
  <div class="ivbx" aria-label="Progress boxes">${['New','Box 1','Box 2','Box 3','Box 4','Box 5'].map((l,i)=>`<span><b>${bx[i]}</b>${l}</span>`).join('')}</div>`;
  const c=IV.cur;
  if(!c){h+=IV.done?`<div class="ivcard"><h3>Session done</h3><p>${IV.ok} of ${IV.done} answers right. Cards you knew come back after 1, 3, 7 and then 14 days; missed ones come back today.</p><button class="btn pri" id="ivgo">Start another session</button></div>`
@@ -676,7 +678,7 @@ function ivRender(){const b=$('ivbody'),cls=LIVE.filter(c=>BANK.some(x=>x.cl===c
   h+=`<div class="ivcard" style="--cc:${cc(c.cl)}"><div class="kick"><i></i>${esc(cl?cl.title:'')} · ${esc(n.title)} · ${IV.queue.length} left</div>`;
   if(c.k==='open'){h+=`<h3>${esc(c.q)}</h3>`;
    h+=IV.shown?`<div class="ans"><b>Model answer</b>${esc(c.a)}${fn(c.s)}</div><p class="note">Compare the key points with yours. Be strict: say "Review again" if you missed one.</p><div class="ivnav"><button class="btn" id="ivbad">Review again</button><button class="btn pri" id="ivgood">I knew it</button></div>`:`<div class="ivnav"><button class="btn pri" id="ivshow">Show answer</button></div>`}
-  else{h+=`<h3>Which T-code? ${esc(c.q)}</h3><div class="ivopts">${IV.opts.map(o=>`<button class="btn${IV.picked?o===c.a?' good':o===IV.picked?' bad':'':''}" data-opt="${esc(o)}" ${IV.picked?'disabled':''}><code>${esc(o)}</code></button>`).join('')}</div>`;
+  else{h+=`<h3>${esc(U.codeQ)} ${esc(c.q)}</h3><div class="ivopts">${IV.opts.map(o=>`<button class="btn${IV.picked?o===c.a?' good':o===IV.picked?' bad':'':''}" data-opt="${esc(o)}" ${IV.picked?'disabled':''}><code>${esc(o)}</code></button>`).join('')}</div>`;
    if(IV.picked)h+=`<div class="ans"><b>${IV.picked===c.a?'Right':'Not quite'}</b><code>${esc(c.a)}</code>: ${esc(c.q)} (${esc(n.title)})${fn(c.s)}</div><div class="ivnav"><button class="btn" id="ivtopic">Open topic</button><button class="btn pri" id="ivnext">Next</button></div>`}
   h+=`</div>`}
  h+=`<details class="ivio"><summary>Save or move your progress</summary><p class="note">Progress stays in this browser only. Copy it to move it to another device, then paste it there.</p><div class="ivnav"><button class="btn" id="ivcopy">Copy progress</button><button class="btn" id="ivreset">${IV.rz?'Tap again to erase':'Reset progress'}</button></div><label class="sr" for="ivpaste">Paste progress</label><textarea id="ivpaste" rows="3" placeholder="Paste copied progress here"></textarea><div class="ivnav"><button class="btn" id="ivimp">Import (merge)</button></div><p class="note" id="ivmsg"></p></details>`;

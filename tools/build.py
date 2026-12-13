@@ -11,6 +11,7 @@ Usage (run from the repository root):
                                       (use this after editing a page built elsewhere)
 """
 import json
+from html import escape as html_escape
 import sys
 from pathlib import Path
 
@@ -137,6 +138,13 @@ def render(data):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # Keep the JSON from closing its <script> element early.
     payload = payload.replace("</", "<\\/")
+    ui = data["meta"].get("ui", {})
+    title = html_escape(ui.get("title", "Knowledge Graph"))
+    search = html_escape(ui.get("search", ""))
+    for key in ("__TITLE__", "__SEARCH__"):
+        if key not in template:
+            sys.exit(f"{TEMPLATE} must contain {key}")
+    template = template.replace("__TITLE__", title).replace("__SEARCH__", search)
     return template.replace(PLACEHOLDER, payload)
 
 

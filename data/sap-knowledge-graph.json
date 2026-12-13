@@ -1,8 +1,15 @@
 {
  "meta": {
-  "guideVersion": "4.1.0",
+  "guideVersion": "4.2.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "4.2.0",
+    "date": "2026-12-13",
+    "changes": [
+     "Engine made subject-neutral for the coming Knowledge Nebula: labels, colours, layout and hub topics now come from the data (meta.ui, meta.centre, cluster color/pos/hub). The SAP guide looks and works the same. Content is unchanged (content version 3.7.1)."
+    ]
+   },
    {
     "version": "4.1.0",
     "date": "2026-12-13",
@@ -301,7 +308,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "3.7.1",
-  "appVersion": "4.1.0",
+  "appVersion": "4.2.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
@@ -345,7 +352,31 @@
    "SAP Accounting powered by SAP HANA 1.0+",
    "SAP BTP (cloud)",
    "SAP Business AI Platform"
-  ]
+  ],
+  "centre": "s4hana",
+  "ui": {
+   "title": "The SAP Knowledge Graph",
+   "subject": "SAP",
+   "search": "A zoomable map of SAP: clusters for platform, foundations, finance, controlling and logistics open into plain-language topic pages that explain why each module matters, how it works step by step, its building blocks, what changed from ECC to S/4HANA and which T-codes and Fiori apps you use, with numbered sources. Step-by-step journeys such as order-to-cash show documents and debit and credit postings. A 3D star-map view on a deep navy background (with a flat map fallback) lets you turn, zoom and fly between topics; Process mode plays journeys as a moving path. Like an interactive study guide or concept map.",
+   "lensA": "Working in SAP",
+   "lensB": "Switching into SAP",
+   "tier1": "confirmed by SAP's own pages",
+   "tier2": "SAP Learning or your notes",
+   "sampleTag": "S/4HANA (all)",
+   "changeTitle": "What changed from ECC to S/4HANA",
+   "changeA": "ECC 6.0",
+   "changeB": "S/4HANA",
+   "cfgNote": "SPRO paths start from SAP Reference IMG (on-premise and private). Steps tagged Cloud Public use Manage Your Solution or the Communication Management apps instead, because Cloud Public has no SPRO. Steps are in a sensible build order. Each step carries its source number (SAP Help, SAP Best Practices documents, SAP Learning, SAP Community or course study notes); where the source names the activity but not the full path, it says so.",
+   "cfgPrefix": "SPRO › ",
+   "runTitle": "Transactions and Fiori apps",
+   "colCode": "T-code",
+   "colApp": "Fiori app",
+   "appsTitle": "More Fiori apps for this topic",
+   "appsSrc": "UAPL",
+   "appsNote": "From your Fiori apps library export, grouped by SAP application component.",
+   "codeQ": "Which T-code?",
+   "codeKind": "T-code questions"
+  }
  },
  "sources": {
   "SUP": {
@@ -30633,7 +30664,18 @@
  "clusters": [
   {
    "id": "platform",
-   "title": "Platform & technology"
+   "title": "Platform & technology",
+   "color": [
+    "#475569",
+    "#a3b1c2"
+   ],
+   "pos": [
+    280,
+    300
+   ],
+   "hub": "s4hana",
+   "port": 0,
+   "ico": 4
   },
   {
    "id": "found",
@@ -30643,7 +30685,18 @@
     "bp",
     "uj",
     "mat"
-   ]
+   ],
+   "color": [
+    "#7a52c7",
+    "#b394f2"
+   ],
+   "pos": [
+    760,
+    330
+   ],
+   "hub": "uj",
+   "port": 1,
+   "ico": 3
   },
   {
    "id": "fin",
@@ -30657,7 +30710,18 @@
     "tax",
     "aa",
     "close"
-   ]
+   ],
+   "color": [
+    "#2f6fd6",
+    "#6aa1ff"
+   ],
+   "pos": [
+    1255,
+    285
+   ],
+   "hub": "fi",
+   "port": 2,
+   "ico": 0
   },
   {
    "id": "ctrl",
@@ -30668,7 +30732,18 @@
     "pca",
     "pc",
     "pa"
-   ]
+   ],
+   "color": [
+    "#b0472b",
+    "#ff9a7a"
+   ],
+   "pos": [
+    1750,
+    320
+   ],
+   "hub": "co",
+   "port": 3,
+   "ico": 1
   },
   {
    "id": "log",
@@ -30682,7 +30757,18 @@
     "pm",
     "tm",
     "ibp"
-   ]
+   ],
+   "color": [
+    "#0f8f7e",
+    "#3fd0b8"
+   ],
+   "pos": [
+    760,
+    830
+   ],
+   "hub": "mm",
+   "port": 4,
+   "ico": 2
   },
   {
    "id": "spend",
@@ -30692,7 +30778,18 @@
     "bn",
     "fg",
     "concur"
-   ]
+   ],
+   "color": [
+    "#8a6a00",
+    "#e8c547"
+   ],
+   "pos": [
+    1240,
+    820
+   ],
+   "hub": "ariba",
+   "port": 5,
+   "ico": 6
   },
   {
    "id": "people",
@@ -30703,7 +30800,18 @@
     "rec",
     "talent",
     "hcm4"
-   ]
+   ],
+   "color": [
+    "#a33a7a",
+    "#f08fc8"
+   ],
+   "pos": [
+    1740,
+    820
+   ],
+   "hub": "sf",
+   "port": 7,
+   "ico": 10
   },
   {
    "id": "cx",
@@ -30714,7 +30822,18 @@
     "comm",
     "servc",
     "emarsys"
-   ]
+   ],
+   "color": [
+    "#5b6b00",
+    "#c3d65a"
+   ],
+   "pos": [
+    260,
+    820
+   ],
+   "hub": "cx",
+   "port": 6,
+   "ico": 7
   },
   {
    "id": "tech",
@@ -30727,7 +30846,18 @@
     "cds",
     "rap",
     "odata"
-   ]
+   ],
+   "color": [
+    "#8a5a2b",
+    "#e0a46a"
+   ],
+   "pos": [
+    260,
+    1460
+   ],
+   "hub": "landscape",
+   "port": 8,
+   "ico": 5
   },
   {
    "id": "integ",
@@ -30738,7 +30868,18 @@
     "apim",
     "rfc",
     "idoc"
-   ]
+   ],
+   "color": [
+    "#0b7aa6",
+    "#5cc8f5"
+   ],
+   "pos": [
+    760,
+    1450
+   ],
+   "hub": "is",
+   "port": 9,
+   "ico": 8
   },
   {
    "id": "data",
@@ -30748,7 +30889,18 @@
     "dsp",
     "bw",
     "sac"
-   ]
+   ],
+   "color": [
+    "#2e7d32",
+    "#7bd389"
+   ],
+   "pos": [
+    1240,
+    1440
+   ],
+   "hub": "bdc",
+   "port": 10,
+   "ico": 9
   },
   {
    "id": "mig",
@@ -30763,7 +30915,18 @@
     "dmc",
     "sdt",
     "career"
-   ]
+   ],
+   "color": [
+    "#9a3412",
+    "#fdba74"
+   ],
+   "pos": [
+    1750,
+    1460
+   ],
+   "hub": "mig",
+   "port": 11,
+   "ico": 11
   }
  ],
  "staging": []
