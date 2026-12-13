@@ -4,9 +4,11 @@ An interactive, zoomable map of SAP for two kinds of readers: people who already
 
 **Open it:** https://vuhasrith.github.io/sap-knowledge-graph/
 
+**PDF version:** [sap-knowledge-graph.pdf](sap-knowledge-graph.pdf) (printable book of every topic, journey, Fiori app list and source; rebuild with `python3 tools/pdf_html.py && node tools/make_pdf.cjs`).
+
 > Independent study guide. Not official SAP documentation, and not affiliated with or endorsed by SAP SE. SAP, S/4HANA, SAP Fiori and other product names are trademarks of SAP SE.
 
-## What's inside (guide version 3.3.7)
+## What's inside
 
 | | |
 |---|---|
