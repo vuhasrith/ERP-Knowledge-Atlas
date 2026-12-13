@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "3.3.9",
+  "guideVersion": "3.4.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "3.4.0",
+    "date": "2026-12-13",
+    "changes": [
+     "ABAP platform: 4 new blocks for classic ABAP (RICEFW object types, reports and ALV events, internal tables, more Dictionary objects), 10 transactions on a new Run tab (SE11, SE16, SE38, SE37, SE24, SE80, SM30, SE71, SMARTFORMS, SFP), an architect's note on classic ABAP vs ABAP Cloud, and 2 quiz questions.",
+     "Source: contributed class slides and SAP GUI screenshots (about 220 screens), with SAP and reference checks.",
+     "Corrected from the slides: BKPF, ACDOCA and MATDOC aren't cluster tables (BSEG was in ECC, but it's transparent on HANA), and LSMW is discouraged on S/4HANA. Old ERP market claims (Baan, Ramco, PeopleSoft) weren't used."
+    ]
+   },
    {
     "version": "3.3.9",
     "date": "2026-12-13",
@@ -1779,6 +1788,21 @@
    "label": "SAP data dictionary reference (sapdatasheet.org): ANLZ Time-Dependent Asset Allocations; ANLBZA Time-Dependent Depreciation Terms",
    "url": "https://www.sapdatasheet.org/abap/tabl/anlbza.html",
    "tier": 4
+  },
+  "U_ABAPCLS": {
+   "label": "Course study notes: classic ABAP class slides and SAP GUI screenshots (DDIC, reports, ALV, internal tables, RICEFW), May–June 2026",
+   "url": "",
+   "tier": "user"
+  },
+  "K_DECL": {
+   "label": "SAP Knowledge Base Article 1960840: not all tables declustered/depooled on migration to Suite on HANA",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/1960840",
+   "tier": 1
+  },
+  "R_LSMW": {
+   "label": "Precisely (vendor blog): The risks of using LSMW for data migrations into SAP S/4HANA",
+   "url": "https://www.precisely.com/blog/sap-automation/the-risks-of-using-lsmw-for-data-migrations-into-sap-s-4hana/",
+   "tier": 4
   }
  },
  "nodes": [
@@ -2136,13 +2160,167 @@
        "L_DDICT",
        "U_CLS"
       ]
+     ],
+     [
+      "Classic ABAP work: RICEFW",
+      "Custom development on an ABAP project is usually counted as RICEFW objects. Reports read and show data. Interfaces connect SAP to SAP or to other systems (IDoc/ALE, BAPI, RFC). Conversions load data from files (BDC, LSMW). On S/4HANA the Migration Cockpit is SAP's tool, and LSMW is discouraged. Enhancements add logic without changing SAP code (BAdIs, customer exits, user exits, enhancement points). Forms print documents such as invoices and labels (SAPscript in SE71, Smart Forms in SMARTFORMS, Adobe forms in SFP). Workflows route approvals.",
+      [
+       "U_ABAPCLS",
+       "M_DMC",
+       "R_LSMW"
+      ]
+     ],
+     [
+      "Reports and ALV",
+      "A report takes input on a selection screen and lists data. PARAMETERS take one value, and SELECT-OPTIONS take single values and ranges. The events run in this order: INITIALIZATION (defaults), AT SELECTION-SCREEN OUTPUT and AT SELECTION-SCREEN (screen changes and input checks), START-OF-SELECTION (read data), END-OF-SELECTION, plus TOP-OF-PAGE and END-OF-PAGE for list headers and footers. A classical report prints one list. An interactive report lets you drill down from a summary list to detail lists. ALV (ABAP List Viewer) gives a grid with sorting, filters, totals and colours, classically through function modules like REUSE_ALV_GRID_DISPLAY with a field catalog.",
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Internal tables",
+      "An internal table holds rows in memory while a program runs, and a work area holds one row. A standard table allows duplicates and is read linearly, or with binary search once it's sorted. A sorted table is always kept in key order and read by binary search. A hashed table needs a unique key and is read by hash, which is fastest for single-row lookups. Rows are added with APPEND, INSERT or COLLECT (which sums numeric fields for the same key), read with READ TABLE and LOOP AT, and changed with MODIFY and DELETE. CLEAR and REFRESH empty the table (on an old-style table with a header line, CLEAR only empties the header line), and FREE also releases the memory.",
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "More Dictionary objects",
+      "ECC had transparent, pooled and cluster tables. For example, BSEG was a cluster table in ECC, while BKPF has always been transparent. When a system moves to SAP HANA, pooled and cluster tables are converted to transparent tables, so BSEG is transparent in S/4HANA. Custom fields go into a custom table through an include structure, or into a standard table through an append structure. Search helps offer input values: an elementary one has one source, and a collective one combines several. Lock objects (names start with EZ for custom ones) generate ENQUEUE_ and DEQUEUE_ function modules, so two users can't change the same record at once.",
+      [
+       "U_ABAPCLS",
+       "K_DECL"
+      ]
      ]
     ],
-    "where": [],
+    "where": [
+     [
+      "ABAP Dictionary (tables, data elements, domains, views, search helps, lock objects)",
+      "SE11",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Display table contents",
+      "SE16",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "ABAP Editor (reports)",
+      "SE38",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Function Builder",
+      "SE37",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Class Builder",
+      "SE24",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Object Navigator (all repository objects)",
+      "SE80",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Maintain table entries (maintenance view)",
+      "SM30",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "SAPscript forms",
+      "SE71",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Smart Forms",
+      "SMARTFORMS",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Adobe (PDF-based) forms",
+      "SFP",
+      "",
+      [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      [
+       "U_ABAPCLS"
+      ]
+     ]
+    ],
     "work": [],
     "think": "Stateless app servers between browser and database.",
     "apps": [],
-    "arch": [],
+    "arch": [
+     {
+      "t": "Classic ABAP (SE38 reports, function-module ALV, user exits) still runs in S/4HANA on-premise and Private, but in Cloud Public and in clean-core designs you build with ABAP Cloud: released APIs, CDS, RAP and key-user or developer extensibility. Learn classic ABAP to support existing systems, and ABAP Cloud for new work.",
+      "s": [
+       "U_ABAPCLS",
+       "NCC"
+      ],
+      "v": [
+       "Classic ABAP: ECC and S/4HANA on-premise / Private"
+      ],
+      "c": "medium"
+     }
+    ],
     "quiz": [
      [
       "What is the difference between a data element and a domain?",
@@ -2150,6 +2328,21 @@
       [
        "L_DDICT",
        "U_CLS"
+      ]
+     ],
+     [
+      "You need fast single-row lookups by a unique key in a large internal table. Which table kind do you use?",
+      "A hashed table. Access time stays constant however many rows there are.",
+      [
+       "U_ABAPCLS"
+      ]
+     ],
+     [
+      "Was BSEG a cluster table in S/4HANA?",
+      "No. It was a cluster table in ECC, but pooled and cluster tables are converted to transparent tables on SAP HANA, so in S/4HANA BSEG is transparent. BKPF was always transparent.",
+      [
+       "U_ABAPCLS",
+       "K_DECL"
       ]
      ]
     ]

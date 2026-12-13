@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.4.0 (2026-12-13)
+
+- ABAP platform: 4 new blocks for classic ABAP (RICEFW object types, reports and ALV events, internal tables, more Dictionary objects), 10 transactions on a new Run tab (SE11, SE16, SE38, SE37, SE24, SE80, SM30, SE71, SMARTFORMS, SFP), an architect's note on classic ABAP vs ABAP Cloud, and 2 quiz questions.
+- Source: contributed class slides and SAP GUI screenshots (about 220 screens), with SAP and reference checks.
+- Corrected from the slides: BKPF, ACDOCA and MATDOC aren't cluster tables (BSEG was in ECC, but it's transparent on HANA), and LSMW is discouraged on S/4HANA. Old ERP market claims (Baan, Ramco, PeopleSoft) weren't used.
+
 ## 3.3.9 (2026-12-13)
 
 - New 'Key tables' blocks on Universal Journal, Payables, Receivables, General Ledger, Asset Accounting, Purchasing, Cost centers and Profit centers, each saying what changed in S/4HANA (BSIK/BSAK/BSID/BSAD are now views; material documents are in MATDOC).
