@@ -2,6 +2,13 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 4.1.0 (2026-12-13)
+
+- New Learn mode: pick an area and go through its topics in the suggested order, with Back and Next on each topic, then finish with that area's questions.
+- New Interview practice mode: 121 explain-it questions with model answers and sources, plus about 220 T-code questions built only from sourced rows (activities with exactly one T-code; wrong options come from the same area). Spaced repetition in five boxes (1, 3, 7 and 14 days), up to 20 due and 10 new questions per session, missed questions come back after about four cards.
+- Progress stays in your browser; Copy and paste moves it to another device (import merges and keeps the better result). Link: #mode-interview.
+- PDF: new appendix with the interview T-code question bank. Content is unchanged (content version 3.7.1).
+
 ## 4.0.0 (2026-12-13)
 
 - New 3D map: the 12 areas sit on the points of an icosahedron around SAP S/4HANA. Drag to turn, pinch or scroll to zoom, tap a topic to fly to it and open it. Shapes show the topic type (sphere module, diamond platform or technology, cube concept) and line styles show the connection type.

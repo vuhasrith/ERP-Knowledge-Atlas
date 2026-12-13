@@ -22,6 +22,8 @@ An interactive, zoomable map of SAP for two kinds of readers: people who already
 
 **New in 4.0:** a **3D map** (drag to turn, pinch or scroll to zoom, tap to fly to a topic) and **modes**: Explore and Process, where a journey plays as a path through the map with Play, Pause and speed. The 3D view loads three.js r128 from cdnjs; without it, or without WebGL, the page uses the flat map. Settings cover map view, 3D quality, motion and labels. Links look like `#topic-gl` or `#journey-o2c`.
 
+**New in 4.1:** **Learn** mode (an area's topics in order, then its questions) and **Interview practice** (121 explain-it questions plus about 220 T-code questions built only from sourced rows, with spaced repetition; progress stays in your browser and can be copied to another device). Link: `#mode-interview`.
+
 Other features: a **Lens** switch ("Working in SAP" / "Switching into SAP"), ECC vs S/4HANA comparisons, Fiori app IDs on the Run tabs, an archive of superseded facts, light and dark themes, a phone layout, and reduced motion when your system asks for it.
 
 ## How accuracy works

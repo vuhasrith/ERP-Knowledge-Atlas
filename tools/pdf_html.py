@@ -84,7 +84,7 @@ for cl in d["clusters"]:
     P('<div class="tocc"><a href="#c-' + E(cl["id"]) + '"><b>' + E(cl["title"]) + "</b></a> "
       + " · ".join('<a href="#t-' + E(i) + '">' + E(title_of(i)) + "</a>" for i in ids) + "</div>")
 P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · '
-  '<a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
+  '<a href="#bank"><b>Interview question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
 
 # ---------- topics ----------
 edges_from = {}
@@ -196,6 +196,36 @@ for n in d["nodes"]:
         continue
     P("<h3>" + E(n["title"]) + " (" + str(len(a)) + ')</h3><div class="apps">' + "".join(
         "<div>" + E(x[0]) + ' <span class="tc">' + E(x[1]) + "</span></div>" for x in a) + "</div>")
+P("</section>")
+
+# ---------- interview question bank (T-code questions, same rules as the page) ----------
+import re as _re
+TC = _re.compile(r"^[A-Z][A-Z0-9_]{1,}[A-Z0-9_.-]*$|^F[.-][0-9A-Z]+$")
+rows = []
+for n in d["nodes"]:
+    t = n.get("topic") or {}
+    for r in t.get("where", []):
+        rows.append((n, r[0], r[1], r[4] if len(r) > 4 else []))
+    for g in t.get("config", []):
+        for r in g["rows"]:
+            rows.append((n, r[0], r[2], r[5] if len(r) > 5 else []))
+byT, byA = {}, {}
+for n, a, t, _ in rows:
+    if t:
+        byT.setdefault(t, set()).add(a.lower()); byA.setdefault(a.lower(), set()).add(t)
+seen, bank = set(), []
+for n, a, t, srcs in rows:
+    if not t or not TC.match(t) or t in seen or len(byT[t]) > 1 or len(byA[a.lower()]) > 1:
+        continue
+    seen.add(t); bank.append((n, a, t, srcs))
+P('<section id="bank" class="appx"><h1 class="ch">Appendix: Interview question bank</h1><p class="muted">'
+  + str(len(bank)) + ' T-code questions used by Interview practice mode. Only activities with exactly one T-code are included. The self-check questions are on each topic page.</p>')
+for cl in d["clusters"]:
+    items = [b for b in bank if b[0]["cluster"] == cl["id"]]
+    if not items:
+        continue
+    P("<h3>" + E(cl["title"]) + " (" + str(len(items)) + ')</h3><table class="run"><tr><th>Activity</th><th>T-code</th><th>Topic</th></tr>'
+      + "".join("<tr><td>" + E(a) + ref(s_) + "</td><td class='tc'>" + E(t) + "</td><td>" + E(n["title"]) + "</td></tr>" for n, a, t, s_ in items) + "</table>")
 P("</section>")
 
 # ---------- sources ----------

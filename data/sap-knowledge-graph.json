@@ -1,8 +1,18 @@
 {
  "meta": {
-  "guideVersion": "4.0.0",
+  "guideVersion": "4.1.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "4.1.0",
+    "date": "2026-12-13",
+    "changes": [
+     "New Learn mode: pick an area and go through its topics in the suggested order, with Back and Next on each topic, then finish with that area's questions.",
+     "New Interview practice mode: 121 explain-it questions with model answers and sources, plus about 220 T-code questions built only from sourced rows (activities with exactly one T-code; wrong options come from the same area). Spaced repetition in five boxes (1, 3, 7 and 14 days), up to 20 due and 10 new questions per session, missed questions come back after about four cards.",
+     "Progress stays in your browser; Copy and paste moves it to another device (import merges and keeps the better result). Link: #mode-interview.",
+     "PDF: new appendix with the interview T-code question bank. Content is unchanged (content version 3.7.1)."
+    ]
+   },
    {
     "version": "4.0.0",
     "date": "2026-12-13",
@@ -291,7 +301,7 @@
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
   "contentVersion": "3.7.1",
-  "appVersion": "4.0.0",
+  "appVersion": "4.1.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
    "config": "One needs settings or master data from the other",
