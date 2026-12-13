@@ -2,6 +2,12 @@
 
 Generated from `meta.changelog` in the data file by `tools/build.py`. Newest first.
 
+## 3.5.0 (2026-12-13)
+
+- India GST for everyday invoices: 2 new Tax blocks (building blocks: TAXINN, input and output condition types, GSTIN on business place and partner, HSN/SAC; e-invoicing and e-way bills), 5 configuration steps, an architect's note and 2 quiz questions.
+- New journey 'GST on a sales invoice (India)': sales order, billing, output tax posting, e-invoice, returns.
+- Sources: 9 SAP Knowledge Base Articles and SAP's India e-invoicing deck. The SAP Help GST topic will be added when it's available.
+
 ## 3.4.0 (2026-12-13)
 
 - ABAP platform: 4 new blocks for classic ABAP (RICEFW object types, reports and ALV events, internal tables, more Dictionary objects), 10 transactions on a new Run tab (SE11, SE16, SE38, SE37, SE24, SE80, SM30, SE71, SMARTFORMS, SFP), an architect's note on classic ABAP vs ABAP Cloud, and 2 quiz questions.

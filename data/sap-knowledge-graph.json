@@ -1,8 +1,17 @@
 {
  "meta": {
-  "guideVersion": "3.4.0",
+  "guideVersion": "3.5.0",
   "lastUpdated": "2026-12-12",
   "changelog": [
+   {
+    "version": "3.5.0",
+    "date": "2026-12-13",
+    "changes": [
+     "India GST for everyday invoices: 2 new Tax blocks (building blocks: TAXINN, input and output condition types, GSTIN on business place and partner, HSN/SAC; e-invoicing and e-way bills), 5 configuration steps, an architect's note and 2 quiz questions.",
+     "New journey 'GST on a sales invoice (India)': sales order, billing, output tax posting, e-invoice, returns.",
+     "Sources: 9 SAP Knowledge Base Articles and SAP's India e-invoicing deck. The SAP Help GST topic will be added when it's available."
+    ]
+   },
    {
     "version": "3.4.0",
     "date": "2026-12-13",
@@ -1803,6 +1812,56 @@
    "label": "Precisely (vendor blog): The risks of using LSMW for data migrations into SAP S/4HANA",
    "url": "https://www.precisely.com/blog/sap-automation/the-risks-of-using-lsmw-for-data-migrations-into-sap-s-4hana/",
    "tier": 4
+  },
+  "K_GSTRATE": {
+   "label": "SAP Knowledge Base Article 3653105: GST rate changes of 22 Sept 2025 in S/4HANA Cloud (tax codes, condition records, G/L accounts)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3653105",
+   "tier": 1
+  },
+  "K_GSTTDS": {
+   "label": "SAP Knowledge Base Article 3553210: GST TDS implementation in S/4HANA Cloud Public Edition (input condition types JICG, JISG, JIIG, JIUG)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3553210",
+   "tier": 1
+  },
+  "K_GSTFI": {
+   "label": "SAP Knowledge Base Article 3554262: GST IN: FB60/FB70 tax calculation and the MM/SD access sequences",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3554262",
+   "tier": 1
+  },
+  "K_HSN": {
+   "label": "SAP Knowledge Base Article 3785209: Retrieving HSN/SAC details for customer and supplier invoices (material-plant level)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3785209",
+   "tier": 1
+  },
+  "K_FTXP": {
+   "label": "SAP Knowledge Base Article 2946871: GST IN: tax percentage not saved in FTXP (keywords JICG, JISG, JIIG, JOCG, JOSG, JOIG)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2946871",
+   "tier": 1
+  },
+  "K_JGS": {
+   "label": "SAP Knowledge Base Article 2877942: GST IN: access sequences JGSI/JGSO reset after S/4HANA upgrade",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2877942",
+   "tier": 1
+  },
+  "K_TAXINN": {
+   "label": "SAP Knowledge Base Article 2374453: Telling TAXINJ (formula-based) from TAXINN (condition-based)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2374453",
+   "tier": 1
+  },
+  "K_BUPLA": {
+   "label": "SAP Knowledge Base Article 2431602: GST India: GSTIN on the business place (J_1BBRANCV), plants abroad not supported",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/2431602",
+   "tier": 1
+  },
+  "K_BPGSTIN": {
+   "label": "SAP Knowledge Base Article 3658532: GSTIN of a business partner is stored as a BP tax number (DFKKBPTAXNUM)",
+   "url": "https://userapps.support.sap.com/sap/support/knowledge/en/3658532",
+   "tier": 1
+  },
+  "D_EINV": {
+   "label": "SAP webinar deck (Mar 2020): India e-invoicing with SAP Document Compliance",
+   "url": "https://assets.dm.ux.sap.com/webinars/sap-user-groups-k4u/pdfs/200316_sap_india_einvoicing.pdf",
+   "tier": 1
   }
  },
  "nodes": [
@@ -9749,6 +9808,26 @@
        "G_AIR",
        "U_GSTRATES"
       ]
+     ],
+     [
+      "India GST on everyday invoices: the building blocks",
+      "GST uses the condition-based tax procedure TAXINN, unlike the older formula-based TAXINJ. Tax isn't a percentage typed into the tax code alone; it comes from condition records. Purchases use the input condition types JICG (central), JISG (state), JIIG (integrated) and JIUG (union territory). Sales use the output condition types JOCG, JOSG and JOIG. They're found through the access sequences JGSI and JGSO. Three master data items drive the result: the GSTIN of your business place (one per state registration), the partner's GSTIN (a tax number on the business partner), and the HSN code (goods) or SAC code (services) on the material at plant level.",
+      [
+       "K_TAXINN",
+       "K_GSTTDS",
+       "K_FTXP",
+       "K_JGS",
+       "K_BUPLA",
+       "K_BPGSTIN",
+       "K_HSN"
+      ]
+     ],
+     [
+      "E-invoicing and e-way bills",
+      "B2B invoices must be registered on the government's Invoice Registration Portal (IRP). The portal returns a 64-character Invoice Reference Number (IRN) and a signed QR code, which are printed on the invoice, and the buyer can only claim input tax credit on a registered invoice. In SAP this runs through SAP Document Compliance. The billing document (VF01) or FI invoice (FB70) creates an eDocument, which is sent through an integration layer and a GST Suvidha Provider. Its status shows in the eDocument Cockpit. E-way bills for goods movement go to a separate government system in the same way. Cancellation windows and thresholds are set by GSTN and change over time, so check the current rules.",
+      [
+       "D_EINV"
+      ]
      ]
     ],
     "where": [
@@ -10016,6 +10095,74 @@
         ]
        ]
       ]
+     },
+     {
+      "g": "India GST set-up (checked against SAP Knowledge Base Articles)",
+      "rows": [
+       [
+        "Use the condition-based tax procedure",
+        "(Tax procedure TAXINN for country IN; assigned with OBBG)",
+        "OBBG",
+        "GST needs TAXINN. Old TAXINJ systems must move before GST conditions work.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "K_TAXINN"
+        ]
+       ],
+       [
+        "Business places with GSTIN",
+        "(Business place maintenance, view J_1BBRANCV)",
+        "",
+        "One business place per state registration, with its GSTIN and region. Plants outside India can't have one.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "K_BUPLA",
+         "H_TRMIN"
+        ]
+       ],
+       [
+        "Access sequences JGSI/JGSO",
+        "(Pricing: access sequences for GST input and output conditions)",
+        "",
+        "Hold the condition tables used to find GST records. Check them after an upgrade, because they can reset to standard. For FI postings (FB60/FB70), table 003 must be the last entry.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "K_JGS",
+         "K_GSTFI"
+        ]
+       ],
+       [
+        "Tax codes",
+        "(Define Tax Codes for Sales and Purchases)",
+        "FTXP",
+        "One tax code per rate and direction. In Cloud: SSCUI 101016. Each code also needs its G/L accounts (OB40, or SSCUI 101871 in Cloud).",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "K_GSTRATE",
+         "K_FTXP"
+        ]
+       ],
+       [
+        "Condition records",
+        "(app) Set Tax Rates - Purchasing / Set Material Prices - Sales, or VK11 on SAP GUI",
+        "VK11",
+        "Records per region, partner and HSN/material, valid from a date. A rate change means closing old records the day before and creating new ones.",
+        [
+         "S/4HANA (all)"
+        ],
+        [
+         "K_GSTRATE"
+        ]
+       ]
+      ]
      }
     ],
     "arch": [
@@ -10071,6 +10218,18 @@
        "India GST law (as of Dec 2026)"
       ],
       "c": "medium"
+     },
+     {
+      "t": "Most GST errors trace back to master data, not configuration: a missing partner GSTIN, a wrong region, or no HSN code on the material-plant. Build checks into material and business partner creation, and keep one tax code per rate so a rate change is just new condition records, not new logic.",
+      "s": [
+       "K_GSTRATE",
+       "K_HSN",
+       "K_BPGSTIN"
+      ],
+      "v": [
+       "S/4HANA (all)"
+      ],
+      "c": "medium"
      }
     ],
     "quiz": [
@@ -10117,6 +10276,22 @@
       "The tax rate for cement's HSN code: new tax code or condition records valid from 22.09.2025 at 18% (was 28%). Old documents keep the old rate, and the tax procedure doesn't change.",
       [
        "G_PIB"
+      ]
+     ],
+     [
+      "Which three master data items decide the GST on a sales invoice?",
+      "Your business place (GSTIN and state), the customer's GSTIN and region on the business partner, and the HSN/SAC code on the material at plant level.",
+      [
+       "K_BUPLA",
+       "K_BPGSTIN",
+       "K_HSN"
+      ]
+     ],
+     [
+      "What does the IRP return when you register a B2B e-invoice?",
+      "An Invoice Reference Number (IRN) and a digitally signed QR code, both printed on the invoice.",
+      [
+       "D_EINV"
       ]
      ]
     ],
@@ -29094,6 +29269,70 @@
      "doc": "Material document",
      "s": [
       "1FM"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gstsale",
+   "title": "GST on a sales invoice (India)",
+   "description": "How output GST is found, posted and reported for a domestic sale.",
+   "steps": [
+    {
+     "node": "sd",
+     "title": "Sales order",
+     "what": "Pricing finds JOCG + JOSG (same state) or JOIG (other state) through access sequence JGSO, using the business place, the customer's region and GSTIN, and the material's HSN code.",
+     "doc": "Sales order (VA01)",
+     "s": [
+      "K_JGS",
+      "K_FTXP",
+      "H_TRMIN"
+     ]
+    },
+    {
+     "node": "sd",
+     "title": "Billing",
+     "what": "The billing document carries the tax condition values and posts to accounting.",
+     "doc": "Billing document (VF01)",
+     "s": [
+      "D_EINV"
+     ]
+    },
+    {
+     "node": "ar",
+     "title": "Output tax posted",
+     "what": "The customer is debited with the gross amount. Revenue and each GST component are credited to their own accounts.",
+     "doc": "Journal entry",
+     "post": [
+      {
+       "dr": "Customer (gross)",
+       "cr": "Revenue + CGST and SGST (or IGST) payable",
+       "s": [
+        "K_GSTRATE"
+       ]
+      }
+     ],
+     "s": [
+      "K_GSTRATE"
+     ]
+    },
+    {
+     "node": "tax",
+     "title": "E-invoice",
+     "what": "SAP Document Compliance sends the invoice to the IRP. The IRN and QR code come back and are printed on the invoice.",
+     "doc": "eDocument (eDocument Cockpit)",
+     "s": [
+      "D_EINV"
+     ]
+    },
+    {
+     "node": "tax",
+     "title": "Returns",
+     "what": "Output tax by GSTIN and HSN feeds the GST returns. Input tax credit is offset against it.",
+     "doc": "GST return data",
+     "s": [
+      "K_HSN",
+      "K_GSTFI"
      ]
     }
    ]
