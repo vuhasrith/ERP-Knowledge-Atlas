@@ -83,7 +83,7 @@ for cl in d["clusters"]:
     ids = [n["id"] for n in d["nodes"] if n["cluster"] == cl["id"]]
     P('<div class="tocc"><a href="#c-' + E(cl["id"]) + '"><b>' + E(cl["title"]) + "</b></a> "
       + " · ".join('<a href="#t-' + E(i) + '">' + E(title_of(i)) + "</a>" for i in ids) + "</div>")
-P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · '
+P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · '
   '<a href="#bank"><b>Interview question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
 
 # ---------- topics ----------
@@ -120,6 +120,14 @@ for cl in d["clusters"]:
             P('<p class="meta">' + ref(h.get("s")) + " " + tags(h.get("v"), h.get("c")) + "</p>")
         for b in t.get("blocks", []):
             P('<div class="blk"><h4>' + E(b[0]) + "</h4><p>" + E(b[1]) + ref(b[2] if len(b) > 2 else []) + "</p></div>")
+        if t.get("sap"):
+            P('<h3>How SAP does it</h3><table class="cfg"><tr><th>In SAP</th><th>What happens</th><th>T-codes</th></tr>')
+            for r in t["sap"]:
+                P("<tr><td>" + E(r[0]) + "</td><td>" + E(r[1]) + ref(r[2] if len(r) > 2 else []) + "</td><td class='tc'>" + E(", ".join(r[3] if len(r) > 3 and r[3] else [])) + "</td></tr>")
+            P("</table>")
+        sc_here = [x for x in d.get("scenarios", []) if x.get("node") == i or i in (x.get("nodes") or [])]
+        if sc_here:
+            P('<p class="muted">Scenarios for this topic: ' + ", ".join('<a href="#s-' + E(x["id"]) + '">' + E(x["title"]) + "</a>" for x in sc_here) + ".</p>")
         ch = t.get("change")
         if ch and (ch.get("ecc") or ch.get("s4")):
             P('<h3>ECC → S/4HANA</h3><table class="chg"><tr><th>ECC</th><th>S/4HANA</th></tr><tr><td>' + E(ch.get("ecc"))
@@ -187,6 +195,48 @@ for f in d["flows"]:
             P('<div class="post">Dr ' + E(p.get("dr")) + " · Cr " + E(p.get("cr")) + ref(p.get("s")) + "</div>")
         P("</li>")
     P("</ol></article>")
+
+# ---------- scenarios ----------
+def amt(x):
+    return "" if not x else "{:,.2f}".format(x).rstrip("0").rstrip(".")
+if d.get("scenarios"):
+    P('<section id="scenarios"><h1 class="ch">Business scenarios</h1><p class="muted">Worked examples with sample amounts. The amounts are illustrations; the postings follow the sources cited.</p></section>')
+    for x in d["scenarios"]:
+        P('<article class="flow" id="s-' + E(x["id"]) + '"><h2>' + E(x["title"]) + ' <span class="type">' + E(x.get("level")) + "</span></h2>")
+        P('<p class="lead">' + E(x.get("situation")) + ref(x.get("s")) + " " + tags(x.get("v")) + "</p>")
+        P('<p class="muted">Topics: ' + E(", ".join(title_of(k) for k in [x.get("node")] + (x.get("nodes") or []))) + "</p>")
+        P('<h3>Steps</h3><ol class="fsteps">' + "".join("<li><b>" + E(st.get("t")) + "</b>" + (' <span class="tc">' + E(st["tc"]) + "</span>" if st.get("tc") else "")
+          + "<br>" + E(st.get("what")) + "</li>" for st in x.get("steps", [])) + "</ol>")
+        if x.get("je"):
+            P("<h3>Journal entries" + (" (" + E(x["cur"]) + ")" if x.get("cur") else "") + "</h3>")
+            for j in x["je"]:
+                P('<h4>' + E(j.get("when")) + '</h4><table class="cfg"><tr><th>Account</th><th>Debit</th><th>Credit</th></tr>' + "".join(
+                    "<tr><td>" + ("&nbsp;&nbsp;to " if not l[1] else "") + E(l[0]) + "</td><td>" + amt(l[1]) + "</td><td>" + amt(l[2]) + "</td></tr>" for l in j["lines"]) + "</table>")
+                if j.get("note"):
+                    P('<p class="muted">' + E(j["note"]) + "</p>")
+        if x.get("changes"):
+            P('<h3>What changes</h3><table class="cfg">' + "".join("<tr><td><b>" + E(c[0]) + "</b></td><td>" + E(c[1]) + "</td></tr>" for c in x["changes"]) + "</table>")
+        if x.get("errors"):
+            P("<h3>Common problems</h3><ul>" + "".join("<li><b>" + E(c[0]) + ":</b> " + E(c[1]) + "</li>" for c in x["errors"]) + "</ul>")
+        if x.get("interview"):
+            P('<h3>Interview questions</h3><ol class="quiz">' + "".join("<li><b>" + E(q[0]) + "</b><div class='ans'>" + E(q[1]) + "</div></li>" for q in x["interview"]) + "</ol>")
+        P("</article>")
+if d.get("tcodes"):
+    P('<section id="tcards"><h1 class="ch">T-code cards</h1><p class="muted">What each transaction does, how you run it, why the business needs it and what it changes.</p></section>')
+    for code in sorted(d["tcodes"]):
+        c = d["tcodes"][code]
+        P('<article class="flow" id="tc-' + E(code) + '"><h2><span class="tc">' + E(code) + "</span> " + E(c.get("t")) + "</h2>")
+        P("<p><b>What it does.</b> " + E(c.get("what")) + ref(c.get("s")) + " " + tags(c.get("v")) + "</p>")
+        if c.get("how"):
+            P("<p><b>How you run it.</b></p><ol>" + "".join("<li>" + E(h) + "</li>" for h in c["how"]) + "</ol>")
+        if c.get("why"):
+            P("<p><b>Why the business needs it.</b> " + E(c["why"]) + "</p>")
+        if c.get("changes"):
+            P('<table class="cfg"><tr><th>Changes</th><th></th></tr>' + "".join("<tr><td><b>" + E(r[0]) + "</b></td><td>" + E(r[1]) + "</td></tr>" for r in c["changes"]) + "</table>")
+        for k, lab in (("pre", "Before you start"), ("undo", "To undo"), ("ed", "ECC vs S/4HANA")):
+            if c.get(k):
+                P("<p><b>" + lab + ".</b> " + E(c[k]) + "</p>")
+        P("</article>")
 
 # ---------- apps appendix ----------
 P('<section id="apps" class="appx"><h1 class="ch">Appendix: Fiori apps by topic</h1><p class="muted">Name, app ID and application component, from the SAP Fiori apps reference library export.</p>')
