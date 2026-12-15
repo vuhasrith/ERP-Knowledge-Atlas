@@ -31,6 +31,8 @@ def load_data():
     missing = [k for k in REQUIRED_KEYS if k not in data]
     if missing:
         sys.exit(f"data file is missing keys: {', '.join(missing)}")
+    # readers can send corrections to this repository (issues)
+    data["meta"].setdefault("repo", "vuhasrith/sap-knowledge-graph")
     return data
 
 
