@@ -23,6 +23,8 @@
 
 Other features: **Ask the guide** (type a task in your own words), module cheat sheets, Learn mode, a Lens switch ("Working in SAP" / "Switching into SAP"), suggested corrections, light and dark themes, a phone layout, and reduced motion when your system asks for it. The page is part of the [Knowledge Nebula](https://github.com/vuhasrith/knowledge-nebula), which shares its engine.
 
+**Works offline:** each page is one self-contained file. The 3D library (three.js r187) and the Manrope font are built in, so nothing loads from the internet. Licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## How accuracy works
 
 - **The build enforces it.** `python3 tools/build.py` stops if any T-code row, configuration step, block, quiz question or explained connection has no source, uses an unknown source, or uses a validity tag not listed in `meta.validTags`. Gaps that are shown as placeholders (blank T-codes, unconfirmed IMG paths) are listed in [GAP-REPORT.md](GAP-REPORT.md).
