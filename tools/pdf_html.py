@@ -83,7 +83,7 @@ for cl in d["clusters"]:
     ids = [n["id"] for n in d["nodes"] if n["cluster"] == cl["id"]]
     P('<div class="tocc"><a href="#c-' + E(cl["id"]) + '"><b>' + E(cl["title"]) + "</b></a> "
       + " · ".join('<a href="#t-' + E(i) + '">' + E(title_of(i)) + "</a>" for i in ids) + "</div>")
-P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · '
+P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · <a href="#s4diff"><b>Appendix: What is different in S/4HANA</b></a> · '
   '<a href="#bank"><b>Interview question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
 
 # ---------- topics ----------
@@ -233,9 +233,11 @@ if d.get("tcodes"):
             P("<p><b>Why the business needs it.</b> " + E(c["why"]) + "</p>")
         if c.get("changes"):
             P('<table class="cfg"><tr><th>Changes</th><th></th></tr>' + "".join("<tr><td><b>" + E(r[0]) + "</b></td><td>" + E(r[1]) + "</td></tr>" for r in c["changes"]) + "</table>")
-        for k, lab in (("pre", "Before you start"), ("undo", "To undo"), ("ed", "ECC vs S/4HANA")):
+        for k, lab in (("pre", "Before you start"), ("undo", "To undo"), ("ed", "S/4HANA and edition notes")):
             if c.get(k):
                 P("<p><b>" + lab + ".</b> " + E(c[k]) + "</p>")
+        if c.get("ecc") and c["ecc"].get("k") in ("changed", "new"):
+            P("<p><b>What is different in S/4HANA" + (" (new)" if c["ecc"]["k"] == "new" else "") + ".</b> " + E(c["ecc"]["t"]) + ref(c["ecc"].get("s") or []) + "</p>")
         P("</article>")
 
 # ---------- apps appendix ----------
@@ -266,6 +268,22 @@ if cat:
     fa = [(k, v) for k, v in cat["apps"].items() if v[1]]
     P('<h2>Fiori apps and their classic T-codes</h2><p class="muted">' + str(len(fa)) + ' Fiori apps for which SAP names classic T-codes; the leading T-code comes first.</p><div class="apps">'
       + "".join('<div><span class="tc">' + E(k) + "</span> " + E(v[0]) + " → " + E(", ".join(v[1])) + "</div>" for k, v in sorted(fa)) + "</div>")
+    P("</section>")
+
+# ---------- What is different in S/4HANA appendix ----------
+s4 = [(k, c) for k, c in d.get("tcodes", {}).items() if c.get("ecc") and c["ecc"].get("k") in ("changed", "new")]
+em = d.get("eccmap") or {}
+if s4 or em:
+    P('<section id="s4diff" class="appx"><h1 class="ch">Appendix: What is different in S/4HANA</h1><p class="muted">'
+      + str(len(s4)) + ' T-codes with a sourced S/4HANA difference, and ' + str(len(em)) + ' older codes with the S/4HANA code to use. Only differences an SAP source confirms are listed.</p>')
+    for kind, lab in (("new", "New in S/4HANA"), ("changed", "Changed in S/4HANA")):
+        items = sorted((k, c) for k, c in s4 if c["ecc"]["k"] == kind)
+        if items:
+            P("<h3>" + lab + " (" + str(len(items)) + ')</h3><table class="run"><tr><th>T-code</th><th>What it does</th><th>What is different</th></tr>'
+              + "".join("<tr><td class='tc'>" + E(k) + "</td><td>" + E(c.get("t", "")) + "</td><td>" + E(c["ecc"]["t"]) + ref(c["ecc"].get("s") or []) + "</td></tr>" for k, c in items) + "</table>")
+    if em:
+        P('<h3>Older codes and the S/4HANA code to use (' + str(len(em)) + ')</h3><table class="run"><tr><th>Old code</th><th>Use in S/4HANA</th><th>Note</th></tr>'
+          + "".join("<tr><td class='tc'>" + E(o) + "</td><td class='tc'>" + E(", ".join(e.get("to") or []) or "-") + "</td><td>" + E(e.get("t", "")) + ref(e.get("s") or []) + "</td></tr>" for o, e in sorted(em.items())) + "</table>")
     P("</section>")
 
 # ---------- interview question bank (T-code questions, same rules as the page) ----------
