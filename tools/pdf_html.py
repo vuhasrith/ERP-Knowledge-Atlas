@@ -83,7 +83,7 @@ for cl in d["clusters"]:
     ids = [n["id"] for n in d["nodes"] if n["cluster"] == cl["id"]]
     P('<div class="tocc"><a href="#c-' + E(cl["id"]) + '"><b>' + E(cl["title"]) + "</b></a> "
       + " · ".join('<a href="#t-' + E(i) + '">' + E(title_of(i)) + "</a>" for i in ids) + "</div>")
-P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · '
+P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · '
   '<a href="#bank"><b>Interview question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
 
 # ---------- topics ----------
@@ -247,6 +247,26 @@ for n in d["nodes"]:
     P("<h3>" + E(n["title"]) + " (" + str(len(a)) + ')</h3><div class="apps">' + "".join(
         "<div>" + E(x[0]) + ' <span class="tc">' + E(x[1]) + "</span></div>" for x in a) + "</div>")
 P("</section>")
+
+# ---------- T-code catalog appendix (SAP Fiori apps reference library) ----------
+cat = d.get("catalog")
+if cat:
+    comps = cat["comps"]
+    grp = {}
+    for code, name, ci in cat["rows"]:
+        c = comps[ci][0] if ci is not None and ci < len(comps) else "?"
+        grp.setdefault(c.split("-")[0], []).append((code, name, c))
+    P('<section id="catalog" class="appx"><h1 class="ch">Appendix: T-code catalog by module</h1><p class="muted">'
+      + f'{len(cat["rows"]):,} classic SAP GUI transactions with their launchpad name, from the SAP Fiori apps reference library ({E(cat.get("rel",""))}). '
+      + 'Grouped by the first part of the application component. Configuration and technical codes (SPRO, OB.., SE..) are not in this list.</p>')
+    for top in sorted(grp):
+        items = sorted(grp[top])
+        P("<h3>" + E(top) + " (" + str(len(items)) + ')</h3><div class="apps">' + "".join(
+            '<div><span class="tc">' + E(a) + "</span> " + E(b) + "</div>" for a, b, c in items) + "</div>")
+    fa = [(k, v) for k, v in cat["apps"].items() if v[1]]
+    P('<h2>Fiori apps and their classic T-codes</h2><p class="muted">' + str(len(fa)) + ' Fiori apps for which SAP names classic T-codes; the leading T-code comes first.</p><div class="apps">'
+      + "".join('<div><span class="tc">' + E(k) + "</span> " + E(v[0]) + " → " + E(", ".join(v[1])) + "</div>" for k, v in sorted(fa)) + "</div>")
+    P("</section>")
 
 # ---------- interview question bank (T-code questions, same rules as the page) ----------
 import re as _re
