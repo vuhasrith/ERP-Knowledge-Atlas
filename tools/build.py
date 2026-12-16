@@ -1,5 +1,5 @@
+#!/usr/bin/env python3
 """Build or check the ERP Knowledge Atlas page (study guide for SAP S/4HANA; formerly The SAP Knowledge Graph).
-"""Build or check The SAP Knowledge Graph page.
 
 The page (index.html) is the template (src/template.html) with the knowledge
 model (data/sap-knowledge-graph.json) placed where the template says __KG__.
