@@ -1,30 +1,27 @@
-# The SAP Knowledge Graph
+# ERP Knowledge Atlas
 
-An interactive, zoomable map of SAP for two kinds of readers: people who already work in SAP, and IT professionals switching into it. It shows how the modules, master data and processes fit together, explains each topic in plain language, and backs every fact with numbered sources.
+**A study guide for SAP S/4HANA.** An interactive 3D map for two kinds of readers: people who already work in SAP, and IT professionals switching into it. It shows how the modules, master data and processes fit together, explains each topic in plain language, and backs every fact with numbered sources. Until version 8.9 it was called "The SAP Knowledge Graph"; it was renamed because that is also the name of an SAP product.
 
-**Open it:** https://vuhasrith.github.io/sap-knowledge-graph/
+**Open it:** https://vuhasrith.github.io/erp-knowledge-atlas/
 
-**PDF version:** [sap-knowledge-graph.pdf](sap-knowledge-graph.pdf) (printable book of every topic, journey, Fiori app list and source; rebuild with `python3 tools/pdf_html.py && node tools/make_pdf.cjs`).
+**PDF version:** [erp-knowledge-atlas.pdf](erp-knowledge-atlas.pdf) (printable book of every topic, T-code card, scenario, interview question and source; rebuild with `python3 tools/pdf_html.py && node tools/make_pdf.cjs`).
 
-> Independent study guide. Not official SAP documentation, and not affiliated with or endorsed by SAP SE. SAP, S/4HANA, SAP Fiori and other product names are trademarks of SAP SE.
+> Independent study guide. Not official SAP documentation, and not affiliated with, sponsored or endorsed by SAP SE. SAP, S/4HANA, SAP Fiori and other SAP products and services mentioned are trademark(s) or registered trademark(s) of SAP SE or its affiliates in Germany and in other countries.
 
-## What's inside
+## What's inside (version 9.0)
 
 | | |
 |---|---|
-| Clusters | 12, from Platform & technology and Finance to Logistics, People, Integration and Moving to S/4HANA |
-| Topics | 73, each with tabs: Understand, Connections, Configure, Run, Check yourself |
-| Connections | 129 links between topics, every one with a "how it works" explanation |
-| Journeys | 15 animated step-by-step flows, such as Order-to-Cash, Procure-to-Pay, Record-to-Report and SAP Best Practices scope items |
-| Configuration steps | 248 SPRO / Configure Your Solution steps with the path, T-code and what each one decides |
-| Self-check questions | 111 |
-| Sources | 302 |
+| Areas and topics | 13 areas, 102 topics, each with tabs: Understand, Connections, Configure, Run, Check yourself |
+| Connections | 176 links between topics, each with a "how it works" explanation |
+| Journeys | 16 step-by-step flows such as Order-to-Cash and Procure-to-Pay |
+| T-code cards | 334 cards: what it does, how you run it, why, what it changes, and what is different in S/4HANA |
+| Scenarios | 52 business situations with journal entries and a posting simulator |
+| T-codes & Fiori | SAP's catalog of 10,638 classic T-codes and 3,329 Fiori apps, with an Old → New translator |
+| Interview practice | 762 questions with spaced repetition |
+| Sources | 503 |
 
-**New in 4.0:** a **3D map** (drag to turn, pinch or scroll to zoom, tap to fly to a topic) and **modes**: Explore and Process, where a journey plays as a path through the map with Play, Pause and speed. The 3D view loads three.js r128 from cdnjs; without it, or without WebGL, the page uses the flat map. Settings cover map view, 3D quality, motion and labels. Links look like `#topic-gl` or `#journey-o2c`.
-
-**New in 4.1:** **Learn** mode (an area's topics in order, then its questions) and **Interview practice** (121 explain-it questions plus about 220 T-code questions built only from sourced rows, with spaced repetition; progress stays in your browser and can be copied to another device). Link: `#mode-interview`.
-
-Other features: a **Lens** switch ("Working in SAP" / "Switching into SAP"), ECC vs S/4HANA comparisons, Fiori app IDs on the Run tabs, an archive of superseded facts, light and dark themes, a phone layout, and reduced motion when your system asks for it.
+Other features: **Ask the guide** (type a task in your own words), module cheat sheets, Learn mode, a Lens switch ("Working in SAP" / "Switching into SAP"), suggested corrections, light and dark themes, a phone layout, and reduced motion when your system asks for it. The page is part of the [Knowledge Nebula](https://github.com/vuhasrith/knowledge-nebula), which shares its engine.
 
 ## How accuracy works
 
@@ -71,11 +68,11 @@ You need Python 3.8 or later and nothing else.
 
 ## Corrections
 
-Found something wrong or out of date? Please [open an issue](https://github.com/vuhasrith/sap-knowledge-graph/issues) with the topic, what's wrong, and a source (SAP Help, an SAP Note or release notes) if you have one.
+Found something wrong or out of date? Please [open an issue](https://github.com/vuhasrith/erp-knowledge-atlas/issues) with the topic, what's wrong, and a source (SAP Help, an SAP Note or release notes) if you have one.
 
 ## License
 
-- **Guide content** (the knowledge model in `data/` and the text shown on the page) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You can share and adapt it, including commercially, as long as you give credit, link to the license and say if you changed it. Suggested credit: *"The SAP Knowledge Graph" by vuhasrith, CC BY 4.0, https://github.com/vuhasrith/sap-knowledge-graph*
+- **Guide content** (the knowledge model in `data/` and the text shown on the page) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You can share and adapt it, including commercially, as long as you give credit, link to the license and say if you changed it. Suggested credit: *"ERP Knowledge Atlas" by vuhasrith, CC BY 4.0, https://github.com/vuhasrith/erp-knowledge-atlas*
 - **Code** (`src/template.html` scripts and styles, and `tools/`) is licensed under the [MIT License](LICENSE-CODE).
 
 The license covers this project's own writing and code. SAP product names, T-codes, menu paths and app IDs are facts about SAP's software and remain SAP's trademarks or terms. Linked sources keep their own terms.

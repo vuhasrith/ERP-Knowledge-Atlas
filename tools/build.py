@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+"""Build or check the ERP Knowledge Atlas page (study guide for SAP S/4HANA; formerly The SAP Knowledge Graph).
 """Build or check The SAP Knowledge Graph page.
 
 The page (index.html) is the template (src/template.html) with the knowledge
@@ -32,7 +32,7 @@ def load_data():
     if missing:
         sys.exit(f"data file is missing keys: {', '.join(missing)}")
     # readers can send corrections to this repository (issues)
-    data["meta"].setdefault("repo", "vuhasrith/sap-knowledge-graph")
+    data["meta"].setdefault("repo", "vuhasrith/erp-knowledge-atlas")
     return data
 
 
