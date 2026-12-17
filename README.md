@@ -21,6 +21,8 @@
 | Interview practice | 762 questions with spaced repetition |
 | Sources | 503 |
 
+**New in 9.6: Practice ledger.** Post any scenario simulator into your own sandbox ledger: journal, trial balance, account line items, reversal, process paths, and export as CSV or an OCEL 2.0 event log. **Interview practice** uses FSRS spaced repetition with an interview-day recall forecast (9.4).
+
 Other features: **Ask the guide** (type a task in your own words), module cheat sheets, Learn mode, a Lens switch ("Working in SAP" / "Switching into SAP"), suggested corrections, light and dark themes, a phone layout, and reduced motion when your system asks for it. The page is part of the [Knowledge Nebula](https://github.com/vuhasrith/knowledge-nebula), which shares its engine.
 
 **Works offline:** each page is one self-contained file. The 3D library (three.js r187) and the Manrope font are built in, so nothing loads from the internet. Licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
