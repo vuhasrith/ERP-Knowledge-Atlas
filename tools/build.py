@@ -32,7 +32,7 @@ def load_data():
     if missing:
         sys.exit(f"data file is missing keys: {', '.join(missing)}")
     # readers can send corrections to this repository (issues)
-    data["meta"].setdefault("repo", "vuhasrith/erp-knowledge-atlas")
+    data["meta"].setdefault("repo", "vuhasrith/ERP-Knowledge-Atlas")
     return data
 
 

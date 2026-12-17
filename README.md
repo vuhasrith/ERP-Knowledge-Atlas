@@ -2,7 +2,7 @@
 
 **A study guide for SAP S/4HANA.** An interactive 3D map for two kinds of readers: people who already work in SAP, and IT professionals switching into it. It shows how the modules, master data and processes fit together, explains each topic in plain language, and backs every fact with numbered sources. Until version 8.9 it was called "The SAP Knowledge Graph"; it was renamed because that is also the name of an SAP product.
 
-**Open it:** https://vuhasrith.github.io/erp-knowledge-atlas/
+**Open it:** https://vuhasrith.github.io/ERP-Knowledge-Atlas/
 
 **PDF version:** [erp-knowledge-atlas.pdf](erp-knowledge-atlas.pdf) (printable book of every topic, T-code card, scenario, interview question and source; rebuild with `python3 tools/pdf_html.py && node tools/make_pdf.cjs`).
 
@@ -70,11 +70,11 @@ You need Python 3.8 or later and nothing else.
 
 ## Corrections
 
-Found something wrong or out of date? Please [open an issue](https://github.com/vuhasrith/erp-knowledge-atlas/issues) with the topic, what's wrong, and a source (SAP Help, an SAP Note or release notes) if you have one.
+Found something wrong or out of date? Please [open an issue](https://github.com/vuhasrith/ERP-Knowledge-Atlas/issues) with the topic, what's wrong, and a source (SAP Help, an SAP Note or release notes) if you have one.
 
 ## License
 
-- **Guide content** (the knowledge model in `data/` and the text shown on the page) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You can share and adapt it, including commercially, as long as you give credit, link to the license and say if you changed it. Suggested credit: *"ERP Knowledge Atlas" by vuhasrith, CC BY 4.0, https://github.com/vuhasrith/erp-knowledge-atlas*
+- **Guide content** (the knowledge model in `data/` and the text shown on the page) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You can share and adapt it, including commercially, as long as you give credit, link to the license and say if you changed it. Suggested credit: *"ERP Knowledge Atlas" by vuhasrith, CC BY 4.0, https://github.com/vuhasrith/ERP-Knowledge-Atlas*
 - **Code** (`src/template.html` scripts and styles, and `tools/`) is licensed under the [MIT License](LICENSE-CODE).
 
 The license covers this project's own writing and code. SAP product names, T-codes, menu paths and app IDs are facts about SAP's software and remain SAP's trademarks or terms. Linked sources keep their own terms.
