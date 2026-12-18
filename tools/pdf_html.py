@@ -197,6 +197,15 @@ for f in d["flows"]:
     P("</ol></article>")
 
 # ---------- scenarios ----------
+def steptrail(x, st):
+    out = ""
+    if st.get("je") is not None and x.get("je") and st["je"] < len(x["je"]):
+        out += '<br><span class="muted">Accounting entry: ' + E(x["je"][st["je"]].get("when")) + "</span>"
+    elif st.get("nje"):
+        out += '<br><span class="muted">No accounting entry: ' + E(st["nje"]) + "</span>"
+    if st.get("tb"):
+        out += '<br><span class="muted">Tables: ' + E("; ".join(r[0] + " (" + ", ".join(r[1]) + ")" for r in st["tb"])) + "</span>"
+    return out
 def amt(x):
     return "" if not x else "{:,.2f}".format(x).rstrip("0").rstrip(".")
 if d.get("scenarios"):
@@ -206,7 +215,7 @@ if d.get("scenarios"):
         P('<p class="lead">' + E(x.get("situation")) + ref(x.get("s")) + " " + tags(x.get("v")) + "</p>")
         P('<p class="muted">Topics: ' + E(", ".join(title_of(k) for k in [x.get("node")] + (x.get("nodes") or []))) + "</p>")
         P('<h3>Steps</h3><ol class="fsteps">' + "".join("<li><b>" + E(st.get("t")) + "</b>" + (' <span class="tc">' + E(st["tc"]) + "</span>" if st.get("tc") else "")
-          + "<br>" + E(st.get("what")) + "</li>" for st in x.get("steps", [])) + "</ol>")
+          + "<br>" + E(st.get("what")) + steptrail(x, st) + "</li>" for st in x.get("steps", [])) + "</ol>")
         if x.get("je"):
             P("<h3>Journal entries" + (" (" + E(x["cur"]) + ")" if x.get("cur") else "") + "</h3>")
             for j in x["je"]:
@@ -233,12 +242,41 @@ if d.get("tcodes"):
             P("<p><b>Why the business needs it.</b> " + E(c["why"]) + "</p>")
         if c.get("changes"):
             P('<table class="cfg"><tr><th>Changes</th><th></th></tr>' + "".join("<tr><td><b>" + E(r[0]) + "</b></td><td>" + E(r[1]) + "</td></tr>" for r in c["changes"]) + "</table>")
+        if c.get("tb"):
+            P("<p><b>Where the data goes.</b> " + E("; ".join(r[0] + ": " + r[1] + " (" + ", ".join(r[2]) + ")" for r in c["tb"])) + "</p>")
         for k, lab in (("pre", "Before you start"), ("undo", "To undo"), ("ed", "S/4HANA and edition notes")):
             if c.get(k):
                 P("<p><b>" + lab + ".</b> " + E(c[k]) + "</p>")
         if c.get("ecc") and c["ecc"].get("k") in ("changed", "new"):
             P("<p><b>What is different in S/4HANA" + (" (new)" if c["ecc"]["k"] == "new" else "") + ".</b> " + E(c["ecc"]["t"]) + ref(c["ecc"].get("s") or []) + "</p>")
         P("</article>")
+
+# ---------- table dictionary appendix ----------
+if d.get("tables"):
+    P('<section id="tables" class="appx"><h1 class="ch">Appendix: Table dictionary</h1><p class="muted">' + str(len(d["tables"]))
+      + ' SAP tables named on T-code cards and scenario steps, with their key and the fields the guide uses. Field names come from third-party data dictionary references unless an SAP source is cited.</p>')
+    for name in sorted(d["tables"]):
+        tb = d["tables"][name]
+        P('<h3><span class="tc">' + E(name) + "</span></h3><p>" + E(tb.get("t")) + ref(tb.get("s")) + "</p>"
+          + ('<p class="muted">' + E(tb["note"]) + "</p>" if tb.get("note") else "")
+          + '<p class="muted">Key: ' + E(", ".join(tb.get("key") or [])) + '</p><div class="apps">'
+          + "".join('<div><span class="tc">' + E(f[0]) + "</span> " + E(f[1]) + "</div>" for f in tb["f"]) + "</div>")
+    P("</section>")
+
+# ---------- Build & extend appendix ----------
+bt = [n for n in d["nodes"] if (n.get("topic") or {}).get("build")]
+if bt:
+    RN = {"R": "Report", "I": "Interface", "C": "Conversion", "E": "Enhancement", "F": "Form", "W": "Workflow"}
+    P('<section id="build" class="appx"><h1 class="ch">Appendix: Build &amp; extend (RICEFW, ABAP, SAP BTP)</h1><p class="muted">Per module: how it is reported on, connected, loaded, extended, printed and approved, what ABAP developers use, and what SAP BTP adds. Only sourced rows are listed.</p>')
+    for n in bt:
+        b = n["topic"]["build"]
+        P("<h2>" + E(n["title"]) + "</h2>")
+        if b.get("r"):
+            P('<table class="cfg"><tr><th>RICEFW</th><th></th></tr>' + "".join("<tr><td><b>" + E(r[0]) + " " + E(RN.get(r[0], "")) + "</b></td><td><b>" + E(r[1]) + "</b> " + E(r[2]) + ref(r[3]) + "</td></tr>" for r in b["r"]) + "</table>")
+        for k, lab in (("abap", "ABAP"), ("btp", "SAP BTP")):
+            if b.get(k):
+                P("<h4>" + lab + "</h4><ul>" + "".join("<li><b>" + E(r[0]) + ".</b> " + E(r[1]) + ref(r[2]) + "</li>" for r in b[k]) + "</ul>")
+    P("</section>")
 
 # ---------- apps appendix ----------
 P('<section id="apps" class="appx"><h1 class="ch">Appendix: Fiori apps by topic</h1><p class="muted">Name, app ID and application component, from the SAP Fiori apps reference library export.</p>')
