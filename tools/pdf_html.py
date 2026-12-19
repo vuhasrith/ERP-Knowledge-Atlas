@@ -60,22 +60,27 @@ parts = []
 P = parts.append
 
 # ---------- cover ----------
-P('<section class="cover"><div class="kick">Study guide</div><h1>ERP Knowledge Atlas</h1>')
-P('<p class="sub">How SAP modules, master data and processes fit together, with configuration paths, apps and self-check questions.</p>')
+UI = meta.get("ui") or {}
+TITLE = UI.get("title") or "ERP Knowledge Atlas"
+IS_SAP = "tcodes" in d
+P('<section class="cover"><div class="kick">Study guide</div><h1>' + E(TITLE) + '</h1>')
+P('<p class="sub">' + (E("How SAP modules, master data and processes fit together, with configuration paths, apps and self-check questions.") if IS_SAP else E(UI.get("search", ""))) + '</p>')
 P('<p class="ver">Version ' + E(meta["guideVersion"]) + " · " + E((meta.get("changelog") or [{}])[0].get("date") or meta.get("lastUpdated", "")) + "</p>")
 P('<p class="ver">' + str(len(d["nodes"])) + " topics · " + str(len(d["clusters"])) + " areas · "
   + str(len(d["edges"])) + " connections · " + str(len(d["flows"])) + " journeys</p>")
-P('<p class="links">Interactive version: https://vuhasrith.github.io/ERP-Knowledge-Atlas/<br>Source: https://github.com/vuhasrith/ERP-Knowledge-Atlas</p>')
-P('<div class="about">' + "".join("<p>" + E(a) + "</p>" for a in meta.get("about", [])) + "</div>")
-P('<p class="lic">Content licensed CC BY 4.0. Not official SAP documentation; not affiliated with or endorsed by SAP SE.</p></section>')
+P('<p class="links">' + ('Interactive version: https://vuhasrith.github.io/ERP-Knowledge-Atlas/<br>Source: https://github.com/vuhasrith/ERP-Knowledge-Atlas' if IS_SAP else 'Part of the Knowledge Nebula. Source: https://github.com/vuhasrith/knowledge-nebula') + '</p>')
+AB = meta.get("about", [])
+AB = list(AB.values()) if isinstance(AB, dict) else AB
+P('<div class="about">' + "".join("<p>" + E(a) + "</p>" for a in AB) + "</div>")
+P('<p class="lic">Content licensed CC BY 4.0. ' + ('Not official SAP documentation; not affiliated with or endorsed by SAP SE.' if IS_SAP else 'Independent study notes; not official documentation.') + '</p></section>')
 
 # ---------- how to read ----------
 P('<section class="intro"><h2>How to read this guide</h2><ul>'
   '<li>Numbers in brackets, like <sup class="r">[12]</sup>, point to the numbered source list at the end.</li>'
   '<li><span class="v">grey tags</span> say which release or edition a fact is valid for.</li>'
   '<li><span class="c c-high">high</span> <span class="c c-medium">medium</span> <span class="c c-low">low</span> show the confidence level.</li>'
-  '<li>Configuration paths starting "SPRO ›" are IMG paths for on-premise and private editions. Paths with "full IMG path not confirmed" give the activity name only.</li>'
-  '<li>The full Fiori app lists per topic are in the appendix.</li></ul></section>')
+  + ('<li>Configuration paths starting "SPRO ›" are IMG paths for on-premise and private editions. Paths with "full IMG path not confirmed" give the activity name only.</li>'
+  '<li>The full Fiori app lists per topic are in the appendix.</li>' if IS_SAP else '') + '</ul></section>')
 
 # ---------- contents ----------
 P('<section class="toc"><h2>Contents</h2>')
@@ -83,7 +88,8 @@ for cl in d["clusters"]:
     ids = [n["id"] for n in d["nodes"] if n["cluster"] == cl["id"]]
     P('<div class="tocc"><a href="#c-' + E(cl["id"]) + '"><b>' + E(cl["title"]) + "</b></a> "
       + " · ".join('<a href="#t-' + E(i) + '">' + E(title_of(i)) + "</a>" for i in ids) + "</div>")
-P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#cases"><b>Appendix: Architect cases and role paths</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · <a href="#s4diff"><b>Appendix: What is different in S/4HANA</b></a> · '
+if not IS_SAP: P('<div class="tocc"><a href="#journeys"><b>Journeys</b></a> · <a href="#bank"><b>Question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
+else: P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#cases"><b>Appendix: Architect cases and role paths</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · <a href="#s4diff"><b>Appendix: What is different in S/4HANA</b></a> · '
   '<a href="#bank"><b>Interview question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
 
 # ---------- topics ----------
@@ -139,9 +145,9 @@ for cl in d["clusters"]:
                 P("<li>" + E(f["text"]) + ref(f.get("sources")) + " " + tags(f.get("validFor"), f.get("confidence")))
                 lens = f.get("lens") or {}
                 if lens.get("working"):
-                    P('<div class="lens"><b>Working in SAP:</b> ' + E(lens["working"]) + "</div>")
+                    P('<div class="lens"><b>' + E(UI.get("lensA") or "Working in SAP") + ':</b> ' + E(lens["working"]) + "</div>")
                 if lens.get("switching"):
-                    P('<div class="lens"><b>Switching into SAP:</b> ' + E(lens["switching"]) + "</div>")
+                    P('<div class="lens"><b>' + E(UI.get("lensB") or "Switching into SAP") + ':</b> ' + E(lens["switching"]) + "</div>")
                 P("</li>")
             P("</ul>")
         if t.get("work"):
@@ -441,7 +447,7 @@ td.path{font-size:7.6pt;color:#333;width:36%}
 .src li{margin:.6mm 0}
 .url{color:#1f4f99;word-break:break-all}
 """
-doc = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ERP Knowledge Atlas v' + E(meta["guideVersion"])
+doc = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + E(TITLE) + ' v' + E(meta["guideVersion"])
        + "</title><style>" + CSS + "</style></head><body>" + "".join(parts) + "</body></html>")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(doc)
