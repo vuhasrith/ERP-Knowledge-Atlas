@@ -375,7 +375,7 @@ P('<section id="sources"><h1 class="ch">Sources</h1><ol class="src">')
 for k, nn in sorted(num.items(), key=lambda kv: kv[1]):
     s = d["sources"][k]
     P('<li value="' + str(nn) + '">' + E(s.get("label")) + (' <span class="url">' + E(s["url"]) + "</span>" if s.get("url") else "")
-      + ' <span class="muted">(tier ' + E(s.get("tier")) + ")</span></li>")
+      + ' <span class="muted">(tier ' + E(s.get("tier")) + ")" + (", page no longer online (found " + E(s["gone"]) + ")" if s.get("gone") else "") + "</span></li>")
 P("</ol></section>")
 
 # ---------- changelog ----------

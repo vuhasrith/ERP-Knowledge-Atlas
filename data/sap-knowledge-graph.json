@@ -1,8 +1,19 @@
 {
  "meta": {
-  "guideVersion": "10.40.0",
+  "guideVersion": "10.41.0",
   "lastUpdated": "2026-12-19",
   "changelog": [
+   {
+    "version": "10.41.0",
+    "date": "2026-12-19",
+    "changes": [
+     "Tables and technical field names on 88 more T-code cards: maintenance (task lists, equipment BOMs, serial numbers, maintenance plans, notifications, confirmations), quality (usage decisions, defects, master inspection characteristics, methods, catalogs), production (production versions, routings, BOM reports, planned independent requirements), purchasing and inventory (invoice list, change documents, batches, subcontractor stock), sales (inquiries, quotations, contracts, invoice lists, inbound deliveries) and Basis tools (dictionary, programs, function modules, RFC destinations, update requests, application log, clients, partner profiles, qRFC queues, process chains, Note Assistant).",
+     "30 new tables in the table dictionary (third-party data dictionary mirror, tier 4); every field name and meaning was checked against the table's page.",
+     "New weekly source link check in both GitHub repositories.",
+     "Source links: a new weekly check found 103 SAP Learning lessons that SAP moved or removed. 91 were matched to the lesson's new address (same lesson, checked by its title) and updated; 16 are no longer online and are now marked as such in the source list (the statements were checked when the page was online).",
+     "Third-party-only statements: 42 rows that rested only on a third-party or contributed source now also cite SAP's Fiori apps library, which lists the T-code; 8 Build & extend rows now also cite SAP's released API list for the CDS views they name."
+    ]
+   },
    {
     "version": "10.40.0",
     "date": "2026-12-19",
@@ -1226,7 +1237,7 @@
    "SAP changes quickly. Always check against SAP Help and the SAP Notes for your release before configuring a real system. Tax rates and legal rules (for example India GST) change by notification, so check the official government source too.",
    "Built and kept up to date with Claude (Anthropic). Version history is in the change log."
   ],
-  "contentVersion": "8.40.0",
+  "contentVersion": "8.41.0",
   "appVersion": "10.0.0",
   "edgeKinds": {
    "flow": "Documents, postings or data move from one to the other",
@@ -1357,9 +1368,10 @@
   },
   "LBP": {
    "label": "SAP Learning: Working with business partners",
-   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6",
+   "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LUJ": {
    "label": "SAP Learning: The concept of the universal journal",
@@ -1621,15 +1633,17 @@
   },
   "LBILL": {
    "label": "SAP Learning: Creating billing documents in various ways",
-   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/creating-billing-documents-in-various-ways",
+   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/creating-billing-documents-in-various-ways_aa91f60e-0b0f-492c-bddb-7be1c0813255",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LMAT": {
    "label": "SAP Learning: Managing the material",
-   "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/managing-the-material",
+   "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/managing-the-material_d8205e79-c32c-4082-9422-f81a713cbabb",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LPOC": {
    "label": "SAP Learning: Using the advanced transaction for purchase order creation",
@@ -1669,9 +1683,10 @@
   },
   "LEC": {
    "label": "SAP Learning: Overview of SAP SuccessFactors Employee Central",
-   "url": "https://learning.sap.com/courses/navigating-the-employee-lifecycle-through-sap-successfactors/overview-of-sap-successfactors-employee-central",
+   "url": "https://learning.sap.com/courses/navigating-the-employee-lifecycle-through-sap-successfactors/overview-of-sap-successfactors-employee-central_f4bb7a2c-7e3e-49a3-9cca-6c6f0cf6e629",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "BH4": {
    "label": "SAP Community (SAP blog): SAP HCM for SAP S/4HANA available with the 2022 release",
@@ -1699,9 +1714,10 @@
   },
   "LCON": {
    "label": "SAP Learning: Key capabilities of Concur Travel & Expense",
-   "url": "https://learning.sap.com/courses/discovering-travel-expense-solutions/summarizing-key-capabilities-of-concur-travel-expense-1",
+   "url": "https://learning.sap.com/courses/discovering-travel-expense-solutions/summarizing-key-capabilities-of-concur-travel-expense_fb7313d7-47a8-4246-9524-cf423dfdcaf6",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LFG": {
    "label": "SAP Learning: Key functions of SAP Fieldglass",
@@ -1711,9 +1727,10 @@
   },
   "LCX": {
    "label": "SAP Learning: Solutions in the SAP Customer Experience portfolio",
-   "url": "https://learning.sap.com/courses/sap-customer-experience-lead-to-cash/identifying-the-solutions-in-the-sap-customer-experience-portfolio",
+   "url": "https://learning.sap.com/courses/exploring-ai-driven-lead-to-cash-in-sap-customer-experience/identifying-the-solutions-in-the-sap-customer-experience-portfolio_e8ce20fb-c112-4698-babc-0b9b86ad98fb",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LIBP": {
    "label": "SAP Learning: Supply chain planning with SAP Integrated Business Planning",
@@ -1729,9 +1746,10 @@
   },
   "LABAP": {
    "label": "SAP Learning: Understanding ABAP",
-   "url": "https://learning.sap.com/courses/learn-the-basics-of-abap-programming-on-sap-btp/understanding-abap",
+   "url": "https://learning.sap.com/courses/learning-the-basics-of-abap-programming/understanding-abap_f23db09b-dc19-4e60-a7cb-f4d316124565",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LRAP": {
    "label": "SAP Learning: Concept and architecture of RAP",
@@ -1771,9 +1789,10 @@
   },
   "LIS": {
    "label": "SAP Learning: API Management, Event Mesh and Cloud Integration",
-   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/exploring-api-management-event-mesh-and-cloud-integration",
+   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/exploring-api-management-event-mesh-and-cloud-integration_fe38c3e0-8455-47e0-a4cd-6fce169b6459",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LRFC": {
    "label": "SAP Learning: Integration technology based on BAPIs and IDocs",
@@ -1785,13 +1804,15 @@
    "label": "SAP Learning: SAP Gateway services based on CDS views",
    "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/explaining-sap-gateway-services-based-on-cds-views",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "LBWDS": {
    "label": "SAP Learning: Positioning SAP Datasphere and SAP Business Data Cloud",
-   "url": "https://learning.sap.com/courses/sap-bw-4hana/positioning-sap-datasphere-and-sap-business-data-cloud_af94de09-fdf8-4e52-ae9a-93806208fe96",
+   "url": "https://learning.sap.com/courses/modeling-in-sap-datasphere-sap-bw-bridge/positioning-sap-datasphere-and-sap-business-data-cloud_af94de09-fdf8-4e52-ae9a-93806208fe96",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LBDC": {
    "label": "SAP Learning: Key components of SAP Business Data Cloud",
@@ -1837,9 +1858,10 @@
   },
   "LORGSD": {
    "label": "SAP Learning: Setting up organizational units (billing)",
-   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/setting-up-organizational-units-1",
+   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/setting-up-organizational-units_a83bc4ae-83aa-46c7-8d11-dd59a370649e",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LPLANT": {
    "label": "SAP Learning: Defining and assigning plants",
@@ -2101,21 +2123,24 @@
   },
   "LSGL": {
    "label": "SAP Learning: Special G/L transaction use cases",
-   "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/outlining-special-g-l-transaction-use-cases",
+   "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/outlining-special-g-l-transaction-use-cases_aa953ba9-9916-4c73-aa54-60f40583e232",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LDP": {
    "label": "SAP Learning: SD and FI integration for down payments",
-   "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/exploring-the-integration-of-sd-and-fi-for-down-payment-processing",
+   "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/exploring-the-integration-of-sd-and-fi-for-down-payment-processing_a9ec72d2-ad3c-4f2b-a4b2-f954b75a6098",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LDPA": {
    "label": "SAP Learning: Posting down payments",
-   "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/posting-down-payments",
+   "url": "https://learning.sap.com/courses/detailing-special-g-l-transactions-in-accounts-receivable/posting-down-payments_a3af9cd0-953d-47fb-847a-ca62f50e1bca",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LOIC": {
    "label": "SAP Learning: Open item clearing",
@@ -2151,13 +2176,15 @@
    "label": "SAP Learning: Bank master data in Bank Account Management",
    "url": "https://learning.sap.com/learning-journeys/overview-of-financials-in-sap-s-4hana/capturing-bank-master-data-in-bank-account-management_dd44dd42-1aa1-4191-aa4e-80104a38bbf5",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "LBILLAD": {
    "label": "SAP Learning: Account determination in billing",
-   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/setting-up-account-determination",
+   "url": "https://learning.sap.com/courses/configuring-supply-chain-business-scenarios-in-sap-s4hana-cloud-public-edition/setting-up-account-determination_c2813e02-88a0-422f-af4a-28bc70b3179b",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "LFCV": {
    "label": "SAP Learning: Foreign currency valuation",
@@ -2377,15 +2404,17 @@
   },
   "X_P2PS": {
    "label": "SAP Learning: Procure-to-pay capabilities in S/4HANA",
-   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovation-in-sap-s-4hana-sourcing-and-procurement/understanding-the-capabilities-of-the-procure-to-pay-solution_d9d06458-9eec-4938-9678-d7c6659e2f1e",
+   "url": "https://learning.sap.com/courses/sap-s-4hana-sourcing-procurement-innovations/understanding-the-capabilities-of-the-procure-to-pay-solution_d9d06458-9eec-4938-9678-d7c6659e2f1e",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_MATS": {
    "label": "SAP Learning: Material master simplifications",
-   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovation-in-sap-s-4hana-sourcing-and-procurement/listing-simplifications-for-the-material-master-in-sap-s-4hana_acda4aa1-4ce7-4bb4-a41b-745dd33621f9",
+   "url": "https://learning.sap.com/courses/sap-s-4hana-sourcing-procurement-innovations/listing-simplifications-for-the-material-master-in-sap-s-4hana_acda4aa1-4ce7-4bb4-a41b-745dd33621f9",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_AGC": {
    "label": "SAP Learning: Account grouping code",
@@ -2431,21 +2460,24 @@
   },
   "X_STO2": {
    "label": "SAP Learning: Options for stock transfer",
-   "url": "https://learning.sap.com/courses/configuring-cross-application-processes-in-sap-s-4hana-sales-and-procurement/identifying-different-options-for-executing-a-stock-transfer",
+   "url": "https://learning.sap.com/courses/configuring-cross-application-processes-in-sap-s-4hana-sales-and-procurement/identifying-different-options-for-executing-a-stock-transfer_b153ecd9-68b5-45fe-8f89-233a58c321ad",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_3RD": {
    "label": "SAP Learning: Third-party: billing the customer",
    "url": "https://learning.sap.com/courses/configuring-cross-application-processes-in-sap-s-4hana-sales-and-procurement/billing-the-customer",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "X_GIPO": {
    "label": "SAP Learning: Goods issues for production orders",
-   "url": "https://learning.sap.com/learning-journeys/exploring-business-processes-in-sap-s4-hana-discrete-shopfloor-control/posting-goods-issues-for-production-orders_f5cc56c2-9b3f-42e8-a745-a4cf185e612b",
+   "url": "https://learning.sap.com/courses/manage-production-orders-in-sap-s-4hana-manufacturing/posting-goods-issues-for-production-orders",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_EWM1": {
    "label": "SAP Learning: Introducing S/4HANA EWM",
@@ -2497,39 +2529,45 @@
   },
   "X_QM1": {
    "label": "SAP Learning: QM master data",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-the-required-master-data",
+   "url": "https://learning.sap.com/courses/performing-quality-management-at-goods-receipt-and-during-goods-movement/describing-the-required-master-data_fce20ccd-d128-4be8-a2b0-7a73852581c0",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_QM2": {
    "label": "SAP Learning: QM view of the material master",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/enhancing-the-material-master",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-quality-management/enhancing-the-material-master_d238288d-ae8e-4aff-b489-b22efef7e9a8",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_QM3": {
    "label": "SAP Learning: QM at goods receipt",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "X_QM4": {
    "label": "SAP Learning: Lifecycle of an inspection lot",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/explaining-the-lifecycle-of-an-inspection-lot",
+   "url": "https://learning.sap.com/courses/performing-quality-management-at-goods-receipt-and-during-goods-movement/explaining-the-lifecycle-of-an-inspection-lot_e2e9f870-6ec9-4fd9-883c-9faeb3fdadd5",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_QM5": {
    "label": "SAP Learning: Configuring usage decisions",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/configuring-usage-decisions",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-quality-management/configuring-usage-decisions_a1fd7643-816b-407a-92c1-a8ff3e4a2b13",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_QM6": {
    "label": "SAP Learning: Inspection lots for production goods receipt",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/processing-of-inspection-lots-for-the-goods-receipt-for-the-production-order",
+   "url": "https://learning.sap.com/courses/performing-quality-management-in-production/processing-of-inspection-lots-for-the-goods-receipt-for-the-production-order_df917051-61e8-48a4-b0c9-9e5eb5678406",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_SDORG": {
    "label": "SAP Learning: Organizational units in S/4HANA Sales",
@@ -2539,39 +2577,45 @@
   },
   "X_ITC": {
    "label": "SAP Learning: Configuring an item category",
-   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-an-item-category-1",
+   "url": "https://learning.sap.com/courses/performing-basic-customizing-for-service-in-sap-s-4hana-and-sap-s-4hana-cloud-private-edition/configuring-an-item-category_c1130ef9-4a73-4108-b14f-62f7e5d7b55e",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_SLC": {
    "label": "SAP Learning: Configuring schedule line categories",
-   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-schedule-line-categories",
+   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-schedule-line-categories_a38ba773-4720-4977-9179-22aa54376b57",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_CPY": {
    "label": "SAP Learning: Copy control for sales documents",
-   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-copying-control-for-sales-documents",
+   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-copying-control-for-sales-documents_b0eacb8d-5f53-4619-aaca-65383f719acd",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_PRC1": {
    "label": "SAP Learning: The condition technique",
-   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique",
+   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_PRC2": {
    "label": "SAP Learning: Configuring pricing",
-   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/configuring-pricing",
+   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/configuring-pricing_fc4a4de7-9298-4fd0-9fc1-9f7b0269c795",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_SDDM": {
    "label": "SAP Learning: Sales data model simplifications",
-   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/identifying-data-model-simplifications-in-sap-s-4hana_fd1c3867-7016-40f1-9e98-3d44a5e81f25",
+   "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/identifying-data-model-simplifications-in-sap-s-4hana_fd1c3867-7016-40f1-9e98-3d44a5e81f25",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_CRM": {
    "label": "SAP Learning: SAP Credit Management",
@@ -2587,9 +2631,10 @@
   },
   "X_DLV1": {
    "label": "SAP Learning: Processing outbound deliveries",
-   "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/processing-outbound-deliveries",
+   "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/processing-outbound-deliveries_b8469ca3-2805-479e-9d90-be9b3d407a41",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_DLV2": {
    "label": "SAP Learning: Executing the shipping process",
@@ -2599,15 +2644,17 @@
   },
   "X_DLV3": {
    "label": "SAP Learning: Posting a goods issue",
-   "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/posting-a-goods-issue",
+   "url": "https://learning.sap.com/courses/exploring-business-processes-for-supply-chain-execution-in-sap-s-4hana-cloud-private-edition/posting-a-goods-issue_a2144d48-e726-424f-a0c9-1c0bed55c3dc",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_BIL2": {
    "label": "SAP Learning: Billing: output, technical information, accounting",
-   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/getting-more-information-on-output-management-technical-information-and-basics-of-accounting-principles",
+   "url": "https://learning.sap.com/courses/configuring-billing-in-sap-s-4hana-sales/getting-more-information-on-output-management-technical-information-and-basics-of-accounting-principles_bda9da6a-25a6-41b5-9371-0e2e1058a28e",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_BIL3": {
    "label": "SAP Learning: Billing functionality in S/4HANA",
@@ -2641,9 +2688,10 @@
   },
   "X_MRPA": {
    "label": "SAP Learning: Customizing MRP areas",
-   "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/customizing-mrp-areas",
+   "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/customizing-mrp-areas_a7246518-7851-4393-b615-03a390d530a8",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_PPDS": {
    "label": "SAP Learning: Advanced planning PP/DS in S/4HANA",
@@ -2653,9 +2701,10 @@
   },
   "X_POT": {
    "label": "SAP Learning: Configuring production order types (cloud)",
-   "url": "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-execution/configuring-production-order-types",
+   "url": "https://learning.sap.com/courses/configuring-sap-s-4hana-cloud-public-edition-manufacturing-execution/configuring-production-order-types_de51a274-95f1-4643-9959-0dc4018207d5",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_POP": {
    "label": "SAP Learning: Production order processing",
@@ -2671,9 +2720,10 @@
   },
   "X_PPCO": {
    "label": "SAP Learning: MTS production process steps (production accounting)",
-   "url": "https://learning.sap.com/courses/explaining-scenarios-in-production-accounting/outlining-the-mts-production-process-steps",
+   "url": "https://learning.sap.com/courses/explaining-scenarios-in-production-accounting/outlining-the-mts-production-process-steps_bb95bf39-7d88-429c-ad78-00b67605fa9d",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_EAM1": {
    "label": "SAP Learning: Technical asset structures",
@@ -2695,27 +2745,31 @@
   },
   "X_EAM4": {
    "label": "SAP Learning: Maintenance plans",
-   "url": "https://learning.sap.com/courses/exploring-preventive-maintenance-in-sap-s-4hana-asset-management/describing-maintenance-plans",
+   "url": "https://learning.sap.com/courses/exploring-preventive-maintenance-in-sap-s-4hana-asset-management/describing-maintenance-plans_cd3d025d-3f10-45d4-bd3e-7ef3bc2ae418",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_EAM5": {
    "label": "SAP Learning: Settlement in asset management",
-   "url": "https://learning.sap.com/courses/customizing-in-sap-s-4hana-asset-management/settlement",
+   "url": "https://learning.sap.com/courses/customizing-in-sap-s-4hana-asset-management/settlement_c40717b8-4eb7-4b1d-a659-e1512361b1ca",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_TM1": {
    "label": "SAP Learning: Defining freight units",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/defining-freight-units",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/defining-freight-units_fcd36188-4570-42f8-8411-68eec949c911",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_TM2": {
    "label": "SAP Learning: TM features and functions",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-the-transportation-management-features-and-functions",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-the-transportation-management-features-and-functions_a7ef29e3-a6f2-4509-91c1-ecabff590104",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "X_TM3": {
    "label": "SAP Learning: Organizational structures for TM",
@@ -2803,15 +2857,17 @@
   },
   "L_LAND": {
    "label": "SAP Learning: Exploring System Landscapes (S/4HANA Cloud Public Edition)",
-   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/exploring-system-landscapes",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-private-edition/exploring-system-landscapes_a9e94a19-4917-4f3c-b50a-774f1e80cbd0",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_GW": {
    "label": "SAP Learning: Managing an SAP Gateway Service",
    "url": "https://learning.sap.com/courses/building-odata-services-with-sap-gateway/managing-an-sap-gateway-service",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "L_ABAPC": {
    "label": "SAP Learning: Exploring the ABAP Cloud Development Model",
@@ -2869,21 +2925,24 @@
   },
   "L_ISCAP": {
    "label": "SAP Learning: Understanding Capabilities (SAP Integration Suite)",
-   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/understanding-capabilities",
+   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/understanding-capabilities_ff472cc5-6176-47ad-883a-3fc253c93c07",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_CPI": {
    "label": "SAP Learning: Introducing Cloud Integration",
    "url": "https://learning.sap.com/learning-journeys/developing-with-sap-integration-suite/introducing-cloud-integration_b3692797-cbf6-44ac-9b05-20b77411fa96",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "L_APIM": {
    "label": "SAP Learning: Understanding the Components of API Management",
-   "url": "https://learning.sap.com/learning-journey/developing-with-sap-integration-suite/creating-an-api_b3973a9a-62ce-4a5e-b59a-c0ddf6924de5",
+   "url": "https://learning.sap.com/courses/sap-integration-suite-overview/creating-an-api_b3973a9a-62ce-4a5e-b59a-c0ddf6924de5",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_DSP": {
    "label": "SAP Learning: Describing SAP Datasphere",
@@ -2917,9 +2976,10 @@
   },
   "L_CXINT": {
    "label": "SAP Learning: Listing Integration Scenarios (SAP Sales and Service Cloud V2 with SAP S/4HANA)",
-   "url": "https://learning.sap.com/learning-journeys/integrating-sap-sales-cloud-and-sap-service-cloud-version-2-with-sap-s-4hana/listing-integration-scenarios",
+   "url": "https://learning.sap.com/courses/integrating-sap-sales-and-service-cloud-version-2-with-sap-s-4hana-private-cloud/listing-integration-scenarios_c002a2a9-1829-4c28-a703-17b9c1cc8867",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_COMM": {
    "label": "SAP Learning: Commerce and SAP S/4HANA Integration Foundations",
@@ -2947,9 +3007,10 @@
   },
   "L_ICS": {
    "label": "SAP Learning: Explaining SAP Integration with SAP Concur Solutions Fundamentals",
-   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/explaining-sap-integration-with-sap-concur-solutions-fundamentals",
+   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/explaining-sap-integration-with-sap-concur-solutions_b75efc5a-60c7-497b-bffd-235c03e0a3ef",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_FGINT": {
    "label": "SAP Learning: Exploring Integration Capabilities in SAP Fieldglass",
@@ -2959,69 +3020,80 @@
   },
   "L_SFINT": {
    "label": "SAP Learning: Integrating with other SAP SuccessFactors Solutions",
-   "url": "https://learning.sap.com/learning-journeys/explore-sap-successfactors-solutions/integrating-with-other-sap-successfactors-solutions_bea69dce-82b6-45c3-a976-ba797ff44341",
+   "url": "https://learning.sap.com/courses/explore-sap-successfactors-solutions/integrating-with-other-sap-successfactors-solutions_bea69dce-82b6-45c3-a976-ba797ff44341",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_ECHYB": {
    "label": "SAP Learning: Describing the Implementation Process for the Hybrid Integration Scenario (Employee Central and S/4HANA)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/describing-the-implementation-process-for-hybrid-integration-scenario",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/describing-the-implementation-process-for-hybrid-integration-scenario",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_ECREP": {
    "label": "SAP Learning: Setting Up SAP S/4HANA for Replication (from Employee Central)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/setting-up-sap-s-4hana-for-replication",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/setting-up-sap-s-4hana-for-replication_a5b52783-ff09-4288-99a2-5191471b81d1",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_ECMAP": {
    "label": "SAP Learning: Defining Mapping Types for Employee Data Replication",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/preparing-systems-for-replication-from-sap-successfactors-employee-central-to-sap-s-4hana",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/preparing-systems-for-replication-from-sap-successfactors-employee-central-to-sap-s-4hana",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "M_PATHS": {
    "label": "SAP Learning: Describing the Customer Transition Paths to SAP S/4HANA Cloud Private Edition",
-   "url": "https://learning.sap.com/learning-journeys/implementing-sap-s-4hana-cloud-private-edition/describing-the-customer-transition-paths-to-sap-s-4hana-cloud-private-edition_b8aa0951-21d6-44d0-b9f5-81cd24b2b8bb",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-private-edition/describing-the-customer-transition-paths-to-sap-s-4hana-cloud-private-edition_b8aa0951-21d6-44d0-b9f5-81cd24b2b8bb",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "M_CONV": {
    "label": "SAP Learning: Analyzing System Conversion",
-   "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/analyzing-system-conversion",
+   "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/analyzing-system-conversion_e1dd4c82-3bcf-4cd0-a4f8-6a2ce6ce8a64",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "M_SDT": {
    "label": "SAP Learning: Illustrating Selective Data Transition",
-   "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/illustrating-selective-data-transition",
+   "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/illustrating-selective-data-transition_dab03cad-3061-40ed-b690-a0d7a2dccc98",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "M_SIC": {
    "label": "SAP Learning: Performing the Simplification Item Checks",
    "url": "https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/performing-the-simplification-item-checks",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "M_CCA": {
    "label": "SAP Learning: Performing the Custom Code Analysis",
    "url": "https://learning.sap.com/courses/sap-s-4hana-conversion-and-sap-system-upgrade/performing-the-custom-code-analysis",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "gone": "2026-12-19"
   },
   "M_DMC": {
    "label": "SAP Learning: Introducing the SAP S/4HANA Migration Cockpit",
-   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/introducing-the-sap-s-4hana-migration-cockpit",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/introducing-the-sap-s-4hana-migration-cockpit_ca4ff972-d855-448b-a69a-42b2501d6ea7",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "M_ACT": {
    "label": "SAP Learning: Analyzing Each Phase of SAP Activate",
-   "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/analyzing-each-phase-of-sap-activate",
+   "url": "https://learning.sap.com/courses/discovering-sap-activate-implementation-tools-and-methodology/analyzing-each-phase-of-sap-activate_df7b9eca-6091-4ba3-a86a-12b1ff3a592e",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "M_CERT": {
    "label": "SAP Learning Help Center: SAP Certification program",
@@ -3031,15 +3103,17 @@
   },
   "L_TMEWM": {
    "label": "SAP Learning: Integrating Transportation and Warehouse Management",
-   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/integrating-transportation-and-warehouse-management",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition-warehouse-management/integrating-transportation-and-warehouse-management_aa801def-6b0d-43cb-930a-5e0bf5625504",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_IBPRTI": {
    "label": "SAP Learning: Real-Time Integration (SAP IBP order-based planning)",
-   "url": "https://learning.sap.com/courses/discovering-order-based-supply-planning-response-with-sap-ibp/real-time-integration",
+   "url": "https://learning.sap.com/courses/mastering-sap-ibp-for-response-and-supply-order-based-planning/real-time-integration_b23e2f27-dc08-46a7-bfa9-a3da7f97fc0c",
    "tier": 2,
-   "checked": "2026-12-12"
+   "checked": "2026-12-12",
+   "moved": "2026-12-19"
   },
   "L_MATSD": {
    "label": "SAP Learning: Using Organizational Units and Master Data in SAP S/4HANA Sales",
@@ -3541,21 +3615,24 @@
   },
   "L_CRMOPS": {
    "label": "SAP Learning: Executing the main SAP Credit Management operations",
-   "url": "https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable/executing-the-main-sap-credit-management-operations",
+   "url": "https://learning.sap.com/courses/detailing-credit-management-processes-in-accounts-receivable/executing-the-main-sap-credit-management-operations_ef834364-0d7e-455a-8c19-e285a8b7c9a4",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_RET": {
    "label": "SAP Learning: Managing customer returns",
-   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/managing-customer-returns_f224d287-07ad-41fe-9897-2eb2ee4b33dc",
+   "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/managing-customer-returns_f224d287-07ad-41fe-9897-2eb2ee4b33dc",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_COND": {
    "label": "SAP Learning: Introducing the condition technique (pricing)",
-   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique",
+   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_RAR": {
    "label": "SAP Learning: Analyze the revenue accounting and reporting process",
@@ -3565,9 +3642,10 @@
   },
   "L_DLVC": {
    "label": "SAP Learning: Controlling delivery documents",
-   "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/controlling-delivery-documents",
+   "url": "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/controlling-delivery-documents_ad69c188-e863-4751-a07d-fc1508f7b72b",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_SHIP": {
    "label": "SAP Learning: Executing the shipping process",
@@ -3579,7 +3657,8 @@
    "label": "SAP Learning: Managing credit memo requests",
    "url": "https://learning.sap.com/courses/sap-s-4hana-cloud-public-edition-sales/managing-credit-memo-requests_c54cdf57-a581-46e5-82fc-349ec405e041",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_MRPI": {
    "label": "SAP Learning: Planning using MRP Live",
@@ -3595,15 +3674,17 @@
   },
   "L_PMCONF": {
    "label": "SAP Learning: Confirmation and completion (asset management)",
-   "url": "https://learning.sap.com/courses/customizing-in-sap-s-4hana-asset-management/confirmation-and-completion",
+   "url": "https://learning.sap.com/courses/customizing-in-sap-s-4hana-asset-management/confirmation-and-completion_be5dacb6-c120-43a0-bd65-96546c638861",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_QMGR": {
    "label": "SAP Learning: Performing quality inspection at goods receipt",
    "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/describing-quality-management-at-goods-receipt",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_PSSTR": {
    "label": "SAP Learning: Creating project structures (project financials control)",
@@ -3643,27 +3724,31 @@
   },
   "L_TMSET": {
    "label": "SAP Learning: Settling freight charges",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/settling-freight-charges",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/settling-freight-charges_b7224029-6904-4611-a191-6e3d125abda0",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_TMFF": {
    "label": "SAP Learning: Transportation Management features and functions",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-the-transportation-management-features-and-functions",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-transportation-management/explaining-the-transportation-management-features-and-functions_a7ef29e3-a6f2-4509-91c1-ecabff590104",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_CFA": {
    "label": "SAP Learning: Working with the Cash Flow Analyzer",
    "url": "https://learning.sap.com/learning-journeys/overview-of-financials-in-sap-s-4hana/working-with-the-cash-flow-analyzer_eb03a20c-d433-49f3-9538-4a426f54f296",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_MMKT": {
    "label": "SAP Learning: Money market functions (Treasury)",
    "url": "https://learning.sap.com/learning-journeys/overview-of-financials-in-sap-s-4hana/using-money-market-functions_b06b71c2-427d-4f9a-9c84-e0ff807202e6",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_GRPROC": {
    "label": "SAP Learning: Describing consolidation processes (Group Reporting)",
@@ -3673,27 +3758,31 @@
   },
   "L_PYPOST": {
    "label": "SAP Learning: Performing a posting run to Financial Accounting (payroll)",
-   "url": "https://learning.sap.com/courses/business-processes-in-hcm-payroll-for-s-4-hana/performing-a-posting-run-to-financial-accounting-fi",
+   "url": "https://learning.sap.com/courses/business-processes-in-hcm-payroll-for-s-4-hana/performing-a-posting-run-to-financial-accounting-fi_b6c80d77-afb3-4e05-8a0d-b5d65b998971",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_ARIBUY": {
    "label": "SAP Learning: Understanding SAP Ariba Buying",
    "url": "https://learning.sap.com/courses/sap-ariba-procurement-buying/understanding-sap-ariba-buying",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_CONFI": {
    "label": "SAP Learning: Explaining financial posting (SAP integration with SAP Concur)",
    "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/explaining-financial-posting",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_FGWF": {
    "label": "SAP Learning: Exploring the contingent module workflow (SAP Fieldglass)",
-   "url": "https://learning.sap.com/courses/procuring-contingent-workers-using-sap-fieldglass/exploring-the-contingent-module-workflow",
+   "url": "https://learning.sap.com/courses/procuring-contingent-workers-using-sap-fieldglass/exploring-the-contingent-module-workflow_b9df93b9-8395-4d00-ad0e-3ab3877c0c09",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_SCV2": {
    "label": "SAP Learning: Understanding a sales representative's daily tasks (SAP Sales Cloud Version 2)",
@@ -3715,9 +3804,10 @@
   },
   "L_HANAT": {
    "label": "SAP Learning: Illustrating SAP HANA administration tools",
-   "url": "https://learning.sap.com/courses/sap-hana-installation-and-administration/illustrating-sap-hana-administration-tools",
+   "url": "https://learning.sap.com/courses/installing-and-administering-sap-hana/illustrating-sap-hana-administration-tools_ab155236-c354-4334-ae46-f1c1dd5b8d8c",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_SFADM": {
    "label": "SAP Learning: Getting started with administration (SAP SuccessFactors)",
@@ -3727,9 +3817,10 @@
   },
   "L_CPIMON": {
    "label": "SAP Learning: Monitoring in Cloud Integration",
-   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/monitoring-in-cloud-integration",
+   "url": "https://learning.sap.com/courses/administering-sap-integration-suite/monitoring-with-cloud-integration_a0bc3a0a-28e4-4a40-9058-5de2cb31c8af",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_DSPSP": {
    "label": "SAP Learning: Outlining spaces (SAP Datasphere)",
@@ -3765,7 +3856,8 @@
    "label": "SAP Learning: Configuring the SAP IBP add-in for Microsoft Excel",
    "url": "https://learning.sap.com/courses/mastering-the-core-functions-in-sap-ibp/configuring-an-sap-ibp-add-in-for-microsoft-excel",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "gone": "2026-12-19"
   },
   "L_ACREQ": {
    "label": "SAP Learning: Submitting an access request (SAP Access Control)",
@@ -3787,15 +3879,17 @@
   },
   "L_ECHIRE": {
    "label": "SAP Learning: Adding a new employee (Employee Central)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-core-administration/adding-a-new-employee",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-core-administration/adding-a-new-employee_dc814397-de46-4d02-b2bb-e9dd49308032",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_SCCASE": {
    "label": "SAP Learning: Creating a case type (SAP Service Cloud Version 2)",
-   "url": "https://learning.sap.com/courses/configuring-service-operations-in-sap-service-cloud-version-2/creating-a-case-type",
+   "url": "https://learning.sap.com/courses/configuring-service-operations-in-sap-service-cloud-version-2/creating-a-case-type_d118bb0c-f756-4951-ab90-8119baa1faa9",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_JOULE": {
    "label": "SAP Learning: Activating Joule",
@@ -3811,15 +3905,17 @@
   },
   "L_JEBR": {
    "label": "SAP Learning: Browsing and retrieving financial documents",
-   "url": "https://learning.sap.com/learning-journeys/outlining-the-record-to-report-process-in-sap-s-4hana/browsing-and-retrieving-financial-documents_f67511c5-5003-4500-8042-49e6691eb5cb",
+   "url": "https://learning.sap.com/courses/explaining-general-concepts-of-postings/browsing-and-retrieving-financial-documents_f67511c5-5003-4500-8042-49e6691eb5cb",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_RECREQ": {
    "label": "SAP Learning: Explaining the process to create a job requisition (SAP SuccessFactors Recruiting)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-recruiting-recruiter-experience-project-team-orientation/explaining-the-process-to-create-a-job-requisition",
+   "url": "https://learning.sap.com/courses/sap-successfactors-recruiting-recruiter-experience-project-team-orientation/explaining-the-process-to-create-a-job-requisition_a2f88e09-ed3e-4291-a39a-faae8f5d2b7c",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_COMMBO": {
    "label": "SAP Learning: Navigating the SAP Commerce Cloud Backoffice user interface",
@@ -3829,15 +3925,17 @@
   },
   "L_PMADM": {
    "label": "SAP Learning: Describing SAP SuccessFactors Performance Management",
-   "url": "https://learning.sap.com/courses/sap-successfactors-performance-management-administration/describing-sap-successfactors-performance-management",
+   "url": "https://learning.sap.com/courses/sap-successfactors-performance-management-administration/describing-sap-successfactors-performance-management_f6752f8f-98d9-416b-a312-1004c9ec36f9",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_KUEXT": {
    "label": "SAP Learning: Using key-user in-app extensibility to create a custom field",
-   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/using-key-user-in-app-extensibility-to-create-a-custom-field",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-cloud-public-edition/using-key-user-in-app-extensibility-to-create-a-custom-field_f24bc686-5e65-43ca-8fc2-e87f676178a0",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_EMSTPL": {
    "label": "SAP Learning: Using email templates and managing general email settings (SAP Emarsys)",
@@ -3961,27 +4059,31 @@
   },
   "L_ECBIB": {
    "label": "SAP Learning: Accessing Customizing in SAP S/4HANA (Employee Central integration)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/accessing-customizing-in-sap-s-4hana",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/accessing-customizing-in-sap-s-4hana_d8ae864e-f61d-4c4d-83df-33026166deb0",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_ECFLOW": {
    "label": "SAP Learning: Setting up integration packages and iFlows (Employee Central to S/4HANA)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/setting-up-integration-packages-and-iflows",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/setting-up-integration-packages-and-iflows_f15ef4fe-f533-479b-a719-30bbae4086cf",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_ECS4": {
    "label": "SAP Learning: Basic steps in SuccessFactors, Cloud Integration and S/4HANA (ECS4HCM add-on)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/completing-the-basic-steps-in-sap-successfactors-sap-cloud-integration-and-sap-s-4hana-to-prepare-for-integration",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/completing-the-basic-steps-in-sap-successfactors-sap-cloud-integration-and-sap-s-4hana-to-prepare-for-integration_ab854257-7b52-4d02-90ec-d1fe8207bb6e",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_ARISPRO": {
    "label": "SAP Learning: Navigating to the managed gateway add-on through SPRO",
-   "url": "https://learning.sap.com/learning-journeys/sap-integration-suite-managed-gateway-for-spend-management-and-sap-business-network-overview/navigating-to-addon-through-spro_d09f36ec-2d77-4679-be09-0886e658db26",
+   "url": "https://learning.sap.com/courses/sap-integration-suite-managed-gateway-for-spend-management-and-sap-business-network-overview/navigating-to-addon-through-spro_d09f36ec-2d77-4679-be09-0886e658db26",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_ARIMD": {
    "label": "SAP Learning: Introducing SAP Ariba Procurement master data integration",
@@ -4003,9 +4105,10 @@
   },
   "L_CONFP": {
    "label": "SAP Learning: Setting up financial posting (SAP integration with SAP Concur)",
-   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/setting-up-financial-posting",
+   "url": "https://learning.sap.com/courses/integrating-sap-with-concur-solutions-expense-edition-ics/setting-up-financial-posting_e361781a-0b30-4a01-9c87-55ce60d05db3",
    "tier": 2,
-   "checked": "2026-12-15"
+   "checked": "2026-12-15",
+   "moved": "2026-12-19"
   },
   "L_CONCO": {
    "label": "SAP Learning: Explaining cost object replication (SAP integration with SAP Concur)",
@@ -4057,9 +4160,10 @@
   },
   "L_ECQ": {
    "label": "SAP Learning: Querying employee master data and organizational assignments from Employee Central (PA_SE_IN vs ECS4HCM)",
-   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana-ko/querying-employee-master-data-and-organizational-assignments-from-sap-successfactors-employee-central",
+   "url": "https://learning.sap.com/courses/sap-successfactors-employee-central-integration-with-sap-hcm-for-sap-s-4hana/querying-employee-master-data-and-organizational-assignments-from-sap-successfactors-employee-central",
    "tier": 2,
-   "checked": "2026-12-16"
+   "checked": "2026-12-16",
+   "moved": "2026-12-19"
   },
   "H_TMLINK": {
    "label": "SAP Help (legacy release): Transaction Manager › General Settings › Accounting › Link to Other Accounting Components",
@@ -4255,9 +4359,10 @@
   },
   "L_SDDM": {
    "label": "SAP Learning: Simplifications to the data model for SAP S/4HANA Sales (VBUK/VBUP status moved into VBAK/VBAP, LIKP/LIPS, VBRK; pricing results in PRCD_ELEMENTS instead of KONV; VBOX not used)",
-   "url": "https://learning.sap.com/learning-journeys/exploring-functions-and-innovations-in-sap-s-4hana-sales/identifying-data-model-simplifications-in-sap-s-4hana_fd1c3867-7016-40f1-9e98-3d44a5e81f25",
+   "url": "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/identifying-data-model-simplifications-in-sap-s-4hana_fd1c3867-7016-40f1-9e98-3d44a5e81f25",
    "tier": 2,
-   "checked": "2026-12-16"
+   "checked": "2026-12-16",
+   "moved": "2026-12-19"
   },
   "K_3757564": {
    "label": "SAP Knowledge Base Article 3757564: MSEG and MKPF are obsolete in S/4HANA and replaced by MATDOC",
@@ -4285,15 +4390,17 @@
   },
   "L_EXTL": {
    "label": "SAP Learning: Outlining extension ledgers (types: standard journal entries, P line items for predictions and commitments, S line items for simulations, G journal entries; only delta values stored)",
-   "url": "https://learning.sap.com/courses/detailing-configuration-of-r2r-posting-processes/outlining-extension-ledgers",
+   "url": "https://learning.sap.com/courses/detailing-configuration-of-r2r-posting-processes/outlining-extension-ledgers_ebd9cb23-8d20-4d80-b59f-8f7ec42064bd",
    "tier": 2,
-   "checked": "2026-12-16"
+   "checked": "2026-12-16",
+   "moved": "2026-12-19"
   },
   "L_TAXCD": {
    "label": "SAP Learning: Setting up tax codes (tax category: < input tax account, > output tax account; - input code required, + output code required, * any code)",
-   "url": "https://learning.sap.com/courses/detailing-configuration-of-r2r-posting-processes/setting-up-tax-codes",
+   "url": "https://learning.sap.com/courses/detailing-configuration-of-r2r-posting-processes/setting-up-tax-codes_e204becf-b9dc-42a3-968d-e11517c50285",
    "tier": 2,
-   "checked": "2026-12-16"
+   "checked": "2026-12-16",
+   "moved": "2026-12-19"
   },
   "H_TXOTH": {
    "label": "SAP Help (legacy release 4.6C): Other G/L accounts, tax category indicators (-, +, *, -B, +B)",
@@ -4405,9 +4512,10 @@
   },
   "X_QMMIC": {
    "label": "SAP Learning: Setting up master inspection characteristics",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-quality-management/setting-up-master-inspection-characteristics",
+   "url": "https://learning.sap.com/courses/implementing-sap-s-4hana-quality-management/setting-up-master-inspection-characteristics_ec1db842-869d-4c51-acba-788b3ba080f4",
    "tier": 2,
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "moved": "2026-12-19"
   },
   "X_QMPLN": {
    "label": "SAP Learning: Creating an inspection plan",
@@ -4429,9 +4537,10 @@
   },
   "X_PMSTR": {
    "label": "SAP Learning: Describing a maintenance strategy",
-   "url": "https://learning.sap.com/learning-journeys/configuring-sap-s-4hana-cloud-private-edition-asset-management/describing-a-maintenance-strategy",
+   "url": "https://learning.sap.com/courses/exploring-preventive-maintenance-in-sap-s-4hana-asset-management/describing-a-maintenance-strategy_b2900f3e-c7f6-4b5a-89f5-05baf211a581",
    "tier": 2,
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "moved": "2026-12-19"
   },
   "X_PMPLN": {
    "label": "SAP Learning: Creating maintenance plans",
@@ -4525,15 +4634,17 @@
   },
   "X_CPYC": {
    "label": "SAP Learning: Configuring copying control for sales documents",
-   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-copying-control-for-sales-documents",
+   "url": "https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-copying-control-for-sales-documents_b0eacb8d-5f53-4619-aaca-65383f719acd",
    "tier": 2,
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "moved": "2026-12-19"
   },
   "X_CRPT": {
    "label": "SAP Learning: Using reports for condition records",
-   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-reports-for-condition-records",
+   "url": "https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-reports-for-condition-records_eecd5ee0-856f-43ea-8aac-ce0a28977a0c",
    "tier": 2,
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "moved": "2026-12-19"
   },
   "X_SFRM": {
    "label": "SAP Learning: Establishing workflow and recording evaluations with the performance form",
@@ -5737,9 +5848,10 @@
   },
   "L_PA30": {
    "label": "SAP Learning: Maintaining HR master data (PA30) (Business Processes in SAP HCM on S/4HANA)",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/maintaining-hr-master-data-pa30",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/maintaining-hr-master-data-pa30_dc88ec4d-4ff2-4a49-b27d-74cc86c85dd1",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "moved": "2026-12-19"
   },
   "L_PACT": {
    "label": "SAP Learning: Creating personnel actions (Master Data Configuration in SAP HCM for S/4HANA)",
@@ -5749,9 +5861,10 @@
   },
   "L_PYRUN": {
    "label": "SAP Learning: Processing payroll (Payroll Configuration in SAP HCM for S/4HANA)",
-   "url": "https://learning.sap.com/courses/payroll-configuration-in-sap-hcm-for-s-4hana/processing-payroll-1",
+   "url": "https://learning.sap.com/courses/payroll-configuration-in-sap-hcm-for-s-4hana/processing-payroll_cef503b4-d61f-4c5b-be5a-4776fa114583",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "moved": "2026-12-19"
   },
   "L_TRACE": {
    "label": "SAP Learning: Tracing and logging in the SAP system (Technical Implementation and Operation I)",
@@ -5791,33 +5904,38 @@
   },
   "L_OMUPD": {
    "label": "SAP Learning: Updating the organizational structure (Organizational Management in SAP HCM for SAP S/4HANA)",
-   "url": "https://learning.sap.com/courses/organizational-management-in-sap-hcm-for-s-4hana/updating-the-organizational-structure",
+   "url": "https://learning.sap.com/courses/organizational-management-in-sap-hcm-for-s-4hana/updating-the-organizational-structure_e0a45531-aff8-4cdf-9457-4294c30140fa",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "moved": "2026-12-19"
   },
   "L_TMREC": {
    "label": "SAP Learning: Recording time data (Business Processes in SAP HCM on SAP S/4HANA)",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/recording-time-data",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/recording-time-data_b93e0df3-5e83-4a00-8888-1c281bf93fb8",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "moved": "2026-12-19"
   },
   "L_TMBAS": {
    "label": "SAP Learning: Outlining time management basics (Business Processes in SAP HCM on SAP S/4HANA)",
-   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/outlining-time-management-basics",
+   "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/outlining-time-management-basics_c33f1d82-a9e6-45e7-8991-f31bd835322e",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "moved": "2026-12-19"
   },
   "L_HRDM": {
    "label": "SAP Learning: Overviewing data maintenance (Business Processes in SAP HCM on SAP S/4HANA)",
    "url": "https://learning.sap.com/courses/business-processes-in-sap-hcm-on-s-4hana/overviewing-data-maintenance",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "gone": "2026-12-19"
   },
   "L_PYREP": {
    "label": "SAP Learning: Displaying and managing payroll reports (Business Processes in HCM Payroll for SAP S/4HANA)",
-   "url": "https://learning.sap.com/courses/business-processes-in-hcm-payroll-for-s-4-hana/displaying-and-managing-payroll-reports",
+   "url": "https://learning.sap.com/courses/sap-hcm-payroll-with-sap-hcm-on-s-4hana/displaying-and-managing-payroll-reports_e459b978-811b-41b6-8f0c-c52c2952ca8a",
    "tier": 2,
-   "checked": "2026-12-19"
+   "checked": "2026-12-19",
+   "moved": "2026-12-19"
   },
   "L_PYCORR": {
    "label": "SAP Learning: Processing payroll with a correction run (Business Processes in SAP HCM on SAP S/4HANA)",
@@ -5930,6 +6048,186 @@
   "S_TKA02": {
    "label": "sapdatasheet.org (third-party data dictionary mirror): table TKA02 (Controlling area assignment)",
    "url": "https://www.sapdatasheet.org/abap/tabl/tka02.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PLPO": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PLPO (Task list - operation/activity)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/plpo.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MPOS": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MPOS (Maintenance item)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mpos.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MKAL": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MKAL (Production Versions of Material)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mkal.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PBIM": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PBIM (Independent Requirements for Material)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pbim.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_PBED": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table PBED (Independent Requirements Data)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/pbed.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QPMK": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QPMK (Inspection characteristic master)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qpmk.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QMTB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QMTB (Inspection method master)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qmtb.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QPGR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QPGR (Code groups)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qpgr.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_QPCD": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table QPCD (Codes)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/qpcd.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MCH1": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MCH1 (Batches (if Batch Management Cross-Plant))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mch1.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_MSLB": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table MSLB (Special Stocks with Vendor)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/mslb.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_BKDF": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table BKDF (Document Header Supplement for Recurring Entry)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/bkdf.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_FDES": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table FDES (Cash Management Memo Records)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/fdes.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_RFCDES": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table RFCDES (Destination table for Remote Function Call)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/rfcdes.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_DD02L": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table DD02L (SAP Tables)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/dd02l.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_DD03L": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table DD03L (Table Fields)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/dd03l.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TRDIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRDIR (System Table TRDIR)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trdir.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TFDIR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TFDIR (Function Module)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tfdir.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_SEOCLASS": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table SEOCLASS (Class/interface)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/seoclass.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_VBHDR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table VBHDR (Update header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/vbhdr.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_BALHDR": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table BALHDR (Application log: log header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/balhdr.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_T000": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table T000 (Clients)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/t000.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_EDP13": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table EDP13 (Partner Profile: Outbound (technical parameters))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/edp13.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TRFCQOUT": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRFCQOUT (tRFC Queue Description (Outbound Queue))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trfcqout.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TRFCQIN": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TRFCQIN (Inbound queue table)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/trfcqin.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_RSPCCHAIN": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table RSPCCHAIN (Process chain)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/rspcchain.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_CWBNTHEAD": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table CWBNTHEAD (Note Header)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/cwbnthead.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TEMSG": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TEMSG (System messages)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/temsg.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_USR01": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table USR01 (User master record (runtime data))",
+   "url": "https://www.sapdatasheet.org/abap/tabl/usr01.html",
+   "tier": 4,
+   "checked": "2026-12-19"
+  },
+  "S_TFRM": {
+   "label": "sapdatasheet.org (third-party data dictionary mirror): table TFRM (Formulas)",
+   "url": "https://www.sapdatasheet.org/abap/tabl/tfrm.html",
    "tier": 4,
    "checked": "2026-12-19"
   }
@@ -8993,7 +9291,8 @@
          "On-premise & private (IMG)"
         ],
         [
-         "BBPC"
+         "BBPC",
+         "H_FAL"
         ]
        ],
        [
@@ -9142,7 +9441,8 @@
        "Read through released views",
        "I_JournalEntryItem is released for ABAP Cloud; it replaces direct reads of BSEG and the old index tables (BSIK, BSID, BSIS).",
        [
-        "Q_JEI"
+        "Q_JEI",
+        "G_REL"
        ]
       ],
       [
@@ -9519,7 +9819,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -9530,7 +9831,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -9541,7 +9843,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -9990,7 +10293,8 @@
          "On-premise & private (IMG)"
         ],
         [
-         "BBPC"
+         "BBPC",
+         "H_FAL"
         ]
        ]
       ]
@@ -11263,7 +11567,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11274,7 +11579,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11285,7 +11591,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11296,7 +11603,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11307,7 +11615,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11318,7 +11627,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11329,7 +11639,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -11340,7 +11651,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -12218,7 +12530,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -12229,7 +12542,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -13416,7 +13730,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -13427,7 +13742,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -13438,7 +13754,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -13449,7 +13766,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -13460,7 +13778,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -14272,7 +14591,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -14283,7 +14603,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -14550,7 +14871,8 @@
          "On-premise & private (IMG)"
         ],
         [
-         "BBPC"
+         "BBPC",
+         "H_FAL"
         ]
        ],
        [
@@ -14562,7 +14884,8 @@
          "On-premise & private (IMG)"
         ],
         [
-         "BBPC"
+         "BBPC",
+         "H_FAL"
         ]
        ]
       ]
@@ -15339,7 +15662,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -15362,7 +15686,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -16333,7 +16658,8 @@
         "Q_JEI",
         "Q_ICC",
         "Q_IPC",
-        "Q_AUFK"
+        "Q_AUFK",
+        "G_REL"
        ]
       ],
       [
@@ -16369,7 +16695,8 @@
        "I_CostCenter and I_ProfitCenter are released for ABAP Cloud; read them instead of CSKS or CEPC directly.",
        [
         "Q_ICC",
-        "Q_IPC"
+        "Q_IPC",
+        "G_REL"
        ]
       ],
       [
@@ -16660,7 +16987,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -17429,7 +17757,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -19024,7 +19353,8 @@
        "S/4HANA Private / on-premise (SAP GUI)"
       ],
       [
-       "BBP"
+       "BBP",
+       "H_FAL"
       ]
      ],
      [
@@ -22084,7 +22414,8 @@
        "Released supplier view",
        "Read suppliers through I_Supplier instead of joining LFA1 and LFB1.",
        [
-        "Q_ISUP"
+        "Q_ISUP",
+        "G_REL"
        ]
       ],
       [
@@ -24593,7 +24924,8 @@
        "I_SalesOrder (on VBAK) and I_BillingDocument (on VBRK) are released CDS views for sales order and billing reports.",
        [
         "Q_ISO",
-        "Q_IBD"
+        "Q_IBD",
+        "G_REL"
        ]
       ],
       [
@@ -24636,7 +24968,8 @@
        "Read sales orders through I_SalesOrder and billing documents through I_BillingDocument instead of VBAK and VBRK directly.",
        [
         "Q_ISO",
-        "Q_IBD"
+        "Q_IBD",
+        "G_REL"
        ]
       ],
       [
@@ -26749,7 +27082,8 @@
        [
         "Q_AFKO",
         "Q_AFRU",
-        "Q_JEI"
+        "Q_JEI",
+        "G_REL"
        ]
       ],
       [
@@ -29279,7 +29613,8 @@
        [
         "Q_AFKO",
         "Q_AFRU",
-        "Q_JEI"
+        "Q_JEI",
+        "G_REL"
        ]
       ],
       [
@@ -50497,7 +50832,8 @@
    "s": [
     "BBP",
     "Q_RBKP",
-    "Q_RSEG"
+    "Q_RSEG",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -50671,7 +51007,8 @@
    ],
    "s": [
     "BBP",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -50713,7 +51050,8 @@
    "undo": "Cancel the release in ME29N.",
    "s": [
     "BBP",
-    "Q_EKKO"
+    "Q_EKKO",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51079,7 +51417,8 @@
    ],
    "s": [
     "BBP",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51690,7 +52029,8 @@
    "s": [
     "BBP",
     "Q_ANLA",
-    "S_ANLZ"
+    "S_ANLZ",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51745,7 +52085,8 @@
    "s": [
     "BBP",
     "Q_ANLA",
-    "S_ANLZ"
+    "S_ANLZ",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51802,7 +52143,8 @@
    ],
    "s": [
     "BBP",
-    "Q_ANLA"
+    "Q_ANLA",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -51995,7 +52337,8 @@
     ]
    ],
    "s": [
-    "BBP"
+    "BBP",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -52187,7 +52530,8 @@
     "S_FEBKO",
     "S_FEBEP",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -52268,7 +52612,8 @@
     "BBP",
     "S_FEBEP",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -52931,7 +53276,8 @@
    "s": [
     "BBP",
     "Q_BKPF",
-    "Q_ACDOCA"
+    "Q_ACDOCA",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -53024,7 +53370,8 @@
    ],
    "s": [
     "BBP",
-    "S_WITHITEM"
+    "S_WITHITEM",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -55572,7 +55919,8 @@
    ],
    "s": [
     "BBP",
-    "S_MATDOC"
+    "S_MATDOC",
+    "H_FAL"
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
@@ -57672,6 +58020,31 @@
    "pre": "Developer key and a package; a transport request for non-local objects.",
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "DD02L",
+     "Tables.",
+     [
+      "TABNAME",
+      "AS4LOCAL",
+      "TABCLASS",
+      "CONTFLAG",
+      "MAINFLAG"
+     ]
+    ],
+    [
+     "DD03L",
+     "Fields of each table.",
+     [
+      "TABNAME",
+      "FIELDNAME",
+      "POSITION",
+      "KEYFLAG",
+      "ROLLNAME",
+      "CHECKTABLE"
+     ]
+    ]
    ]
   },
   "SE16": {
@@ -57717,6 +58090,20 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "TRDIR",
+     "Programs.",
+     [
+      "NAME",
+      "SUBC",
+      "CNAM",
+      "UNAM",
+      "UDAT",
+      "SECU"
+     ]
+    ]
    ]
   },
   "SE37": {
@@ -57739,6 +58126,17 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "TFDIR",
+     "Function modules.",
+     [
+      "FUNCNAME",
+      "PNAME",
+      "FMODE"
+     ]
+    ]
    ]
   },
   "SE24": {
@@ -57761,6 +58159,16 @@
    ],
    "v": [
     "Classic ABAP: ECC and S/4HANA on-premise / Private"
+   ],
+   "tb": [
+    [
+     "SEOCLASS",
+     "Classes and interfaces.",
+     [
+      "CLSNAME",
+      "CLSTYPE"
+     ]
+    ]
    ]
   },
   "SE80": {
@@ -58192,6 +58600,20 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "T000",
+     "Clients.",
+     [
+      "MANDT",
+      "MTEXT",
+      "CCCATEGORY",
+      "CCCORACTIV",
+      "CCNOCLIIND",
+      "CCCOPYLOCK"
+     ]
+    ]
    ]
   },
   "STMS": {
@@ -58583,6 +59005,17 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "RFCDES",
+     "RFC destinations.",
+     [
+      "RFCDEST",
+      "RFCTYPE",
+      "RFCOPTIONS"
+     ]
+    ]
    ]
   },
   "WE21": {
@@ -58629,6 +59062,20 @@
    "v": [
     "S/4HANA (all)",
     "ECC 6.0"
+   ],
+   "tb": [
+    [
+     "EDP13",
+     "Outbound partner profiles.",
+     [
+      "RCVPRN",
+      "RCVPRT",
+      "MESTYP",
+      "IDOCTYP",
+      "RCVPOR",
+      "OUTMOD"
+     ]
+    ]
    ]
   },
   "WE02": {
@@ -58712,6 +59159,17 @@
    ],
    "v": [
     "ECC 6.0 → S/4HANA"
+   ],
+   "tb": [
+    [
+     "CWBNTHEAD",
+     "Notes in the Note Assistant.",
+     [
+      "NUMM",
+      "VERSNO",
+      "INCOMPLETE"
+     ]
+    ]
    ]
   },
   "SPDD": {
@@ -58823,6 +59281,19 @@
    ],
    "v": [
     "SAP BW/4HANA"
+   ],
+   "tb": [
+    [
+     "RSPCCHAIN",
+     "Process chains.",
+     [
+      "CHAIN_ID",
+      "TYPE",
+      "VARIANTE",
+      "EVENT_START",
+      "EVENT_GREEN"
+     ]
+    ]
    ]
   },
   "/IWFND/ROUTING": {
@@ -62691,6 +63162,16 @@
    ],
    "v": [
     "On-premise & private (IMG)"
+   ],
+   "tb": [
+    [
+     "TFRM",
+     "Routines by group and number.",
+     [
+      "GRPZE",
+      "GRPNO"
+     ]
+    ]
    ]
   },
   "XDN1": {
@@ -64020,7 +64501,31 @@
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
    ],
-   "ed": "Fiori: Maintain PIRs (F3445)."
+   "ed": "Fiori: Maintain PIRs (F3445).",
+   "tb": [
+    [
+     "PBIM",
+     "Requirements per material, plant, type and version.",
+     [
+      "MATNR",
+      "WERKS",
+      "BEDAE",
+      "VERSB",
+      "VERVS"
+     ]
+    ],
+    [
+     "PBED",
+     "Quantities per date or period.",
+     [
+      "BDZEI",
+      "PDATU",
+      "PLNMG",
+      "MEINS",
+      "ENTLU"
+     ]
+    ]
+   ]
   },
   "CS01": {
    "t": "Create bill of material",
@@ -64444,6 +64949,23 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MKAL",
+     "Production versions.",
+     [
+      "MATNR",
+      "WERKS",
+      "VERID",
+      "ADATU",
+      "BDATU",
+      "PLNNR",
+      "STLAL",
+      "BSTMI",
+      "BSTMA"
+     ]
+    ]
    ]
   },
   "QS21": {
@@ -64467,6 +64989,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QPMK",
+     "Master inspection characteristics.",
+     [
+      "ZAEHLER",
+      "MKMNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QS23": {
@@ -64490,6 +65024,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QPMK",
+     "Master inspection characteristics.",
+     [
+      "ZAEHLER",
+      "MKMNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QS31": {
@@ -64513,6 +65059,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "QMTB",
+     "Inspection methods.",
+     [
+      "WERKS",
+      "PMTNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QP01": {
@@ -65406,6 +65964,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IQ02": {
@@ -65429,6 +66001,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IQ03": {
@@ -65452,6 +66038,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IP01": {
@@ -65561,6 +66161,32 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "/SCWM/MON": {
@@ -66736,6 +67362,18 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TRFCQOUT",
+     "Outbound queues.",
+     [
+      "QNAME",
+      "DEST",
+      "QSTATE",
+      "QCOUNT"
+     ]
+    ]
    ]
   },
   "SMQ2": {
@@ -66759,6 +67397,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TRFCQIN",
+     "Inbound queues.",
+     [
+      "QNAME",
+      "QSTATE",
+      "QCOUNT"
+     ]
+    ]
    ]
   },
   "FB03": {
@@ -68344,6 +68993,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "MCH1",
+     "Batch master.",
+     [
+      "MATNR",
+      "CHARG",
+      "VFDAT",
+      "HSDAT",
+      "LIFNR",
+      "LICHA"
+     ]
+    ]
    ]
   },
   "MI01": {
@@ -70368,6 +71031,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKDF",
+     "Run schedule.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "DBBDT",
+      "DBEDT",
+      "DBATR",
+      "DBMON"
+     ]
+    ]
    ]
   },
   "F.15": {
@@ -70457,6 +71135,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "FDES",
+     "Memo records.",
+     [
+      "BUKRS",
+      "IDENR",
+      "DATUM",
+      "EBENE",
+      "DSART",
+      "WRSHB",
+      "DISPW",
+      "AVDAT"
+     ]
+    ]
    ]
   },
   "FB07": {
@@ -70630,6 +71324,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "BKDF",
+     "Run schedule.",
+     [
+      "BUKRS",
+      "BELNR",
+      "GJAHR",
+      "DBBDT",
+      "DBEDT",
+      "DBATR",
+      "DBMON",
+      "DBTAG"
+     ]
+    ]
    ]
   },
   "F.14": {
@@ -73035,6 +73745,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MBEW",
+     "Stock value per material and valuation area.",
+     [
+      "MATNR",
+      "BWKEY",
+      "BKLAS",
+      "VPRSV",
+      "STPRS",
+      "VERPR"
+     ]
+    ]
    ]
   },
   "MBLB": {
@@ -73058,6 +73782,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MSLB",
+     "Stock at the supplier.",
+     [
+      "MATNR",
+      "WERKS",
+      "LIFNR",
+      "SOBKZ",
+      "LBLAB",
+      "LBINS"
+     ]
+    ]
    ]
   },
   "MM04": {
@@ -73080,6 +73818,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "CDHDR",
+     "Change document headers (object class MATERIAL).",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "USERNAME",
+      "UDATE",
+      "TCODE"
+     ]
+    ],
+    [
+     "CDPOS",
+     "Changed fields.",
+     [
+      "OBJECTCLAS",
+      "OBJECTID",
+      "CHANGENR",
+      "TABNAME",
+      "FNAME",
+      "VALUE_NEW",
+      "VALUE_OLD"
+     ]
+    ]
    ]
   },
   "MM19": {
@@ -73124,6 +73889,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "RBKP",
+     "Invoice header.",
+     [
+      "BELNR",
+      "GJAHR",
+      "BUKRS",
+      "LIFNR",
+      "BUDAT",
+      "RMWWR",
+      "WAERS",
+      "ZLSPR"
+     ]
+    ],
+    [
+     "RSEG",
+     "Invoice items.",
+     [
+      "BELNR",
+      "EBELN",
+      "EBELP",
+      "MENGE",
+      "WRBTR"
+     ]
+    ]
    ]
   },
   "VA11": {
@@ -73146,6 +73938,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Inquiry header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA13": {
@@ -73168,6 +73988,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Inquiry header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA15": {
@@ -73190,6 +74038,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Inquiry header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA22": {
@@ -73212,6 +74088,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Quotation header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "VA45": {
@@ -73234,6 +74138,34 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Contract header.",
+     [
+      "VBELN",
+      "AUART",
+      "VBTYP",
+      "VKORG",
+      "KUNNR",
+      "ANGDT",
+      "BNDDT",
+      "NETWR"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG",
+      "NETWR",
+      "ABGRU"
+     ]
+    ]
    ]
   },
   "V.01": {
@@ -73256,6 +74188,19 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Sales document header.",
+     [
+      "VBELN",
+      "AUART",
+      "VKORG",
+      "KUNNR",
+      "GBSTK"
+     ]
+    ]
    ]
   },
   "V.14": {
@@ -73278,6 +74223,19 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Sales document header with its delivery block.",
+     [
+      "VBELN",
+      "AUART",
+      "VKORG",
+      "KUNNR",
+      "LIFSK"
+     ]
+    ]
    ]
   },
   "V.15": {
@@ -73300,6 +74258,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBAK",
+     "Sales document header.",
+     [
+      "VBELN",
+      "AUART",
+      "VKORG",
+      "KUNNR",
+      "GBSTK"
+     ]
+    ],
+    [
+     "VBAP",
+     "Items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "KWMENG"
+     ]
+    ]
    ]
   },
   "VL06F": {
@@ -73323,6 +74304,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header and statuses.",
+     [
+      "VBELN",
+      "LFART",
+      "VSTEL",
+      "KUNNR",
+      "WBSTK",
+      "FKSTK"
+     ]
+    ]
    ]
   },
   "VL31N": {
@@ -73345,6 +74340,30 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header.",
+     [
+      "VBELN",
+      "LFART",
+      "ERDAT"
+     ]
+    ],
+    [
+     "LIPS",
+     "Delivery items with the purchase order they refer to.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "WERKS",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ]
    ]
   },
   "VL33N": {
@@ -73367,6 +74386,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "LIKP",
+     "Delivery header.",
+     [
+      "VBELN",
+      "LFART",
+      "ERDAT"
+     ]
+    ],
+    [
+     "LIPS",
+     "Delivery items.",
+     [
+      "VBELN",
+      "POSNR",
+      "MATNR",
+      "LFIMG",
+      "VGBEL",
+      "VGPOS"
+     ]
+    ]
    ]
   },
   "VK31": {
@@ -73527,6 +74569,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing documents the list groups.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "WAERK"
+     ]
+    ]
    ]
   },
   "VF23": {
@@ -73549,6 +74605,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing document header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "WAERK"
+     ]
+    ]
    ]
   },
   "VF26": {
@@ -73571,6 +74641,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "VBRK",
+     "Billing document header.",
+     [
+      "VBELN",
+      "FKART",
+      "FKDAT",
+      "KUNRG",
+      "NETWR",
+      "WAERK"
+     ]
+    ]
    ]
   },
   "CS12": {
@@ -73594,6 +74678,43 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ],
+    [
+     "MAST",
+     "Material to BOM link.",
+     [
+      "MATNR",
+      "WERKS",
+      "STLAN",
+      "STLNR",
+      "STLAL"
+     ]
+    ]
    ]
   },
   "CS13": {
@@ -73617,6 +74738,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "CS14": {
@@ -73640,6 +74787,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "CS20": {
@@ -73663,6 +74836,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "CA11": {
@@ -73686,6 +74885,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Routing header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "VERWE",
+      "KTEXT"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "DAUNO"
+     ]
+    ]
    ]
   },
   "CA13": {
@@ -73709,6 +74935,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Routing header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "VERWE",
+      "KTEXT"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "DAUNO"
+     ]
+    ]
    ]
   },
   "CR11": {
@@ -73778,6 +75031,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01",
+      "ILE01",
+      "STOKZ"
+     ]
+    ]
    ]
   },
   "CO15": {
@@ -73904,6 +75173,29 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Order master data.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "KTEXT",
+      "WERKS"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header: dates and quantities.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP"
+     ]
+    ]
    ]
   },
   "CO08": {
@@ -73926,6 +75218,28 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AUFK",
+     "Order master data.",
+     [
+      "AUFNR",
+      "AUART",
+      "AUTYP",
+      "WERKS"
+     ]
+    ],
+    [
+     "AFKO",
+     "Order header.",
+     [
+      "AUFNR",
+      "GAMNG",
+      "GSTRP",
+      "GLTRP"
+     ]
+    ]
    ]
   },
   "MD11": {
@@ -73986,6 +75300,21 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLAF",
+     "Planned orders.",
+     [
+      "PLNUM",
+      "MATNR",
+      "PLWRK",
+      "GSMNG",
+      "PSTTR",
+      "PEDTR",
+      "AUFFX"
+     ]
+    ]
    ]
   },
   "MD14": {
@@ -74058,6 +75387,30 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PBIM",
+     "Requirements per material, plant, type and version.",
+     [
+      "MATNR",
+      "WERKS",
+      "BEDAE",
+      "VERSB",
+      "VERVS"
+     ]
+    ],
+    [
+     "PBED",
+     "Quantities per date or period.",
+     [
+      "BDZEI",
+      "PDATU",
+      "PLNMG",
+      "MEINS",
+      "ENTLU"
+     ]
+    ]
    ]
   },
   "MD63": {
@@ -74081,6 +75434,30 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PBIM",
+     "Requirements per material, plant, type and version.",
+     [
+      "MATNR",
+      "WERKS",
+      "BEDAE",
+      "VERSB",
+      "VERVS"
+     ]
+    ],
+    [
+     "PBED",
+     "Quantities per date or period.",
+     [
+      "BDZEI",
+      "PDATU",
+      "PLNMG",
+      "MEINS",
+      "ENTLU"
+     ]
+    ]
    ]
   },
   "MD09": {
@@ -74222,6 +75599,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAVE",
+     "Usage decision.",
+     [
+      "PRUEFLOS",
+      "VCODEGRP",
+      "VCODE",
+      "VBEWERTUNG",
+      "VNAME",
+      "VDATUM"
+     ]
+    ]
    ]
   },
   "QA13": {
@@ -74245,6 +75636,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QAVE",
+     "Usage decision.",
+     [
+      "PRUEFLOS",
+      "VCODEGRP",
+      "VCODE",
+      "VBEWERTUNG",
+      "VNAME",
+      "VDATUM"
+     ]
+    ]
    ]
   },
   "QA16": {
@@ -74393,6 +75798,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMFE",
+     "Defect items.",
+     [
+      "QMNUM",
+      "FENUM",
+      "FEKAT",
+      "FEGRP",
+      "FECOD",
+      "ANZFEHLER"
+     ]
+    ]
    ]
   },
   "QF03": {
@@ -74416,6 +75835,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMFE",
+     "Defect items.",
+     [
+      "QMNUM",
+      "FENUM",
+      "FEKAT",
+      "FEGRP",
+      "FECOD",
+      "ANZFEHLER"
+     ]
+    ]
    ]
   },
   "QM02": {
@@ -74476,6 +75909,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "QM11": {
@@ -74499,6 +75946,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "QS24": {
@@ -74522,6 +75983,18 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QPMK",
+     "Master inspection characteristics.",
+     [
+      "ZAEHLER",
+      "MKMNR",
+      "VERSION",
+      "LOEKZ"
+     ]
+    ]
    ]
   },
   "QS41": {
@@ -74545,6 +76018,26 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QPGR",
+     "Code groups.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "STATUS"
+     ]
+    ],
+    [
+     "QPCD",
+     "Codes.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "CODE"
+     ]
+    ]
    ]
   },
   "QS42": {
@@ -74568,6 +76061,26 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QPGR",
+     "Code groups.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "STATUS"
+     ]
+    ],
+    [
+     "QPCD",
+     "Codes.",
+     [
+      "KATALOGART",
+      "CODEGRUPPE",
+      "CODE"
+     ]
+    ]
    ]
   },
   "IA01": {
@@ -74591,6 +76104,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IA03": {
@@ -74614,6 +76154,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IA05": {
@@ -74637,6 +76204,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IA07": {
@@ -74660,6 +76254,33 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "PLKO",
+     "Task list header.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "PLNAL",
+      "WERKS",
+      "KTEXT",
+      "STATU"
+     ]
+    ],
+    [
+     "PLPO",
+     "Operations: work center, control key, work.",
+     [
+      "PLNTY",
+      "PLNNR",
+      "VORNR",
+      "ARBID",
+      "STEUS",
+      "LTXA1",
+      "ARBEI"
+     ]
+    ]
    ]
   },
   "IB01": {
@@ -74683,6 +76304,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "IB03": {
@@ -74706,6 +76353,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "STKO",
+     "BOM header.",
+     [
+      "STLTY",
+      "STLNR",
+      "STLAL",
+      "BMENG",
+      "BMEIN",
+      "DATUV"
+     ]
+    ],
+    [
+     "STPO",
+     "BOM items.",
+     [
+      "STLNR",
+      "POSNR",
+      "POSTP",
+      "IDNRK",
+      "MENGE",
+      "MEINS"
+     ]
+    ]
    ]
   },
   "IK01": {
@@ -74876,6 +76549,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP12": {
@@ -74899,6 +76598,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP19": {
@@ -74922,6 +76647,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP24": {
@@ -74945,6 +76696,32 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "MPLA",
+     "Maintenance plan.",
+     [
+      "WARPL",
+      "MPTYP",
+      "STRAT",
+      "WPTXT",
+      "HORIZ",
+      "CALL_CONFIRM"
+     ]
+    ],
+    [
+     "MPOS",
+     "Maintenance items: object, task list, order type.",
+     [
+      "WAPOS",
+      "WARPL",
+      "EQUNR",
+      "PLNTY",
+      "PLNNR",
+      "AUART"
+     ]
+    ]
    ]
   },
   "IP41": {
@@ -75075,6 +76852,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ]
    ]
   },
   "IW34": {
@@ -75098,6 +76889,31 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "QMEL",
+     "Notification header.",
+     [
+      "QMNUM",
+      "QMART",
+      "QMTXT",
+      "PRIOK",
+      "QMDAT",
+      "AUFNR"
+     ]
+    ],
+    [
+     "AFIH",
+     "Maintenance order header: notification it came from.",
+     [
+      "AUFNR",
+      "QMNUM",
+      "EQUNR",
+      "ILOAN",
+      "IWERK"
+     ]
+    ]
    ]
   },
   "IW43": {
@@ -75121,6 +76937,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01",
+      "ILE01",
+      "STOKZ"
+     ]
+    ]
    ]
   },
   "IW45": {
@@ -75144,6 +76976,22 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFRU",
+     "Confirmations.",
+     [
+      "RUECK",
+      "RMZHL",
+      "AUFNR",
+      "VORNR",
+      "BUDAT",
+      "ISM01",
+      "ILE01",
+      "STOKZ"
+     ]
+    ]
    ]
   },
   "IW49": {
@@ -75166,6 +77014,31 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "AFIH",
+     "Maintenance order header.",
+     [
+      "AUFNR",
+      "IPHAS",
+      "EQUNR",
+      "QMNUM",
+      "WARPL",
+      "IWERK"
+     ]
+    ],
+    [
+     "AUFK",
+     "Order master data.",
+     [
+      "AUFNR",
+      "AUART",
+      "KTEXT",
+      "WERKS",
+      "ERDAT"
+     ]
+    ]
    ]
   },
   "IE05": {
@@ -75189,6 +77062,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IH08": {
@@ -75212,6 +77099,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IH06": {
@@ -75235,6 +77136,19 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "IFLOT",
+     "Functional locations.",
+     [
+      "TPLNR",
+      "FLTYP",
+      "TPLMA",
+      "IWERK",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "IQ09": {
@@ -75258,6 +77172,20 @@
    ],
    "v": [
     "S/4HANA (all)"
+   ],
+   "tb": [
+    [
+     "EQUI",
+     "Equipment master.",
+     [
+      "EQUNR",
+      "EQTYP",
+      "EQART",
+      "MATNR",
+      "SERNR",
+      "OBJNR"
+     ]
+    ]
    ]
   },
   "/SCWM/GR": {
@@ -76279,6 +78207,17 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TRDIR",
+     "Programs (read: the program to run).",
+     [
+      "NAME",
+      "SUBC",
+      "SECU"
+     ]
+    ]
    ]
   },
   "SM64": {
@@ -76469,6 +78408,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "USR01",
+     "Your defaults.",
+     [
+      "BNAME",
+      "SPLD",
+      "DATFM",
+      "DCPFM",
+      "LANGU"
+     ]
+    ]
    ]
   },
   "PA30": {
@@ -76850,6 +78802,20 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "VBHDR",
+     "Update requests.",
+     [
+      "VBKEY",
+      "VBUSR",
+      "VBDATE",
+      "VBRC",
+      "VBREPORT",
+      "VBTCODE"
+     ]
+    ]
    ]
   },
   "SM02": {
@@ -76873,6 +78839,19 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "TEMSG",
+     "System messages.",
+     [
+      "ID",
+      "EMTEXT",
+      "DATCRE",
+      "DATDEL",
+      "AUTHOR"
+     ]
+    ]
    ]
   },
   "SMGW": {
@@ -77093,6 +79072,21 @@
    ],
    "v": [
     "S/4HANA Private / on-premise (SAP GUI)"
+   ],
+   "tb": [
+    [
+     "BALHDR",
+     "Log headers.",
+     [
+      "LOGNUMBER",
+      "OBJECT",
+      "SUBOBJECT",
+      "EXTNUMBER",
+      "ALDATE",
+      "ALUSER",
+      "MSG_CNT_AL"
+     ]
+    ]
    ]
   },
   "RZ10": {
@@ -205362,6 +207356,10 @@
     [
      "OBJNR",
      "Object number"
+    ],
+    [
+     "SERNR",
+     "Serial number"
     ]
    ],
    "s": [
@@ -212162,6 +214160,1032 @@
     "BUKRS": "T001",
     "KOKRS": "TKA01"
    }
+  },
+  "PLPO": {
+   "t": "Operations of task lists and routings: operation number, work center, control key, text, work and duration.",
+   "f": [
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "PLNKN",
+     "Task list node"
+    ],
+    [
+     "VORNR",
+     "Operation number"
+    ],
+    [
+     "ARBID",
+     "Work center object ID"
+    ],
+    [
+     "STEUS",
+     "Control key"
+    ],
+    [
+     "LTXA1",
+     "Operation short text"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "ARBEI",
+     "Work involved"
+    ],
+    [
+     "DAUNO",
+     "Normal duration"
+    ],
+    [
+     "ANZZL",
+     "Number of capacities required"
+    ]
+   ],
+   "s": [
+    "S_PLPO"
+   ],
+   "key": [
+    "PLNTY",
+    "PLNNR",
+    "PLNKN"
+   ]
+  },
+  "MPOS": {
+   "t": "Maintenance items of a maintenance plan: reference object, task list and the order or notification type to create.",
+   "f": [
+    [
+     "WAPOS",
+     "Maintenance item"
+    ],
+    [
+     "WARPL",
+     "Maintenance plan"
+    ],
+    [
+     "PSTXT",
+     "Item short text"
+    ],
+    [
+     "IWERK",
+     "Maintenance planning plant"
+    ],
+    [
+     "EQUNR",
+     "Equipment"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "AUART",
+     "Order type"
+    ],
+    [
+     "QMART",
+     "Notification type"
+    ]
+   ],
+   "s": [
+    "S_MPOS"
+   ],
+   "key": [
+    "WAPOS"
+   ]
+  },
+  "MKAL": {
+   "t": "Production versions: which routing and which BOM a material uses in a plant, by lot size and validity.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "VERID",
+     "Production version"
+    ],
+    [
+     "TEXT1",
+     "Description"
+    ],
+    [
+     "ADATU",
+     "Valid from"
+    ],
+    [
+     "BDATU",
+     "Valid to"
+    ],
+    [
+     "PLNTY",
+     "Task list type"
+    ],
+    [
+     "PLNNR",
+     "Task list group"
+    ],
+    [
+     "STLAL",
+     "Alternative BOM"
+    ],
+    [
+     "STLAN",
+     "BOM usage"
+    ],
+    [
+     "BSTMI",
+     "Lot size from"
+    ],
+    [
+     "BSTMA",
+     "Lot size to"
+    ]
+   ],
+   "s": [
+    "S_MKAL"
+   ],
+   "key": [
+    "MATNR",
+    "WERKS",
+    "VERID"
+   ]
+  },
+  "PBIM": {
+   "t": "Planned independent requirements header per material, plant, requirements type and version.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "BEDAE",
+     "Requirements type"
+    ],
+    [
+     "VERSB",
+     "Version"
+    ],
+    [
+     "PBDNR",
+     "Requirements plan"
+    ],
+    [
+     "VERVS",
+     "Version active"
+    ]
+   ],
+   "s": [
+    "S_PBIM"
+   ]
+  },
+  "PBED": {
+   "t": "Planned independent requirement quantities per date or period.",
+   "f": [
+    [
+     "BDZEI",
+     "Independent requirements pointer"
+    ],
+    [
+     "PDATU",
+     "Requirement date"
+    ],
+    [
+     "PLNMG",
+     "Planned quantity"
+    ],
+    [
+     "MEINS",
+     "Base unit"
+    ],
+    [
+     "ENTLU",
+     "Period indicator (day, week, month)"
+    ],
+    [
+     "PERXX",
+     "Planning period"
+    ]
+   ],
+   "s": [
+    "S_PBED"
+   ]
+  },
+  "QPMK": {
+   "t": "Master inspection characteristics per plant and version.",
+   "f": [
+    [
+     "ZAEHLER",
+     "Plant"
+    ],
+    [
+     "MKMNR",
+     "Master inspection characteristic"
+    ],
+    [
+     "VERSION",
+     "Version"
+    ],
+    [
+     "LOEKZ",
+     "Status of master record"
+    ]
+   ],
+   "s": [
+    "S_QPMK"
+   ]
+  },
+  "QMTB": {
+   "t": "Inspection methods per plant and version.",
+   "f": [
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "PMTNR",
+     "Inspection method"
+    ],
+    [
+     "VERSION",
+     "Version"
+    ],
+    [
+     "LOEKZ",
+     "Status of master record"
+    ]
+   ],
+   "s": [
+    "S_QMTB"
+   ]
+  },
+  "QPGR": {
+   "t": "Code groups per catalog type.",
+   "f": [
+    [
+     "KATALOGART",
+     "Catalog type"
+    ],
+    [
+     "CODEGRUPPE",
+     "Code group"
+    ],
+    [
+     "STATUS",
+     "Status of master record"
+    ],
+    [
+     "INAKTIV",
+     "Inactive"
+    ]
+   ],
+   "s": [
+    "S_QPGR"
+   ]
+  },
+  "QPCD": {
+   "t": "Codes inside a code group of a catalog.",
+   "f": [
+    [
+     "KATALOGART",
+     "Catalog type"
+    ],
+    [
+     "CODEGRUPPE",
+     "Code group"
+    ],
+    [
+     "CODE",
+     "Code"
+    ]
+   ],
+   "s": [
+    "S_QPCD"
+   ]
+  },
+  "MCH1": {
+   "t": "Batch master: material, batch, dates and supplier batch.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "VFDAT",
+     "Shelf life expiration date"
+    ],
+    [
+     "HSDAT",
+     "Date of manufacture"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "LICHA",
+     "Supplier batch"
+    ],
+    [
+     "ERSDA",
+     "Created on"
+    ]
+   ],
+   "s": [
+    "S_MCH1"
+   ],
+   "key": [
+    "MATNR",
+    "CHARG"
+   ]
+  },
+  "MSLB": {
+   "t": "Stock provided to a supplier (for example a subcontractor) per material, plant and batch.",
+   "f": [
+    [
+     "MATNR",
+     "Material"
+    ],
+    [
+     "WERKS",
+     "Plant"
+    ],
+    [
+     "CHARG",
+     "Batch"
+    ],
+    [
+     "SOBKZ",
+     "Special stock indicator"
+    ],
+    [
+     "LIFNR",
+     "Supplier"
+    ],
+    [
+     "LBLAB",
+     "Unrestricted-use stock"
+    ],
+    [
+     "LBINS",
+     "Stock in quality inspection"
+    ]
+   ],
+   "s": [
+    "S_MSLB"
+   ]
+  },
+  "BKDF": {
+   "t": "Run schedule of a recurring entry document: first and last run, next run date and interval.",
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "BELNR",
+     "Recurring entry document"
+    ],
+    [
+     "GJAHR",
+     "Fiscal year"
+    ],
+    [
+     "DBBDT",
+     "First run date"
+    ],
+    [
+     "DBEDT",
+     "Last run date"
+    ],
+    [
+     "DBATR",
+     "Next run date"
+    ],
+    [
+     "DBMON",
+     "Interval in months"
+    ],
+    [
+     "DBTAG",
+     "Run date (day)"
+    ],
+    [
+     "DBAKZ",
+     "Run schedule"
+    ]
+   ],
+   "s": [
+    "S_BKDF"
+   ],
+   "key": [
+    "BUKRS",
+    "BELNR",
+    "GJAHR"
+   ]
+  },
+  "FDES": {
+   "t": "Memo records for cash planning: planning date, level, type and amounts.",
+   "f": [
+    [
+     "BUKRS",
+     "Company code"
+    ],
+    [
+     "IDENR",
+     "Memo record ID"
+    ],
+    [
+     "DATUM",
+     "Planning date"
+    ],
+    [
+     "EBENE",
+     "Planning level"
+    ],
+    [
+     "DSART",
+     "Planning type"
+    ],
+    [
+     "WRSHB",
+     "Amount in planned currency"
+    ],
+    [
+     "DMSHB",
+     "Amount in local currency"
+    ],
+    [
+     "DISPW",
+     "Planned currency"
+    ],
+    [
+     "AVDAT",
+     "Expiration date"
+    ],
+    [
+     "ARCHK",
+     "Archiving category"
+    ]
+   ],
+   "s": [
+    "S_FDES"
+   ]
+  },
+  "RFCDES": {
+   "t": "RFC destinations: name, connection type and connection options.",
+   "f": [
+    [
+     "RFCDEST",
+     "RFC destination"
+    ],
+    [
+     "RFCTYPE",
+     "Connection type"
+    ],
+    [
+     "RFCOPTIONS",
+     "Connection options"
+    ]
+   ],
+   "s": [
+    "S_RFCDES"
+   ],
+   "key": [
+    "RFCDEST"
+   ]
+  },
+  "DD02L": {
+   "t": "Dictionary list of tables: category, delivery class, activation and maintenance flag.",
+   "f": [
+    [
+     "TABNAME",
+     "Table name"
+    ],
+    [
+     "AS4LOCAL",
+     "Activation status"
+    ],
+    [
+     "TABCLASS",
+     "Table category"
+    ],
+    [
+     "CONTFLAG",
+     "Delivery class"
+    ],
+    [
+     "MAINFLAG",
+     "Maintenance with standard tools allowed"
+    ],
+    [
+     "AS4USER",
+     "Last changed by"
+    ]
+   ],
+   "s": [
+    "S_DD02L"
+   ]
+  },
+  "DD03L": {
+   "t": "Dictionary fields of each table: position, key flag, data element, type, length and check table.",
+   "f": [
+    [
+     "TABNAME",
+     "Table name"
+    ],
+    [
+     "FIELDNAME",
+     "Field name"
+    ],
+    [
+     "POSITION",
+     "Position"
+    ],
+    [
+     "KEYFLAG",
+     "Key field"
+    ],
+    [
+     "ROLLNAME",
+     "Data element"
+    ],
+    [
+     "DATATYPE",
+     "Data type"
+    ],
+    [
+     "LENG",
+     "Length"
+    ],
+    [
+     "CHECKTABLE",
+     "Check table"
+    ]
+   ],
+   "s": [
+    "S_DD03L"
+   ]
+  },
+  "TRDIR": {
+   "t": "ABAP programs: type, author, last change and authorization group.",
+   "f": [
+    [
+     "NAME",
+     "Program name"
+    ],
+    [
+     "SUBC",
+     "Program type"
+    ],
+    [
+     "CNAM",
+     "Author"
+    ],
+    [
+     "CDAT",
+     "Created on"
+    ],
+    [
+     "UNAM",
+     "Last changed by"
+    ],
+    [
+     "UDAT",
+     "Changed on"
+    ],
+    [
+     "SECU",
+     "Authorization group"
+    ],
+    [
+     "RSTAT",
+     "Status"
+    ]
+   ],
+   "s": [
+    "S_TRDIR"
+   ],
+   "key": [
+    "NAME"
+   ]
+  },
+  "TFDIR": {
+   "t": "Function modules: main program, include number and type (normal or remote-enabled).",
+   "f": [
+    [
+     "FUNCNAME",
+     "Function module"
+    ],
+    [
+     "PNAME",
+     "Program (function group)"
+    ],
+    [
+     "INCLUDE",
+     "Include number"
+    ],
+    [
+     "FMODE",
+     "Type: local, remote-enabled ..."
+    ]
+   ],
+   "s": [
+    "S_TFDIR"
+   ],
+   "key": [
+    "FUNCNAME"
+   ]
+  },
+  "SEOCLASS": {
+   "t": "Global classes and interfaces.",
+   "f": [
+    [
+     "CLSNAME",
+     "Class or interface name"
+    ],
+    [
+     "CLSTYPE",
+     "Class type"
+    ]
+   ],
+   "s": [
+    "S_SEOCLASS"
+   ],
+   "key": [
+    "CLSNAME"
+   ]
+  },
+  "VBHDR": {
+   "t": "Update requests: user, date, return code and the program and transaction that created them.",
+   "f": [
+    [
+     "VBKEY",
+     "Update key"
+    ],
+    [
+     "VBUSR",
+     "User"
+    ],
+    [
+     "VBDATE",
+     "Date and time"
+    ],
+    [
+     "VBRC",
+     "Return code"
+    ],
+    [
+     "VBREPORT",
+     "Program that created it"
+    ],
+    [
+     "VBTCODE",
+     "Transaction that created it"
+    ]
+   ],
+   "s": [
+    "S_VBHDR"
+   ],
+   "key": [
+    "VBKEY"
+   ]
+  },
+  "BALHDR": {
+   "t": "Application log headers: object, subobject, external ID, date, user, transaction and message count.",
+   "f": [
+    [
+     "LOGNUMBER",
+     "Log number"
+    ],
+    [
+     "OBJECT",
+     "Object"
+    ],
+    [
+     "SUBOBJECT",
+     "Subobject"
+    ],
+    [
+     "EXTNUMBER",
+     "External ID"
+    ],
+    [
+     "ALDATE",
+     "Date"
+    ],
+    [
+     "ALTIME",
+     "Time"
+    ],
+    [
+     "ALUSER",
+     "User"
+    ],
+    [
+     "ALTCODE",
+     "Transaction"
+    ],
+    [
+     "ALPROG",
+     "Program"
+    ],
+    [
+     "MSG_CNT_AL",
+     "Number of messages"
+    ]
+   ],
+   "s": [
+    "S_BALHDR"
+   ]
+  },
+  "T000": {
+   "t": "Clients and their settings: role, change and transport setting, cross-client maintenance and copy protection.",
+   "f": [
+    [
+     "MANDT",
+     "Client"
+    ],
+    [
+     "MTEXT",
+     "Client name"
+    ],
+    [
+     "ORT01",
+     "City"
+    ],
+    [
+     "CCCATEGORY",
+     "Client role (production, test ...)"
+    ],
+    [
+     "CCCORACTIV",
+     "Changes and transports for client-specific objects"
+    ],
+    [
+     "CCNOCLIIND",
+     "Maintenance of cross-client objects"
+    ],
+    [
+     "CCCOPYLOCK",
+     "Protection against client copy and comparison tools"
+    ]
+   ],
+   "s": [
+    "S_T000"
+   ],
+   "key": [
+    "MANDT"
+   ]
+  },
+  "EDP13": {
+   "t": "Outbound partner profiles: receiver, message type, basic type, receiver port and output mode.",
+   "f": [
+    [
+     "RCVPRN",
+     "Receiver partner number"
+    ],
+    [
+     "RCVPRT",
+     "Receiver partner type"
+    ],
+    [
+     "RCVPFC",
+     "Receiver partner function"
+    ],
+    [
+     "MESTYP",
+     "Message type"
+    ],
+    [
+     "IDOCTYP",
+     "Basic type"
+    ],
+    [
+     "RCVPOR",
+     "Receiver port"
+    ],
+    [
+     "OUTMOD",
+     "Output mode"
+    ]
+   ],
+   "s": [
+    "S_EDP13"
+   ]
+  },
+  "TRFCQOUT": {
+   "t": "Outbound qRFC queue entries: queue name, destination, status and counter.",
+   "f": [
+    [
+     "QNAME",
+     "Queue name"
+    ],
+    [
+     "DEST",
+     "Destination"
+    ],
+    [
+     "QSTATE",
+     "Queue status"
+    ],
+    [
+     "QCOUNT",
+     "Counter"
+    ]
+   ],
+   "s": [
+    "S_TRFCQOUT"
+   ]
+  },
+  "TRFCQIN": {
+   "t": "Inbound qRFC queue entries: queue name, status and counter.",
+   "f": [
+    [
+     "QNAME",
+     "Queue name"
+    ],
+    [
+     "QSTATE",
+     "Queue status"
+    ],
+    [
+     "QCOUNT",
+     "Counter"
+    ],
+    [
+     "DEST",
+     "Destination"
+    ]
+   ],
+   "s": [
+    "S_TRFCQIN"
+   ]
+  },
+  "RSPCCHAIN": {
+   "t": "Process chains: the processes (type and variant) in a chain and the events that link them.",
+   "f": [
+    [
+     "CHAIN_ID",
+     "Process chain"
+    ],
+    [
+     "OBJVERS",
+     "Object version"
+    ],
+    [
+     "TYPE",
+     "Process type"
+    ],
+    [
+     "VARIANTE",
+     "Process variant"
+    ],
+    [
+     "EVENT_START",
+     "Start event"
+    ],
+    [
+     "EVENT_GREEN",
+     "Event after success"
+    ]
+   ],
+   "s": [
+    "S_RSPCCHAIN"
+   ]
+  },
+  "CWBNTHEAD": {
+   "t": "SAP Notes known to the Note Assistant: note number, version, incomplete flag.",
+   "f": [
+    [
+     "NUMM",
+     "Note number"
+    ],
+    [
+     "VERSNO",
+     "Version"
+    ],
+    [
+     "INCOMPLETE",
+     "Incomplete"
+    ]
+   ],
+   "s": [
+    "S_CWBNTHEAD"
+   ]
+  },
+  "TEMSG": {
+   "t": "System messages: text, created, expiry, author and client.",
+   "f": [
+    [
+     "ID",
+     "Message ID"
+    ],
+    [
+     "EMTEXT",
+     "Message text"
+    ],
+    [
+     "DATCRE",
+     "Created on"
+    ],
+    [
+     "DATDEL",
+     "Expiry date"
+    ],
+    [
+     "AUTHOR",
+     "Author"
+    ],
+    [
+     "CLIENT",
+     "Client"
+    ]
+   ],
+   "s": [
+    "S_TEMSG"
+   ],
+   "key": [
+    "ID"
+   ]
+  },
+  "USR01": {
+   "t": "User defaults: output device, print parameters, date and decimal format, logon language.",
+   "f": [
+    [
+     "BNAME",
+     "User name"
+    ],
+    [
+     "SPLD",
+     "Output device"
+    ],
+    [
+     "SPLG",
+     "Print parameter 1"
+    ],
+    [
+     "SPDB",
+     "Print parameter 2"
+    ],
+    [
+     "DATFM",
+     "Date format"
+    ],
+    [
+     "DCPFM",
+     "Decimal format"
+    ],
+    [
+     "LANGU",
+     "Logon language"
+    ]
+   ],
+   "s": [
+    "S_USR01"
+   ],
+   "key": [
+    "BNAME"
+   ]
+  },
+  "TFRM": {
+   "t": "Routines (formulas) for copying control, pricing and other requirements, by group and number.",
+   "f": [
+    [
+     "GRPZE",
+     "Group (for example copying control)"
+    ],
+    [
+     "GRPNO",
+     "Routine number"
+    ]
+   ],
+   "s": [
+    "S_TFRM"
+   ]
   }
  },
  "orgdesign": {
