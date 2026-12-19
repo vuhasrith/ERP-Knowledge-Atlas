@@ -83,7 +83,7 @@ for cl in d["clusters"]:
     ids = [n["id"] for n in d["nodes"] if n["cluster"] == cl["id"]]
     P('<div class="tocc"><a href="#c-' + E(cl["id"]) + '"><b>' + E(cl["title"]) + "</b></a> "
       + " · ".join('<a href="#t-' + E(i) + '">' + E(title_of(i)) + "</a>" for i in ids) + "</div>")
-P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · <a href="#s4diff"><b>Appendix: What is different in S/4HANA</b></a> · '
+P('<div class="tocc"><a href="#journeys"><b>Process journeys</b></a> · <a href="#scenarios"><b>Business scenarios</b></a> · <a href="#tcards"><b>T-code cards</b></a> · <a href="#cases"><b>Appendix: Architect cases and role paths</b></a> · <a href="#apps"><b>Appendix: Fiori apps</b></a> · <a href="#catalog"><b>Appendix: T-code catalog</b></a> · <a href="#s4diff"><b>Appendix: What is different in S/4HANA</b></a> · '
   '<a href="#bank"><b>Interview question bank</b></a> · <a href="#sources"><b>Sources</b></a> · <a href="#changelog"><b>Change log</b></a></div></section>')
 
 # ---------- topics ----------
@@ -276,6 +276,22 @@ if bt:
         for k, lab in (("abap", "ABAP"), ("btp", "SAP BTP")):
             if b.get(k):
                 P("<h4>" + lab + "</h4><ul>" + "".join("<li><b>" + E(r[0]) + ".</b> " + E(r[1]) + ref(r[2]) + "</li>" for r in b[k]) + "</ul>")
+    P("</section>")
+
+# ---------- Architect case lab and role paths appendix ----------
+if d.get("cases") or d.get("roles"):
+    byid = {n["id"]: n for n in d["nodes"]}
+    FIT = ["Weak fit", "Possible", "Best fit"]
+    P('<section id="cases" class="appx"><h1 class="ch">Appendix: Architect case lab and role paths</h1><p class="muted">Design decisions with their options and a sourced model answer (try them in the page first: pick, write your reasoning, then compare), and the reading order of each role path.</p>')
+    for c in d.get("cases") or []:
+        P("<h2>" + E(c["title"]) + "</h2><p>" + E(c["context"]) + ref(c.get("s")) + "</p><p><b>" + E(c["ask"]) + "</b></p><ol>"
+          + "".join("<li><b>" + E(o["t"]) + "</b>: " + E(o["out"]) + ' <i>' + FIT[o["fit"]] + ".</i></li>" for o in c["options"]) + "</ol>"
+          + "<p><b>Decision drivers:</b> " + E("; ".join(c["drivers"])) + "</p><p><b>Model answer:</b> " + E(c["model"]) + ref(c.get("s")) + "</p>"
+          + ("<p><b>Risks:</b> " + E("; ".join(r[0] + ": " + r[1] for r in c.get("risks") or [])) + "</p>" if c.get("risks") else ""))
+    if d.get("roles"):
+        P("<h2>Role paths</h2>")
+        for r in d["roles"]:
+            P("<h3>" + E(r["title"]) + "</h3><p>" + E(r["intro"]) + "</p><ol>" + "".join("<li>" + E(byid[i]["title"]) + "</li>" for i in r["nodes"] if i in byid) + "</ol>")
     P("</section>")
 
 # ---------- apps appendix ----------
