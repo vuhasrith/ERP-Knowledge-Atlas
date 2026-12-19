@@ -27,6 +27,8 @@ Other features: **Ask the guide** (type a task in your own words), module cheat 
 
 **Works offline:** each page is one self-contained file. The 3D library (three.js r187) and the Manrope font are built in, so nothing loads from the internet. Licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
+**Use it offline:** download this repository (Code › Download ZIP), unzip it and double-click `index.html`. On the GitHub Pages site you can also install it as an app (Chrome/Edge: *Install* in the address bar; phone: *Add to Home screen*); the app opens without internet and updates when online. Move your progress between copies or browsers with **Settings › Save backup file / Restore from file**.
+
 ## How accuracy works
 
 - **The build enforces it.** `python3 tools/build.py` stops if any T-code row, configuration step, block, quiz question or explained connection has no source, uses an unknown source, or uses a validity tag not listed in `meta.validTags`. Gaps that are shown as placeholders (blank T-codes, unconfirmed IMG paths) are listed in [GAP-REPORT.md](GAP-REPORT.md).
